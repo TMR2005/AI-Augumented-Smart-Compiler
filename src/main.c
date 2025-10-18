@@ -1,12 +1,27 @@
 #include <stdio.h>
+#include <string.h>
 #include "ast.h"
 #include "semantic.h"
 #include "ir_gen.h"
+#include "optimizer.h"
+#include "codegen.h"
 
 // External declarations for Flex/Bison
 extern int yyparse(void);
 extern FILE *yyin;
 extern ASTNode *ast_root;
+
+// Helper function to create an output filename (e.g., test.mc -> test.s)
+char* create_output_filename(const char* input_filename) {
+    char* output_filename = strdup(input_filename);
+    char* dot = strrchr(output_filename, '.');
+    if (dot) {
+        strcpy(dot, ".s"); // .s is the standard extension for assembly files
+    } else {
+        strcat(output_filename, ".s");
+    }
+    return output_filename;
+}
 
 int main(int argc, char **argv) {
     if (argc < 2) {
@@ -23,40 +38,56 @@ int main(int argc, char **argv) {
     yyin = input_file;
 
     // --- Phase 1: Parsing ---
-    printf("--- Parsing ---\n");
+    printf("--- Phase 1: Parsing ---\n");
     if (yyparse() != 0) {
         fprintf(stderr, "Parsing failed.\n");
         return 1;
     }
     printf("Parsing complete. AST created.\n");
-    // Optional: Print the AST to debug
-    // print_ast(ast_root, 0);
-
 
     // --- Phase 2: Semantic Analysis ---
+    printf("--- Phase 2: Semantic Analysis ---\n");
     int semantic_errors = analyze_semantics(ast_root);
     if (semantic_errors > 0) {
         fprintf(stderr, "Compilation failed due to semantic errors.\n");
         free_ast(ast_root);
         return 1;
     }
+    printf("Semantic analysis passed.\n");
     
-    // --- Phase 3: Intermediate Representation (IR) Generation ---
-    printf("\n--- Intermediate Representation (TAC) ---\n");
+    // --- Phase 3: IR Generation ---
+    printf("--- Phase 3: IR Generation ---\n");
     TACInstruction *ir_code = generate_ir(ast_root);
-    if (ir_code) {
-        print_ir(ir_code);
-        free_ir(ir_code); // Clean up the IR code
-    } else {
-        printf("No IR code was generated.\n");
+    printf("Initial IR generated.\n");
+    // print_ir(ir_code); // Uncomment for debugging
+
+    // --- Phase 4: Optimization ---
+    printf("--- Phase 4: Optimization ---\n");
+    optimize_ir(ir_code);
+    printf("IR optimized.\n");
+
+    // --- Phase 5: MIPS Code Generation ---
+    printf("--- Phase 5: Code Generation ---\n");
+    char* output_filename = create_output_filename(argv[1]);
+    FILE* output_file = fopen(output_filename, "w");
+    if (!output_file) {
+        perror("Could not open output file");
+        free_ast(ast_root);
+        free_ir(ir_code);
+        free(output_filename);
+        return 1;
     }
-    printf("-----------------------------------------\n");
-
-
+    generate_mips(ir_code, output_file);
+    fclose(output_file);
+    printf("MIPS assembly generated in: %s\n", output_filename);
+    
     // --- Final Cleanup ---
     free_ast(ast_root);
+    free_ir(ir_code);
+    free(output_filename);
     fclose(input_file);
 
     printf("\nCompilation successful!\n");
     return 0;
 }
+

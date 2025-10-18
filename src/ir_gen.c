@@ -1,228 +1,153 @@
+#include "ir_gen.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "ir_gen.h"
 
-// --- Global counters for generating unique names ---
-static int temp_counter = 0; // For temporary variables (t1, t2, ...)
-static int label_counter = 0; // For labels (L1, L2, ...)
+// --- State for IR Generation ---
+static int temp_counter = 0;
+static int label_counter = 0;
+static TACInstruction *ir_head = NULL;
+static TACInstruction *ir_tail = NULL;
 
-// --- Forward declarations for static helper functions ---
-static Address generate_ir_for_expr(ASTNode *node, TACInstruction **code_list);
-static TACInstruction* generate_ir_for_statement(ASTNode *node);
-static TACInstruction* append_code(TACInstruction *list1, TACInstruction *list2);
-static void print_address(Address addr);
-
-
-// --- Helper functions to create names and structures ---
-
-// Creates a new temporary variable name (e.g., "t0", "t1")
-static char* new_temp_name() {
-    char *name = malloc(16);
+// --- Helper Functions ---
+static char* new_temp() {
+    char *name = malloc(10);
     sprintf(name, "t%d", temp_counter++);
     return name;
 }
 
-// Creates a new label name (e.g., "L0", "L1")
-static char* new_label_name() {
-    char *name = malloc(16);
+static char* new_label() {
+    char *name = malloc(10);
     sprintf(name, "L%d", label_counter++);
     return name;
 }
 
-// Creates a new Address struct for a variable or temporary
-static Address create_var_addr(char *name) {
-    Address addr;
-    addr.type = ADDR_VAR;
-    addr.content.name = name;
-    return addr;
-}
+static void emit(OpCode op, Address res, Address arg1, Address arg2) {
+    TACInstruction *instr = (TACInstruction*)calloc(1, sizeof(TACInstruction));
+    instr->op = op;
+    instr->result = res;
+    instr->arg1 = arg1;
+    instr->arg2 = arg2;
+    instr->next = NULL;
 
-// Creates a new Address struct for a constant integer
-static Address create_const_addr(int value) {
-    Address addr;
-    addr.type = ADDR_CONST;
-    addr.content.value = value;
-    return addr;
-}
-
-// Creates a new Address struct for a label
-static Address create_label_addr(char *name) {
-    Address addr;
-    addr.type = ADDR_LABEL;
-    addr.content.name = name;
-    return addr;
-}
-
-// Creates a single TAC instruction
-static TACInstruction* create_tac(OpCode op, Address res, Address arg1, Address arg2) {
-    TACInstruction *tac = (TACInstruction*) malloc(sizeof(TACInstruction));
-    tac->op = op;
-    tac->result = res;
-    tac->arg1 = arg1;
-    tac->arg2 = arg2;
-    tac->next = NULL;
-    return tac;
-}
-
-// --- Main Generation Logic ---
-
-// Public entry point
-TACInstruction* generate_ir(ASTNode *root) {
-    if (!root) return NULL;
-    // Reset counters for each run
-    temp_counter = 0;
-    label_counter = 0;
-    return generate_ir_for_statement(root);
-}
-
-// Generates code for a statement (or a list of them)
-static TACInstruction* generate_ir_for_statement(ASTNode *node) {
-    if (!node) return NULL;
-
-    switch (node->type) {
-        case NODE_STATEMENTS: {
-            StatementsNode *stmts = (StatementsNode*) node;
-            TACInstruction *code = NULL;
-            for (int i = 0; i < stmts->count; ++i) {
-                code = append_code(code, generate_ir_for_statement(stmts->statements[i]));
-            }
-            return code;
-        }
-
-        case NODE_ASSIGN: {
-            AssignNode *assign = (AssignNode*) node;
-            TACInstruction *expr_code = NULL;
-            Address expr_addr = generate_ir_for_expr(assign->expr, &expr_code);
-            Address result_addr = create_var_addr(strdup(assign->name));
-            TACInstruction *assign_code = create_tac(OP_ASSIGN, result_addr, expr_addr, (Address){ADDR_EMPTY});
-            return append_code(expr_code, assign_code);
-        }
-
-        case NODE_DECLARATION: {
-            DeclarationNode *decl = (DeclarationNode*) node;
-            if (decl->init_expr) {
-                TACInstruction *expr_code = NULL;
-                Address expr_addr = generate_ir_for_expr(decl->init_expr, &expr_code);
-                Address result_addr = create_var_addr(strdup(decl->name));
-                TACInstruction *assign_code = create_tac(OP_ASSIGN, result_addr, expr_addr, (Address){ADDR_EMPTY});
-                return append_code(expr_code, assign_code);
-            }
-            return NULL; // No code for non-initialized declarations
-        }
-        
-        case NODE_PRINT: {
-            PrintNode *p = (PrintNode*) node;
-            TACInstruction *expr_code = NULL;
-            Address expr_addr = generate_ir_for_expr(p->expr, &expr_code);
-            TACInstruction *print_code = create_tac(OP_PRINT, (Address){ADDR_EMPTY}, expr_addr, (Address){ADDR_EMPTY});
-            return append_code(expr_code, print_code);
-        }
-
-        case NODE_IF: {
-            IfNode *if_n = (IfNode*) node;
-            char *label_else = if_n->else_block ? new_label_name() : new_label_name();
-            char *label_end = if_n->else_block ? new_label_name() : label_else;
-
-
-            TACInstruction *cond_code = NULL;
-            Address cond_addr = generate_ir_for_expr(if_n->condition, &cond_code);
-            
-            TACInstruction *ifz_code = create_tac(OP_IFZ, create_label_addr(strdup(label_else)), cond_addr, (Address){ADDR_EMPTY});
-            cond_code = append_code(cond_code, ifz_code);
-            
-            TACInstruction *if_block_code = generate_ir_for_statement((ASTNode*)if_n->if_block);
-            cond_code = append_code(cond_code, if_block_code);
-
-            if (if_n->else_block) {
-                TACInstruction *goto_end_code = create_tac(OP_GOTO, create_label_addr(strdup(label_end)), (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
-                cond_code = append_code(cond_code, goto_end_code);
-            }
-
-            TACInstruction *else_label_code = create_tac(OP_LABEL, create_label_addr(label_else), (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
-            cond_code = append_code(cond_code, else_label_code);
-
-            if (if_n->else_block) {
-                TACInstruction *else_block_code = generate_ir_for_statement((ASTNode*)if_n->else_block);
-                cond_code = append_code(cond_code, else_block_code);
-                TACInstruction *end_label_code = create_tac(OP_LABEL, create_label_addr(label_end), (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
-                cond_code = append_code(cond_code, end_label_code);
-            }
-            return cond_code;
-        }
-        default: return NULL;
+    if (ir_head == NULL) {
+        ir_head = ir_tail = instr;
+    } else {
+        ir_tail->next = instr;
+        ir_tail = instr;
     }
 }
 
-// Generates code for an expression and returns the address of the result
-static Address generate_ir_for_expr(ASTNode *node, TACInstruction **code_list) {
+// --- AST Traversal and IR Generation ---
+static Address traverse_and_generate(ASTNode* node); // Forward declaration
+
+static void generate_from_statements(StatementsNode* node) {
+    if (!node) return;
+    for (int i = 0; i < node->count; i++) {
+        traverse_and_generate(node->statements[i]);
+    }
+}
+
+static Address traverse_and_generate(ASTNode* node) {
     if (!node) return (Address){ADDR_EMPTY};
 
     switch (node->type) {
-        case NODE_NUMBER: {
-            NumberNode *num = (NumberNode*) node;
-            // For numbers, we create a temporary, assign the number to it, and return the temp.
-            Address temp_addr = create_var_addr(new_temp_name());
-            TACInstruction* assign_code = create_tac(OP_ASSIGN, temp_addr, create_const_addr(num->value), (Address){ADDR_EMPTY});
-            *code_list = append_code(*code_list, assign_code);
-            return create_var_addr(strdup(temp_addr.content.name));
-        }
-        case NODE_VARIABLE: {
-            VariableNode *var = (VariableNode*) node;
-            return create_var_addr(strdup(var->name));
-        }
+        case NODE_NUMBER:
+            return (Address){ADDR_CONST, .content.value = ((NumberNode*)node)->value};
+        case NODE_VARIABLE:
+            return (Address){ADDR_VAR, .content.name = strdup(((VariableNode*)node)->name)};
         case NODE_BINOP: {
-            BinOpNode *op = (BinOpNode*) node;
+            Address left = traverse_and_generate(((BinOpNode*)node)->left);
+            Address right = traverse_and_generate(((BinOpNode*)node)->right);
+            Address temp = {ADDR_VAR, .content.name = new_temp()};
+            OpCode op;
+            switch (((BinOpNode*)node)->op) {
+                case '+': op = OP_ADD; break;
+                case '-': op = OP_SUB; break;
+                case '*': op = OP_MUL; break;
+                case '/': op = OP_DIV; break;
+                default: op = -1;
+            }
+            emit(op, temp, left, right);
+            return temp;
+        }
+        case NODE_ASSIGN: {
+            Address res = {ADDR_VAR, .content.name = strdup(((AssignNode*)node)->name)};
+            Address val = traverse_and_generate(((AssignNode*)node)->expr);
+            emit(OP_ASSIGN, res, val, (Address){ADDR_EMPTY});
+            return res;
+        }
+        case NODE_DECLARATION: {
+            if (((DeclarationNode*)node)->init_expr) {
+                Address res = {ADDR_VAR, .content.name = strdup(((DeclarationNode*)node)->name)};
+                Address val = traverse_and_generate(((DeclarationNode*)node)->init_expr);
+                emit(OP_ASSIGN, res, val, (Address){ADDR_EMPTY});
+                return res;
+            }
+            return (Address){ADDR_EMPTY};
+        }
+        case NODE_PRINT: {
+            Address val = traverse_and_generate(((PrintNode*)node)->expr);
+            emit(OP_PRINT, (Address){ADDR_EMPTY}, val, (Address){ADDR_EMPTY});
+            return (Address){ADDR_EMPTY};
+        }
+        case NODE_STATEMENTS: {
+            generate_from_statements((StatementsNode*)node);
+            return (Address){ADDR_EMPTY};
+        }
+        case NODE_IF: {
+            Address condition = traverse_and_generate(((IfNode*)node)->condition);
             
-            Address left_addr = generate_ir_for_expr(op->left, code_list);
-            Address right_addr = generate_ir_for_expr(op->right, code_list);
+            char* else_label_name = new_label();
+            char* end_label_name = new_label();
+            
+            Address else_label = {ADDR_VAR, .content.name = else_label_name};
+            Address end_label = {ADDR_VAR, .content.name = end_label_name};
 
-            Address result_addr = create_var_addr(new_temp_name());
-            
-            OpCode opcode;
-            switch (op->op) {
-                case '+': opcode = OP_ADD; break;
-                case '-': opcode = OP_SUB; break;
-                case '*': opcode = OP_MUL; break;
-                case '/': opcode = OP_DIV; break;
-                default: opcode = OP_ADD; // Should not happen
+            emit(OP_IFZ, else_label, condition, (Address){ADDR_EMPTY});
+            generate_from_statements(((IfNode*)node)->if_block);
+            emit(OP_GOTO, end_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            emit(OP_LABEL, else_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+
+            if (((IfNode*)node)->else_block) {
+                generate_from_statements(((IfNode*)node)->else_block);
             }
             
-            TACInstruction *op_code = create_tac(opcode, result_addr, left_addr, right_addr);
-            *code_list = append_code(*code_list, op_code);
-
-            return create_var_addr(strdup(result_addr.content.name));
+            emit(OP_LABEL, end_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            
+            // Clean up memory for the temporary name used in the condition
+            if (condition.type == ADDR_VAR && condition.content.name[0] == 't') {
+                free(condition.content.name);
+            }
+            
+            return (Address){ADDR_EMPTY};
         }
         default: return (Address){ADDR_EMPTY};
     }
 }
 
-
-// --- Utility Functions ---
-
-// Appends list2 to the end of list1
-static TACInstruction* append_code(TACInstruction *list1, TACInstruction *list2) {
-    if (!list1) return list2;
-    if (!list2) return list1;
-    TACInstruction *current = list1;
-    while (current->next != NULL) {
-        current = current->next;
-    }
-    current->next = list2;
-    return list1;
+TACInstruction* generate_ir(ASTNode *ast_root) {
+    ir_head = ir_tail = NULL;
+    temp_counter = 0;
+    label_counter = 0;
+    traverse_and_generate(ast_root);
+    return ir_head;
 }
 
-// ** NEW ** Safely prints any type of address
+
+// --- Utility Functions (Required for linking) ---
+
+// Safely prints any type of address
 static void print_address(Address addr) {
     if (addr.type == ADDR_EMPTY) return;
-    if (addr.type == ADDR_VAR || addr.type == ADDR_LABEL) {
+    if (addr.type == ADDR_VAR) {
         printf("%s", addr.content.name);
     } else if (addr.type == ADDR_CONST) {
         printf("%d", addr.content.value);
     }
 }
 
-// ** UPDATED ** Prints the IR list to the console safely
+// Prints the entire IR list to the console
 void print_ir(TACInstruction *head) {
     TACInstruction *current = head;
     while (current) {
@@ -234,34 +159,14 @@ void print_ir(TACInstruction *head) {
                 printf("\n");
                 break;
             case OP_ADD:
-                print_address(current->result);
-                printf(" = ");
-                print_address(current->arg1);
-                printf(" + ");
-                print_address(current->arg2);
-                printf("\n");
-                break;
             case OP_SUB:
-                print_address(current->result);
-                printf(" = ");
-                print_address(current->arg1);
-                printf(" - ");
-                print_address(current->arg2);
-                printf("\n");
-                break;
             case OP_MUL:
-                print_address(current->result);
-                printf(" = ");
-                print_address(current->arg1);
-                printf(" * ");
-                print_address(current->arg2);
-                printf("\n");
-                break;
             case OP_DIV:
                 print_address(current->result);
                 printf(" = ");
                 print_address(current->arg1);
-                printf(" / ");
+                char op_char = (current->op == OP_ADD) ? '+' : (current->op == OP_SUB) ? '-' : (current->op == OP_MUL) ? '*' : '/';
+                printf(" %c ", op_char);
                 print_address(current->arg2);
                 printf("\n");
                 break;
@@ -271,24 +176,25 @@ void print_ir(TACInstruction *head) {
                 printf("\n");
                 break;
             case OP_LABEL:
-                printf("LABEL ");
-                print_address(current->result);
-                printf(":\n");
+                printf("%s:\n", current->result.content.name);
                 break;
             case OP_IFZ:
                 printf("IFZ ");
                 print_address(current->arg1);
-                printf(" GOTO ");
-                print_address(current->result);
-                printf("\n");
+                printf(" GOTO %s\n", current->result.content.name);
                 break;
             case OP_GOTO:
-                printf("GOTO ");
-                print_address(current->result);
-                printf("\n");
+                printf("GOTO %s\n", current->result.content.name);
                 break;
         }
         current = current->next;
+    }
+}
+
+// Frees all memory associated with an address's content if it's a variable name
+static void free_address_content(Address addr) {
+    if (addr.type == ADDR_VAR && addr.content.name != NULL) {
+        free(addr.content.name);
     }
 }
 
@@ -298,10 +204,11 @@ void free_ir(TACInstruction *head) {
     while (current) {
         TACInstruction *temp = current;
         current = current->next;
-        // Free dynamically allocated names within addresses
-        if (temp->result.type == ADDR_VAR || temp->result.type == ADDR_LABEL) free(temp->result.content.name);
-        if (temp->arg1.type == ADDR_VAR || temp->arg1.type == ADDR_LABEL) free(temp->arg1.content.name);
-        if (temp->arg2.type == ADDR_VAR || temp->arg2.type == ADDR_LABEL) free(temp->arg2.content.name);
+        
+        free_address_content(temp->result);
+        free_address_content(temp->arg1);
+        free_address_content(temp->arg2);
+        
         free(temp);
     }
 }
