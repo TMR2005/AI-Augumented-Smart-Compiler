@@ -1,93 +1,101 @@
 #ifndef AST_H
 #define AST_H
 
-// Enum to identify the type of an AST node
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// --- Node Type Enumeration ---
 typedef enum {
-    NODE_NUMBER,
-    NODE_VARIABLE,
-    NODE_BINOP,
-    NODE_ASSIGN,
+    NODE_STATEMENTS,
     NODE_DECLARATION,
+    NODE_ASSIGN,
     NODE_PRINT,
     NODE_IF,
-    NODE_STATEMENTS
+    NODE_BINOP,
+    NODE_VARIABLE,
+    NODE_NUMBER
 } NodeType;
 
-// Forward-declare the main AST node struct
-typedef struct ASTNode ASTNode;
+// --- AST Node Structures ---
 
-// Generic AST Node structure. All other nodes will have this as their first member.
-struct ASTNode {
+// Base struct for all nodes
+typedef struct ASTNode {
     NodeType type;
-};
+} ASTNode;
 
-// Node for a sequence of statements (like a code block)
-typedef struct {
+// Node for a list of statements
+typedef struct StatementsNode {
     ASTNode node;
-    ASTNode** statements; // Dynamic array of statement nodes
-    int count;           // Number of statements
+    ASTNode **statements;
+    int count;
+    int capacity;
 } StatementsNode;
 
-// Node for a number literal
-typedef struct {
+// --- MODIFIED STRUCTURE ---
+// Node for a variable declaration (e.g., "int x;" or "int x = 10;")
+typedef struct DeclarationNode {
+    ASTNode node;
+    char *name;
+    ASTNode *init_expr; // Can be NULL if there is no initializer
+} DeclarationNode;
+
+// Node for an assignment
+typedef struct AssignNode {
+    ASTNode node;
+    char *name;
+    ASTNode *expr;
+} AssignNode;
+
+// Node for a print statement
+typedef struct PrintNode {
+    ASTNode node;
+    ASTNode *expr;
+} PrintNode;
+
+// Node for an if-else statement
+typedef struct IfNode {
+    ASTNode node;
+    ASTNode *condition;
+    StatementsNode *if_block;
+    StatementsNode *else_block; // Can be NULL
+} IfNode;
+
+// Node for a binary operation
+typedef struct BinOpNode {
+    ASTNode node;
+    char op;
+    ASTNode *left;
+    ASTNode *right;
+} BinOpNode;
+
+// Node for referencing a variable
+typedef struct VariableNode {
+    ASTNode node;
+    char *name;
+} VariableNode;
+
+// Node for a literal number
+typedef struct NumberNode {
     ASTNode node;
     int value;
 } NumberNode;
 
-// Node for a variable reference
-typedef struct {
-    ASTNode node;
-    char* name;
-} VariableNode;
 
-// Node for a binary operation (e.g., a + b)
-typedef struct {
-    ASTNode node;
-    char op;
-    ASTNode* left;
-    ASTNode* right;
-} BinOpNode;
+// --- AST Helper Function Prototypes ---
 
-// Node for an assignment (e.g., x = 10)
-typedef struct {
-    ASTNode node;
-    char* name;
-    ASTNode* expr;
-} AssignNode;
-
-// Node for a variable declaration (e.g., int x;)
-typedef struct {
-    ASTNode node;
-    char* name;
-} DeclarationNode;
-
-// Node for a print statement
-typedef struct {
-    ASTNode node;
-    ASTNode* expr;
-} PrintNode;
-
-// Node for an if-else statement
-typedef struct {
-    ASTNode node;
-    ASTNode* condition;
-    StatementsNode* if_body;
-    StatementsNode* else_body; // Can be NULL
-} IfNode;
-
-
-// --- Function prototypes for creating nodes ---
-// (We will implement these in a separate ast.c file later)
 ASTNode* create_number_node(int value);
-ASTNode* create_variable_node(char* name);
-ASTNode* create_binop_node(char op, ASTNode* left, ASTNode* right);
-ASTNode* create_assign_node(char* name, ASTNode* expr);
-ASTNode* create_declaration_node(char* name);
-ASTNode* create_print_node(ASTNode* expr);
-ASTNode* create_if_node(ASTNode* condition, StatementsNode* if_body, StatementsNode* else_body);
+ASTNode* create_variable_node(char *name);
+ASTNode* create_binop_node(char op, ASTNode *left, ASTNode *right);
+// --- MODIFIED PROTOTYPE ---
+ASTNode* create_declaration_node(char *name, ASTNode *init_expr);
+ASTNode* create_assign_node(char *name, ASTNode *expr);
+ASTNode* create_print_node(ASTNode *expr);
+ASTNode* create_if_node(ASTNode *condition, StatementsNode *if_block, StatementsNode *else_block);
 StatementsNode* create_statements_node();
-void add_statement(StatementsNode* list, ASTNode* statement);
-
-void free_ast(ASTNode* node); // Function to free the entire tree
+void add_statement(StatementsNode *statements, ASTNode *statement);
+void free_ast(ASTNode *node);
+void print_ast(ASTNode *node, int indent);
 
 #endif // AST_H
+
