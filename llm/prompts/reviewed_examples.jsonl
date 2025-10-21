@@ -1,0 +1,984 @@
+{"original": {"input": "t1 = 10 + 50; t2 = t1 / 6; result = t2 * x;", "output": "t1 = 60; t2 = 10; result = 10 * x;"}, "ground_truth": ["t1 = 60", "t2 = t1 / 6", "result = t2 * x"]}
+{"original": {"input": "t1 = 1; t2 = t1 + 1; t3 = t2 * 25; result = 100 / t3;", "output": "t1 = 1; t2 = 2; t3 = 50; result = 2;"}, "ground_truth": ["t1 = 1", "t2 = t1 + 1", "t3 = t2 * 25", "result = 100 / t3"]}
+{"original": {"input": "t1 = x * 2; y = t1 + z;", "output": "t1 = x + x; y = t1 + z;"}, "ground_truth": ["t1 = x * 2", "y = t1 + z"]}
+{"original": {"input": "t1 = a; b = t1 + 5; c = t1 - 3;", "output": "b = a + 5; c = a - 3;"}, "ground_truth": ["t1 = a", "b = t1 + 5", "c = t1 - 3"]}
+{"original": {"input": "t1 = 32 % 5; t2 = t1 * x; t3 = t2 + 10;", "output": "t1 = 2; t2 = 2 * x; t3 = t2 + 10;"}, "ground_truth": ["t1 = 32", "t2 = t1 * x", "t3 = t2 + 10"]}
+{"original": {"input": "t1 = 10 > 5; t2 = t1 AND 0; if t2 goto L1;", "output": "t1 = 1; t2 = 0; goto L2;"}, "ground_truth": ["t1 = 10", "t2 = t1"]}
+{"original": {"input": "t1 = array_base * 8; t2 = t1 * i; temp = 0;", "output": "t1 = array_base << 3; t2 = t1 * i; temp = 0;"}, "ground_truth": ["t1 = array_base * 8", "t2 = t1 * i", "temp = 0"]}
+{"original": {"input": "t1 = y; t2 = t1; t3 = t2 + 10; result = t3;", "output": "t3 = y + 10; result = t3;"}, "ground_truth": ["t1 = y", "t2 = t1", "t3 = t2 + 10", "result = t3"]}
+{"original": {"input": "t1 = ptr; t2 = t1 + 0; a = t2;", "output": "a = ptr;"}, "ground_truth": ["t1 = ptr", "t2 = t1 + 0", "a = t2"]}
+{"original": {"input": "t1 = x * 8; y = t1 - 1;", "output": "t1 = x << 3; y = t1 - 1;"}, "ground_truth": ["t1 = x * 8", "y = t1 - 1"]}
+{"original": {"input": "t1 = 400 / 25; t2 = 50 - t1; exit t2;", "output": "t1 = 16; t2 = 34; exit 34;"}, "ground_truth": ["t1 = 16", "t2 = 50 - t1"]}
+{"original": {"input": "t1 = 0; t2 = t1 + x; y = t2;", "output": "y = x;"}, "ground_truth": ["t1 = 0", "t2 = t1 + x", "y = t2"]}
+{"original": {"input": "t1 = x; t2 = t1; t3 = y + t2; z = t3;", "output": "t3 = y + x; z = t3;"}, "ground_truth": ["t1 = x", "t2 = t1", "t3 = y + t2", "z = t3"]}
+{"original": {"input": "t1 = 15; t2 = t1 * 1; t3 = t2 + 5;", "output": "t3 = 15 + 5;"}, "ground_truth": ["t1 = 15", "t2 = t1 * 1", "t3 = t2 + 5"]}
+{"original": {"input": "t1 = 90 - (5 * 10); t2 = 90 - t1;", "output": "t1 = 40; t2 = 50;"}, "ground_truth": ["t1 = 90 - None", "t2 = 90 - t1"]}
+{"original": {"input": "t1 = x / 4; y = t1 + 1;", "output": "t1 = x >> 2; y = t1 + 1;"}, "ground_truth": ["t1 = x / 4", "y = t1 + 1"]}
+{"original": {"input": "t1 = arr_addr * 16; t2 = t1 + 4; load arr[t2];", "output": "t1 = arr_addr << 4; t2 = t1 + 4; load arr[t2];"}, "ground_truth": ["t1 = arr_addr * 16", "t2 = t1 + 4"]}
+{"original": {"input": "p1 = a; p2 = b; call function p1 p2;", "output": "call function a b;"}, "ground_truth": ["p1 = a", "p2 = b"]}
+{"original": {"input": "t1 = v; t2 = v; t3 = t1 + t2; result = t3;", "output": "t3 = v + v; result = t3;"}, "ground_truth": ["t1 = v", "t2 = v", "t3 = t1 + t2", "result = t3"]}
+{"original": {"input": "t1 = 15 + 25; t2 = t1 / 5;", "output": "t1 = 40; t2 = 8;"}, "ground_truth": ["t1 = 40", "t2 = t1 / 5"]}
+{"original": {"input": "t1 = x * 4;", "output": "t1 = x << 2;"}, "ground_truth": ["t1 = x * 4"]}
+{"original": {"input": "t1 = a; b = t1; c = b * 2;", "output": "c = a * 2;"}, "ground_truth": ["t1 = a", "b = t1", "c = b * 2"]}
+{"original": {"input": "t1 = 100 - 50; t2 = 10 * 2; t3 = t1 + t2;", "output": "t1 = 50; t2 = 20; t3 = 70;"}, "ground_truth": ["t1 = 50", "t2 = 20", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = P * 8; t2 = Q / 8;", "output": "t1 = P << 3; t2 = Q >> 3;"}, "ground_truth": ["t1 = P * 8", "t2 = Q / 8"]}
+{"original": {"input": "t1 = y; z = t1 + 5; w = t1;", "output": "z = y + 5; w = y;"}, "ground_truth": ["t1 = y", "z = t1 + 5", "w = t1"]}
+{"original": {"input": "t1 = 3.5 * 2.0; t2 = t1 - 7.0;", "output": "t1 = 7.0; t2 = 0.0;"}, "ground_truth": ["t1 = 3", "t2 = t1 - 7"]}
+{"original": {"input": "t1 = k * 2; t2 = t1 + 10;", "output": "t1 = k + k; t2 = t1 + 10;"}, "ground_truth": ["t1 = k * 2", "t2 = t1 + 10"]}
+{"original": {"input": "t1 = A; t2 = B; C = t1 + t2; D = t1 - B;", "output": "C = A + B; D = A - B;"}, "ground_truth": ["t1 = A", "t2 = B", "C = t1 + t2", "D = t1 - B"]}
+{"original": {"input": "t1 = 25 % 7; t2 = 42 / 6; t3 = t1 * t2;", "output": "t1 = 4; t2 = 7; t3 = 28;"}, "ground_truth": ["t1 = 25", "t2 = 7", "t3 = t1 * t2"]}
+{"original": {"input": "t1 = 10 * k; t2 = t1 + 5;", "output": "t3 = k << 3; t4 = k << 1; t1 = t3 + t4; t2 = t1 + 5;"}, "ground_truth": ["t1 = 10 * k", "t2 = t1 + 5"]}
+{"original": {"input": "t1 = 5; t2 = t1; t3 = t2; Result = t3 * 3;", "output": "Result = 15;"}, "ground_truth": ["t1 = 5", "t2 = t1", "t3 = t2", "Result = t3 * 3"]}
+{"original": {"input": "t1 = 0 AND 1; t2 = 5 OR t1; t3 = NOT t2;", "output": "t1 = 0; t2 = 5; t3 = NOT 5;"}, "ground_truth": ["t1 = 0", "t2 = 5", "t3 = NOT"]}
+{"original": {"input": "t1 = M * 16; t2 = N / 16;", "output": "t1 = M << 4; t2 = N >> 4;"}, "ground_truth": ["t1 = M * 16", "t2 = N / 16"]}
+{"original": {"input": "t1 = X + Y; V = t1; t2 = V; W = t2;", "output": "t1 = X + Y; V = t1; W = t1;"}, "ground_truth": ["t1 = X + Y", "V = t1", "t2 = V", "W = t2"]}
+{"original": {"input": "t1 = (3 * 4) + (20 / 4);", "output": "t1 = 17;"}, "ground_truth": []}
+{"original": {"input": "t1 = Z * 2; t2 = t1 + Z; t3 = t2 * 2;", "output": "t1 = Z + Z; t2 = t1 + Z; t3 = t2 + t2;"}, "ground_truth": ["t1 = Z * 2", "t2 = t1 + Z", "t3 = t2 * 2"]}
+{"original": {"input": "t1 = - (10 * 3); t2 = 10 * t1;", "output": "t1 = -30; t2 = -300;"}, "ground_truth": ["t2 = 10 * t1"]}
+{"original": {"input": "t1 = array[i]; Ptr = t1; Value = Ptr + 1;", "output": "t1 = array[i]; Value = t1 + 1;"}, "ground_truth": ["t1 = array", "Ptr = t1", "Value = Ptr + 1"]}
+{"original": {"input": "t1 = 5 * 2; t2 = P * 4; t3 = t1 + t2; Result = t3;", "output": "t1 = 10; t2 = P << 2; Result = t1 + t2;"}, "ground_truth": ["t1 = 10", "t2 = P * 4", "t3 = t1 + t2", "Result = t3"]}
+{"original": {"input": "t1 = 5 * 8; t2 = t1 - 4; t3 = t2 / 4;", "output": "t1 = 40; t2 = 36; t3 = 9;"}, "ground_truth": ["t1 = 40", "t2 = t1 - 4", "t3 = t2 / 4"]}
+{"original": {"input": "t1 = 1 < 0; t2 = 1 OR 0; t3 = t1 AND t2;", "output": "t1 = 0; t2 = 1; t3 = 0;"}, "ground_truth": ["t1 = 1", "t2 = 1", "t3 = t1"]}
+{"original": {"input": "t1 = 4 * 16; t2 = base + t1;", "output": "t1 = 64; t2 = base + 64;"}, "ground_truth": ["t1 = 64", "t2 = base + t1"]}
+{"original": {"input": "t1 = 20 - 30; t2 = t1 * -2;", "output": "t1 = -10; t2 = 20;"}, "ground_truth": ["t1 = -10", "t2 = t1 * None"]}
+{"original": {"input": "t1 = 100 / 5; t2 = 7 % 3;", "output": "t1 = 20; t2 = 1;"}, "ground_truth": ["t1 = 20", "t2 = 7"]}
+{"original": {"input": "t1 = (1000 - 500) + 10; x = t1;", "output": "t1 = 510; x = 510;"}, "ground_truth": ["x = t1"]}
+{"original": {"input": "t1 = x * 8;", "output": "t1 = x << 3;"}, "ground_truth": ["t1 = x * 8"]}
+{"original": {"input": "t1 = y / 4; t2 = t1 + 1;", "output": "t1 = y >> 2; t2 = t1 + 1;"}, "ground_truth": ["t1 = y / 4", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = z * 2; w = t1 + 5;", "output": "t1 = z + z; w = t1 + 5;"}, "ground_truth": ["t1 = z * 2", "w = t1 + 5"]}
+{"original": {"input": "t1 = i * 4; addr = array + t1;", "output": "t1 = i << 2; addr = array + t1;"}, "ground_truth": ["t1 = i * 4", "addr = array + t1"]}
+{"original": {"input": "t1 = a * 16; b = t1 / 4;", "output": "t1 = a << 4; b = a << 2;"}, "ground_truth": ["t1 = a * 16", "b = t1 / 4"]}
+{"original": {"input": "t1 = a; b = t1 + 5; c = b;", "output": "b = a + 5; c = a + 5;"}, "ground_truth": ["t1 = a", "b = t1 + 5", "c = b"]}
+{"original": {"input": "t1 = x; t2 = t1; y = t2 * 3;", "output": "y = x * 3;"}, "ground_truth": ["t1 = x", "t2 = t1", "y = t2 * 3"]}
+{"original": {"input": "t1 = z; t2 = t1; t3 = t2 + 1;", "output": "t3 = z + 1;"}, "ground_truth": ["t1 = z", "t2 = t1", "t3 = t2 + 1"]}
+{"original": {"input": "t1 = 5; t2 = i * t1; j = t2;", "output": "t2 = i * 5; j = i * 5;"}, "ground_truth": ["t1 = 5", "t2 = i * t1", "j = t2"]}
+{"original": {"input": "t_x = A[i]; t_y = t_x; result = t_y + 1;", "output": "t_x = A[i]; result = t_x + 1;"}, "ground_truth": ["t_x = A", "t_y = t_x", "result = t_y + 1"]}
+{"original": {"input": "t1 = x; t2 = y; temp = t1 + t2; result = temp;", "output": "temp = x + y; result = temp;"}, "ground_truth": ["t1 = x", "t2 = y", "temp = t1 + t2", "result = temp"]}
+{"original": {"input": "t1 = 50; p = t1; q = p - 10;", "output": "p = 50; q = 40;"}, "ground_truth": ["t1 = 50", "p = t1", "q = p - 10"]}
+{"original": {"input": "t1 = 10 + 20; t2 = t1 * 3; x = t2 / 5;", "output": "t1 = 30; t2 = 90; x = 18;"}, "ground_truth": ["t1 = 30", "t2 = t1 * 3", "x = t2 / 5"]}
+{"original": {"input": "t1 = 1; t2 = 5 < 2; t3 = t1 AND t2; result = t3 OR 0;", "output": "t1 = 1; t2 = 0; t3 = 0; result = 0;"}, "ground_truth": ["t1 = 1", "t2 = 5", "t3 = t1", "result = t3"]}
+{"original": {"input": "t1 = 100.0 / 4.0; t2 = t1 + 0.5; final = t2 * 2.0;", "output": "t1 = 25.0; t2 = 25.5; final = 51.0;"}, "ground_truth": ["t1 = 100", "t2 = t1 + 0", "final = t2 * 2"]}
+{"original": {"input": "t1 = 4 * 16; t2 = array_base + t1; LOAD R1, t2; t3 = R1 + 1;", "output": "t1 = 64; t2 = array_base + 64; LOAD R1, t2; t3 = R1 + 1;"}, "ground_truth": ["t1 = 64", "t2 = array_base + t1", "t3 = R1 + 1"]}
+{"original": {"input": "t1 = A; B = t1 + 10; C = t1 * 5;", "output": "B = A + 10; C = A * 5;"}, "ground_truth": ["t1 = A", "B = t1 + 10", "C = t1 * 5"]}
+{"original": {"input": "t1 = X * 2; Y = t1 + 5;", "output": "t1 = X + X; Y = t1 + 5;"}, "ground_truth": ["t1 = X * 2", "Y = t1 + 5"]}
+{"original": {"input": "t2 = Z * 8; Q = t2 - 1;", "output": "t2 = Z << 3; Q = t2 - 1;"}, "ground_truth": ["t2 = Z * 8", "Q = t2 - 1"]}
+{"original": {"input": "t3 = W / 4; R = t3 + W;", "output": "t3 = W >> 2; R = t3 + W;"}, "ground_truth": ["t3 = W / 4", "R = t3 + W"]}
+{"original": {"input": "t4 = index * 16; ptr = base + t4; *ptr = val;", "output": "t4 = index << 4; ptr = base + t4; *ptr = val;"}, "ground_truth": ["t4 = index * 16", "ptr = base + t4"]}
+{"original": {"input": "t5 = 100 - 90; t6 = t5 * 2; result = t6 + 5;", "output": "t5 = 10; t6 = 20; result = 25;"}, "ground_truth": ["t5 = 10", "t6 = t5 * 2", "result = t6 + 5"]}
+{"original": {"input": "t1 = a + b; x = t1 * 2; t2 = a + b; y = t2 - 5;", "output": "t1 = a + b; x = t1 * 2; y = t1 - 5;"}, "ground_truth": ["t1 = a + b", "x = t1 * 2", "t2 = a + b", "y = t2 - 5"]}
+{"original": {"input": "t3 = c - d; z = t3 / 3; t4 = c - d; w = t4 * 7; t5 = c - d;", "output": "t3 = c - d; z = t3 / 3; w = t3 * 7; t5 = t3;"}, "ground_truth": ["t3 = c - d", "z = t3 / 3", "t4 = c - d", "w = t4 * 7", "t5 = c - d"]}
+{"original": {"input": "t1 = P; Q = t1; R = Q + 1; S = R * 2;", "output": "R = P + 1; S = R * 2;"}, "ground_truth": ["t1 = P", "Q = t1", "R = Q + 1", "S = R * 2"]}
+{"original": {"input": "t2 = X; t3 = t2; Y = t3 / 10; X = 0;", "output": "t3 = X; Y = t3 / 10; X = 0;"}, "ground_truth": ["t2 = X", "t3 = t2", "Y = t3 / 10", "X = 0"]}
+{"original": {"input": "t1 = x * 1; t2 = t1 + 0; result = t2 * 2;", "output": "result = x << 1;"}, "ground_truth": ["t1 = x * 1", "t2 = t1 + 0", "result = t2 * 2"]}
+{"original": {"input": "t1 = 1; goto L1; t2 = 2; L1: result = t1;", "output": "t1 = 1; goto L1; L1: result = t1;"}, "ground_truth": ["t1 = 1", "t2 = 2"]}
+{"original": {"input": "t4 = 5; t5 = 10; t6 = 50 / t4; t7 = t6 * t5; final = t7;", "output": "t4 = 5; t5 = 10; t6 = 10; t7 = 100; final = t7;"}, "ground_truth": ["t4 = 5", "t5 = 10", "t6 = 50 / t4", "t7 = t6 * t5", "final = t7"]}
+{"original": {"input": "t1 = 10 / 2; t2 = t1; result = t2 * 4;", "output": "result = 20;"}, "ground_truth": ["t1 = 5", "t2 = t1", "result = t2 * 4"]}
+{"original": {"input": "t_unused = 5 + 5; t_used = A * B; C = t_used + 1;", "output": "t_used = A * B; C = t_used + 1;"}, "ground_truth": ["t_unused = 10", "t_used = A * B", "C = t_used + 1"]}
+{"original": {"input": "t1 = P; Q = t1; t2 = Q; R = t2 / 5;", "output": "R = P / 5;"}, "ground_truth": ["t1 = P", "Q = t1", "t2 = Q", "R = t2 / 5"]}
+{"original": {"input": "t1 = 10 + 5; t2 = t1 * 2; t3 = t2 / 5;", "output": "t1 = 15; t2 = 30; t3 = 6;"}, "ground_truth": ["t1 = 15", "t2 = t1 * 2", "t3 = t2 / 5"]}
+{"original": {"input": "t1 = 3.14159 * 2.0; result = t1 + offset;", "output": "t1 = 6.28318; result = 6.28318 + offset;"}, "ground_truth": ["t1 = 3", "result = t1 + offset"]}
+{"original": {"input": "t_idx = base + 4 * 8; array_access = M[t_idx];", "output": "t_idx = base + 32; array_access = M[t_idx];"}, "ground_truth": ["t_idx = base + 4", "array_access = M"]}
+{"original": {"input": "a = x; b = a + 1; c = b * a;", "output": "a = x; b = x + 1; c = b * x;"}, "ground_truth": ["a = x", "b = a + 1", "c = b * a"]}
+{"original": {"input": "t_bool = (100 > 50) AND (2 != 3); if t_bool == 1 goto L1;", "output": "t_bool = 1; if 1 == 1 goto L1;"}, "ground_truth": []}
+{"original": {"input": "t1 = count * 2; t2 = t1 + 5;", "output": "t1 = count + count; t2 = t1 + 5;"}, "ground_truth": ["t1 = count * 2", "t2 = t1 + 5"]}
+{"original": {"input": "t_mul = index * 8; address = base + t_mul;", "output": "t_mul = index << 3; address = base + t_mul;"}, "ground_truth": ["t_mul = index * 8", "address = base + t_mul"]}
+{"original": {"input": "t_div = variable / 4; t_rem = variable % 4;", "output": "t_div = variable >> 2; t_rem = variable & 3;"}, "ground_truth": ["t_div = variable / 4", "t_rem = variable"]}
+{"original": {"input": "t_copy = initial_value; result = t_copy / 2; next_val = t_copy + 1;", "output": "result = initial_value / 2; next_val = initial_value + 1;"}, "ground_truth": ["t_copy = initial_value", "result = t_copy / 2", "next_val = t_copy + 1"]}
+{"original": {"input": "t_ten = v * 10; output = t_ten / 2;", "output": "t_tmp1 = v << 3; t_ten = t_tmp1 + (v << 1); output = t_ten / 2;"}, "ground_truth": ["t_ten = v * 10", "output = t_ten / 2"]}
+{"original": {"input": "const_1 = 20; const_2 = const_1 + 5; t_final = const_2 / 5;", "output": "const_1 = 20; const_2 = 25; t_final = 5;"}, "ground_truth": ["const_1 = 20", "const_2 = const_1 + 5", "t_final = const_2 / 5"]}
+{"original": {"input": "t_val = base_addr; M[t_val] = 0; t_val = t_val + 4; M[t_val] = 1;", "output": "M[base_addr] = 0; base_addr = base_addr + 4; M[base_addr] = 1;"}, "ground_truth": ["t_val = base_addr", "t_val = t_val + 4"]}
+{"original": {"input": "t1 = 100 - 50; t2 = t1 * 3; t3 = t2 + 10;", "output": "t1 = 50; t2 = 150; t3 = 160;"}, "ground_truth": ["t1 = 50", "t2 = t1 * 3", "t3 = t2 + 10"]}
+{"original": {"input": "t_idx = i * 16; M[t_idx] = 1; t_next = t_idx + 16;", "output": "t_idx = i << 4; M[t_idx] = 1; t_next = t_idx + 16;"}, "ground_truth": ["t_idx = i * 16", "t_next = t_idx + 16"]}
+{"original": {"input": "x = 5; y = x; z = y + x; w = z * y;", "output": "x = 5; y = 5; z = 10; w = 50;"}, "ground_truth": ["x = 5", "y = x", "z = y + x", "w = z * y"]}
+{"original": {"input": "t_init = 90; t_copy = t_init; result = t_copy / 3; t_init = 0;", "output": "t_init = 90; result = 90 / 3; t_init = 0;"}, "ground_truth": ["t_init = 90", "t_copy = t_init", "result = t_copy / 3", "t_init = 0"]}
+{"original": {"input": "t_idx_const = 10; t_offset = t_idx_const + 2; t_arr_lookup = M[t_offset];", "output": "t_idx_const = 10; t_offset = 12; t_arr_lookup = M[12];"}, "ground_truth": ["t_idx_const = 10", "t_offset = t_idx_const + 2", "t_arr_lookup = M"]}
+{"original": {"input": "t_sq = val * val; t_cube = t_sq * val; t_fourth = t_cube * val;", "output": "t_sq = val * val; t_cube = t_sq * val; t_fourth = t_sq * t_sq;"}, "ground_truth": ["t_sq = val * val", "t_cube = t_sq * val", "t_fourth = t_cube * val"]}
+{"original": {"input": "t_ptr = array_base; t_load = t_ptr; final = M[t_load];", "output": "t_ptr = array_base; final = M[array_base];"}, "ground_truth": ["t_ptr = array_base", "t_load = t_ptr", "final = M"]}
+{"original": {"input": "t3 = 100 / 4; t4 = 10 % 3;", "output": "t3 = 25; t4 = 1;"}, "ground_truth": ["t3 = 25", "t4 = 10"]}
+{"original": {"input": "t5 = 1 < 0; t6 = 4 == 4;", "output": "t5 = 0; t6 = 1;"}, "ground_truth": ["t5 = 1", "t6 = 4"]}
+{"original": {"input": "t7 = 3.5 + 1.5; result = t7;", "output": "t7 = 5.0; result = t7;"}, "ground_truth": ["t7 = 3", "result = t7"]}
+{"original": {"input": "t8 = 100 - 50; t9 = t8 * 2;", "output": "t8 = 50; t9 = 100;"}, "ground_truth": ["t8 = 50", "t9 = t8 * 2"]}
+{"original": {"input": "t10 = 5 + 5; t11 = t10 * 2; final = t11 - 5;", "output": "t10 = 10; t11 = 20; final = 15;"}, "ground_truth": ["t10 = 10", "t11 = t10 * 2", "final = t11 - 5"]}
+{"original": {"input": "t12 = 4 * (10 / 2) + 5;", "output": "t12 = 25;"}, "ground_truth": ["t12 = 4 * None"]}
+{"original": {"input": "t13 = x * 8;", "output": "t13 = x << 3;"}, "ground_truth": ["t13 = x * 8"]}
+{"original": {"input": "t14 = y * 2; a = t14;", "output": "t14 = y + y; a = t14;"}, "ground_truth": ["t14 = y * 2", "a = t14"]}
+{"original": {"input": "t15 = z / 4;", "output": "t15 = z >> 2;"}, "ground_truth": ["t15 = z / 4"]}
+{"original": {"input": "t16 = var * 5;", "output": "t16 = (var << 2) + var;"}, "ground_truth": ["t16 = var * 5"]}
+{"original": {"input": "t17 = p * 3;", "output": "t17 = p + p + p;"}, "ground_truth": ["t17 = p * 3"]}
+{"original": {"input": "t19 = c; d = t19 + 5;", "output": "d = c + 5;"}, "ground_truth": ["t19 = c", "d = t19 + 5"]}
+{"original": {"input": "t20 = a; t21 = t20; b = t21 * 2;", "output": "b = a * 2;"}, "ground_truth": ["t20 = a", "t21 = t20", "b = t21 * 2"]}
+{"original": {"input": "t22 = &arr[i]; p = t22; *p = 10;", "output": "*(&arr[i]) = 10;"}, "ground_truth": ["p = t22"]}
+{"original": {"input": "t23 = 10; t24 = t23 + 5; x = t24;", "output": "x = 15;"}, "ground_truth": ["t23 = 10", "t24 = t23 + 5", "x = t24"]}
+{"original": {"input": "tmp = 7; res = tmp * 4;", "output": "res = 7 << 2;"}, "ground_truth": ["tmp = 7", "res = tmp * 4"]}
+{"original": {"input": "r1 = base; r2 = r1; r3 = r2; result = r3 + 1;", "output": "result = base + 1;"}, "ground_truth": ["r1 = base", "r2 = r1", "r3 = r2", "result = r3 + 1"]}
+{"original": {"input": "t1 = 15 + 27; t2 = t1 / 3;", "output": "t1 = 42; t2 = 14;"}, "ground_truth": ["t1 = 42", "t2 = t1 / 3"]}
+{"original": {"input": "t1 = 50 * 0; t2 = t1 + x;", "output": "t1 = 0; t2 = x;"}, "ground_truth": ["t1 = 0", "t2 = t1 + x"]}
+{"original": {"input": "base = 100; offset = 4 * 8; t1 = base + offset;", "output": "base = 100; offset = 32; t1 = 132;"}, "ground_truth": ["base = 100", "offset = 32", "t1 = base + offset"]}
+{"original": {"input": "f1 = 3.14 * 2.0; f2 = f1 - 0.28;", "output": "f1 = 6.28; f2 = 6.0;"}, "ground_truth": ["f1 = 3", "f2 = f1 - 0"]}
+{"original": {"input": "t1 = (40 % 7) * 2; t2 = t1 + 1;", "output": "t1 = 10; t2 = 11;"}, "ground_truth": ["t2 = t1 + 1"]}
+{"original": {"input": "t1 = 1000 / 10; t2 = 5 - 5; t3 = t1 + t2;", "output": "t1 = 100; t2 = 0; t3 = 100;"}, "ground_truth": ["t1 = 100", "t2 = 0", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = x; y = t1 + z;", "output": "y = x + z;"}, "ground_truth": ["t1 = x", "y = t1 + z"]}
+{"original": {"input": "a = b; c = a; d = c * 5;", "output": "d = b * 5;"}, "ground_truth": ["a = b", "c = a", "d = c * 5"]}
+{"original": {"input": "ptr = &data[0]; t1 = ptr; t1[4] = 99;", "output": "ptr = &data[0]; ptr[4] = 99;"}, "ground_truth": ["t1 = ptr"]}
+{"original": {"input": "temp = A; B = temp; C = B + 10;", "output": "C = A + 10;"}, "ground_truth": ["temp = A", "B = temp", "C = B + 10"]}
+{"original": {"input": "R1 = 5; t1 = R1; t2 = t1 + 10;", "output": "t2 = 15;"}, "ground_truth": ["R1 = 5", "t1 = R1", "t2 = t1 + 10"]}
+{"original": {"input": "t_addr = &x; p = t_addr; *p = 1; t4 = y + p;", "output": "t_addr = &x; *t_addr = 1; t4 = y + t_addr;"}, "ground_truth": ["p = t_addr", "t4 = y + p"]}
+{"original": {"input": "t1 = x * 2; y = t1 + 1;", "output": "t1 = x + x; y = t1 + 1;"}, "ground_truth": ["t1 = x * 2", "y = t1 + 1"]}
+{"original": {"input": "t1 = y / 8; z = t1 + 5;", "output": "t1 = y >> 3; z = t1 + 5;"}, "ground_truth": ["t1 = y / 8", "z = t1 + 5"]}
+{"original": {"input": "t1 = 16 * z; return t1;", "output": "t1 = z << 4; return t1;"}, "ground_truth": ["t1 = 16 * z"]}
+{"original": {"input": "t1 = (p + q) / 4; t3 = t1 - 1;", "output": "t2 = p + q; t1 = t2 >> 2; t3 = t1 - 1;"}, "ground_truth": ["t3 = t1 - 1"]}
+{"original": {"input": "t1 = 32 * (a + b); t2 = t1 / 2;", "output": "t3 = a + b; t1 = t3 << 5; t2 = t1 >> 1;"}, "ground_truth": ["t1 = 32 * None", "t2 = t1 / 2"]}
+{"original": {"input": "t1 = k * 9; t2 = t1 + 1;", "output": "t3 = k << 3; t1 = t3 + k; t2 = t1 + 1;"}, "ground_truth": ["t1 = k * 9", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = 5 + 15; t2 = t1 * 2; result = t2 + 1;", "output": "result = 41;"}, "ground_truth": ["t1 = 20", "t2 = t1 * 2", "result = t2 + 1"]}
+{"original": {"input": "t3 = x * 4; t4 = y / 8; t5 = z * 16;", "output": "t3 = x << 2; t4 = y >> 3; t5 = z << 4;"}, "ground_truth": ["t3 = x * 4", "t4 = y / 8", "t5 = z * 16"]}
+{"original": {"input": "t6 = a; t7 = t6 + b; c = t7; t6 = 0;", "output": "t7 = a + b; c = t7; t6 = 0;"}, "ground_truth": ["t6 = a", "t7 = t6 + b", "c = t7", "t6 = 0"]}
+{"original": {"input": "t8 = 100 - 50; t9 = t8 / 5; t10 = t9 + 2; final = t10;", "output": "final = 12;"}, "ground_truth": ["t8 = 50", "t9 = t8 / 5", "t10 = t9 + 2", "final = t10"]}
+{"original": {"input": "t11 = p + q; r = 10; s = p + q; t = t11 + s;", "output": "t11 = p + q; r = 10; s = t11; t = t11 + s;"}, "ground_truth": ["t11 = p + q", "r = 10", "s = p + q", "t = t11 + s"]}
+{"original": {"input": "t12 = m * 6; t13 = n * 2;", "output": "t12 = m << 2; t14 = m << 1; t12 = t12 + t14; t13 = n + n;"}, "ground_truth": ["t12 = m * 6", "t13 = n * 2"]}
+{"original": {"input": "t15 = A; t16 = t15; B = t16 + 5; t15 = 99;", "output": "t16 = A; B = t16 + 5; t15 = 99;"}, "ground_truth": ["t15 = A", "t16 = t15", "B = t16 + 5", "t15 = 99"]}
+{"original": {"input": "t17 = 3 * 20; if 10 > 5 goto L1; L1: x = t17 + 1;", "output": "x = 61;"}, "ground_truth": ["t17 = 60"]}
+{"original": {"input": "t18 = (a + b) * c; d = (a + b) * c; e = t18 + d;", "output": "t18 = (a + b) * c; d = t18; e = t18 + d;"}, "ground_truth": ["e = t18 + d"]}
+{"original": {"input": "t19 = x * 7; t20 = x * 8;", "output": "t20 = x << 3; t21 = t20 - x; t19 = t21;"}, "ground_truth": ["t19 = x * 7", "t20 = x * 8"]}
+{"original": {"input": "t22 = i; j = t22 + 1; k = j; i = 0;", "output": "j = i + 1; k = j; i = 0;"}, "ground_truth": ["t22 = i", "j = t22 + 1", "k = j", "i = 0"]}
+{"original": {"input": "t23 = -(-12); t24 = 50 / 2; sum = t23 + t24;", "output": "sum = 37;"}, "ground_truth": ["t24 = 25", "sum = t23 + t24"]}
+{"original": {"input": "t27 = 4.0 * 2.5; t28 = t27 / 10.0; f = t28;", "output": "f = 1.0;"}, "ground_truth": ["t27 = 4", "t28 = t27 / 10", "f = t28"]}
+{"original": {"input": "t29 = M + N; t30 = M + N; t31 = t29 * 2;", "output": "t29 = M + N; t30 = t29; t31 = t29 << 1;"}, "ground_truth": ["t29 = M + N", "t30 = M + N", "t31 = t29 * 2"]}
+{"original": {"input": "t32 = 1; t33 = 2; t32 = t33 + 10; result = t32;", "output": "t33 = 2; result = 12;"}, "ground_truth": ["t32 = 1", "t33 = 2", "t32 = t33 + 10", "result = t32"]}
+{"original": {"input": "t34 = 100; t35 = t34; t36 = t35; t37 = t36 * 2;", "output": "t34 = 100; t37 = t34 * 2;"}, "ground_truth": ["t34 = 100", "t35 = t34", "t36 = t35", "t37 = t36 * 2"]}
+{"original": {"input": "t38 = 1 == 0; if t38 goto L2; x = 5; L2: x = 0;", "output": "x = 0;"}, "ground_truth": ["t38 = 1", "x = 5"]}
+{"original": {"input": "t39 = (A * B) / 4; t40 = A * B; t41 = t40 + 1;", "output": "t40 = A * B; t39 = t40 >> 2; t41 = t40 + 1;"}, "ground_truth": ["t40 = A * B", "t41 = t40 + 1"]}
+{"original": {"input": "L3: t42 = H + I; t43 = J + K; t44 = H + I; if condition goto L3;", "output": "t42 = H + I; L3: t43 = J + K; t44 = t42; if condition goto L3;"}, "ground_truth": ["t43 = J + K", "t44 = H + I"]}
+{"original": {"input": "t1 = 15 + 5; t2 = t1 * 3; t3 = t2 - 10;", "output": "t1 = 20; t2 = 60; t3 = 50;"}, "ground_truth": ["t1 = 20", "t2 = t1 * 3", "t3 = t2 - 10"]}
+{"original": {"input": "t1 = i * 8; t2 = j / 4; t3 = t1 + t2;", "output": "t1 = i << 3; t2 = j >> 2; t3 = t1 + t2;"}, "ground_truth": ["t1 = i * 8", "t2 = j / 4", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = a; t2 = b; t3 = t1 + t2; result = t3;", "output": "t1 = a; t2 = b; t3 = a + b; result = t3;"}, "ground_truth": ["t1 = a", "t2 = b", "t3 = t1 + t2", "result = t3"]}
+{"original": {"input": "t1 = (100 / 25) * 5; t2 = t1 + 1;", "output": "t1 = 20; t2 = 21;"}, "ground_truth": ["t2 = t1 + 1"]}
+{"original": {"input": "t1 = index * 16; load arr_val = M[t1];", "output": "t1 = index << 4; load arr_val = M[t1];"}, "ground_truth": ["t1 = index * 16"]}
+{"original": {"input": "tmp1 = var_x; tmp2 = tmp1; final = tmp2 + 5;", "output": "tmp1 = var_x; final = var_x + 5;"}, "ground_truth": ["tmp1 = var_x", "tmp2 = tmp1", "final = tmp2 + 5"]}
+{"original": {"input": "t1 = 1 AND 0; t2 = 5 OR 3; t3 = t1 + t2;", "output": "t1 = 0; t2 = 7; t3 = 7;"}, "ground_truth": ["t1 = 1", "t2 = 5", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = count * 7; t2 = t1 - count;", "output": "t1 = (count << 3) - count; t2 = t1 - count;"}, "ground_truth": ["t1 = count * 7", "t2 = t1 - count"]}
+{"original": {"input": "t1 = 99; t2 = t1; t3 = t2; t4 = t3 * 2;", "output": "t1 = 99; t4 = 99 * 2;"}, "ground_truth": ["t1 = 99", "t2 = t1", "t3 = t2", "t4 = t3 * 2"]}
+{"original": {"input": "t1 = 100 > 50; if t1 goto L_end; t2 = 0;", "output": "if 1 goto L_end; t2 = 0;"}, "ground_truth": ["t1 = 100", "t2 = 0"]}
+{"original": {"input": "t1 = array_offset * 2; base_ptr = ptr + t1;", "output": "t1 = array_offset << 1; base_ptr = ptr + t1;"}, "ground_truth": ["t1 = array_offset * 2", "base_ptr = ptr + t1"]}
+{"original": {"input": "v1 = source; v2 = v1; v3 = v2 + 10; v4 = v1;", "output": "v1 = source; v3 = source + 10; v4 = source;"}, "ground_truth": ["v1 = source", "v2 = v1", "v3 = v2 + 10", "v4 = v1"]}
+{"original": {"input": "t1 = 4.0 / 0.25; t2 = t1 * 2.0;", "output": "t1 = 16.0; t2 = 32.0;"}, "ground_truth": ["t1 = 4", "t2 = t1 * 2"]}
+{"original": {"input": "t1 = x MOD 8; t2 = y MOD 16;", "output": "t1 = x & 7; t2 = y & 15;"}, "ground_truth": ["t1 = x", "t2 = y"]}
+{"original": {"input": "temp_a = 5; temp_b = temp_a; temp_c = temp_b; result = temp_c;", "output": "temp_a = 5; result = 5;"}, "ground_truth": ["temp_a = 5", "temp_b = temp_a", "temp_c = temp_b", "result = temp_c"]}
+{"original": {"input": "t1 = 0 - (-10); t2 = t1 * 1;", "output": "t1 = 10; t2 = 10;"}, "ground_truth": ["t1 = 0 - None", "t2 = t1 * 1"]}
+{"original": {"input": "t1 = offset * 32; t2 = t1 + base;", "output": "t1 = offset << 5; t2 = t1 + base;"}, "ground_truth": ["t1 = offset * 32", "t2 = t1 + base"]}
+{"original": {"input": "val = param; if (val == 0) goto L_skip; val2 = val;", "output": "val = param; if (val == 0) goto L_skip; val2 = param;"}, "ground_truth": ["val = param", "val2 = val"]}
+{"original": {"input": "t1 = 1 + 1; t2 = t1 + 3; t3 = t2 - t1;", "output": "t1 = 2; t2 = 5; t3 = 3;"}, "ground_truth": ["t1 = 2", "t2 = t1 + 3", "t3 = t2 - t1"]}
+{"original": {"input": "t1 = loop_ctr * 9; t2 = t1 + 1;", "output": "t1 = (loop_ctr << 3) + loop_ctr; t2 = t1 + 1;"}, "ground_truth": ["t1 = loop_ctr * 9", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = 10 + 5; t2 = t1 * 2; t3 = t2 - 5;", "output": "t1 = 15; t2 = 30; t3 = 25;"}, "ground_truth": ["t1 = 15", "t2 = t1 * 2", "t3 = t2 - 5"]}
+{"original": {"input": "t1 = 100 / 4; t2 = t1 + x; t3 = t2 * 0;", "output": "t1 = 25; t2 = 25 + x; t3 = 0;"}, "ground_truth": ["t1 = 25", "t2 = t1 + x", "t3 = t2 * 0"]}
+{"original": {"input": "t1 = 5 > 2; t2 = 0 || t1; t3 = t2 && 1;", "output": "t1 = 1; t2 = 1; t3 = 1;"}, "ground_truth": ["t1 = 5", "t2 = 0", "t3 = t2"]}
+{"original": {"input": "t1 = 1 << 3; t2 = a + t1; t3 = b - t1;", "output": "t1 = 8; t2 = a + 8; t3 = b - 8;"}, "ground_truth": ["t1 = 1", "t2 = a + t1", "t3 = b - t1"]}
+{"original": {"input": "t1 = 9 - 100; t2 = t1 - 1; x = 50 + 1;", "output": "t1 = -91; t2 = -92; x = 51;"}, "ground_truth": ["t1 = -91", "t2 = t1 - 1", "x = 51"]}
+{"original": {"input": "t1 = 7 % 3; t2 = 10 / t1; y = t2 * 3;", "output": "t1 = 1; t2 = 10; y = 30;"}, "ground_truth": ["t1 = 7", "t2 = 10 / t1", "y = t2 * 3"]}
+{"original": {"input": "t1 = x * 8; t2 = y * 4; t3 = z * 2;", "output": "t1 = x << 3; t2 = y << 2; t3 = z + z;"}, "ground_truth": ["t1 = x * 8", "t2 = y * 4", "t3 = z * 2"]}
+{"original": {"input": "t1 = a / 4; t2 = b / 8; t3 = c / 16;", "output": "t1 = a >> 2; t2 = b >> 3; t3 = c >> 4;"}, "ground_truth": ["t1 = a / 4", "t2 = b / 8", "t3 = c / 16"]}
+{"original": {"input": "t1 = y * 2; t2 = t1 + z; t3 = t1 * 1;", "output": "t1 = y + y; t2 = t1 + z; t3 = t1;"}, "ground_truth": ["t1 = y * 2", "t2 = t1 + z", "t3 = t1 * 1"]}
+{"original": {"input": "t1 = a; t2 = t1 + b; t3 = t2 - 5; x = t1;", "output": "t2 = a + b; t3 = t2 - 5; x = a;"}, "ground_truth": ["t1 = a", "t2 = t1 + b", "t3 = t2 - 5", "x = t1"]}
+{"original": {"input": "t1 = 5; x = t1; y = x * 10; z = t1 + 2;", "output": "x = 5; y = 50; z = 7;"}, "ground_truth": ["t1 = 5", "x = t1", "y = x * 10", "z = t1 + 2"]}
+{"original": {"input": "t1 = a + b; t2 = t1; c = t2; d = c;", "output": "t1 = a + b; c = t1; d = t1;"}, "ground_truth": ["t1 = a + b", "t2 = t1", "c = t2", "d = c"]}
+{"original": {"input": "L1: t1 = x; if t1 > 10 goto L2; x = t1 + 1; goto L1;", "output": "L1: if x > 10 goto L2; x = x + 1; goto L1;"}, "ground_truth": ["x = t1 + 1"]}
+{"original": {"input": "a = b + c; d = a; e = d + 1; f = d;", "output": "a = b + c; e = a + 1; f = a;"}, "ground_truth": ["a = b + c", "d = a", "e = d + 1", "f = d"]}
+{"original": {"input": "t1 = 100; t2 = 50; x = t1 + t2; y = t2; z = y; return x;", "output": "x = 150; z = 50; return x;"}, "ground_truth": ["t1 = 100", "t2 = 50", "x = t1 + t2", "y = t2", "z = y"]}
+{"original": {"input": "t1 = a * b; t2 = c + d; t3 = a * b; y = t1 + t3;", "output": "t1 = a * b; t2 = c + d; y = t1 + t1;"}, "ground_truth": ["t1 = a * b", "t2 = c + d", "t3 = a * b", "y = t1 + t3"]}
+{"original": {"input": "t1 = x + y; t2 = 5; t3 = x + y; z = t1 + t3;", "output": "t1 = x + y; t2 = 5; z = t1 + t1;"}, "ground_truth": ["t1 = x + y", "t2 = 5", "t3 = x + y", "z = t1 + t3"]}
+{"original": {"input": "t1 = a + 5; t2 = b * 3; t3 = a + 5; t4 = t1 + t3; t5 = b * 3;", "output": "t1 = a + 5; t2 = b * 3; t4 = t1 + t1; t5 = t2;"}, "ground_truth": ["t1 = a + 5", "t2 = b * 3", "t3 = a + 5", "t4 = t1 + t3", "t5 = b * 3"]}
+{"original": {"input": "t1 = 5 + 3; t2 = t1 * 2; if t2 > 15 goto L1; t3 = 10 / 2;", "output": "t1 = 8; t2 = 16; if 16 > 15 goto L1; t3 = 5;"}, "ground_truth": ["t1 = 8", "t2 = t1 * 2", "t3 = 5"]}
+{"original": {"input": "t1 = 5 < 10; t2 = 20 / 4; t3 = t1 * t2;", "output": "t1 = 1; t2 = 5; t3 = 5;"}, "ground_truth": ["t1 = 5", "t2 = 5", "t3 = t1 * t2"]}
+{"original": {"input": "t1 = x * 2; t2 = t1 + y;", "output": "t1 = x + x; t2 = t1 + y;"}, "ground_truth": ["t1 = x * 2", "t2 = t1 + y"]}
+{"original": {"input": "t1 = y / 4; t2 = t1 + 10;", "output": "t1 = y >> 2; t2 = t1 + 10;"}, "ground_truth": ["t1 = y / 4", "t2 = t1 + 10"]}
+{"original": {"input": "t1 = A; B = t1; C = B + 5;", "output": "B = A; C = A + 5;"}, "ground_truth": ["t1 = A", "B = t1", "C = B + 5"]}
+{"original": {"input": "t1 = 10; t2 = t1 + 5; x = t2;", "output": "x = 15;"}, "ground_truth": ["t1 = 10", "t2 = t1 + 5", "x = t2"]}
+{"original": {"input": "t1 = 10 - 20; t2 = t1 + 5; t3 = t2 * 0;", "output": "t1 = -10; t2 = -5; t3 = 0;"}, "ground_truth": ["t1 = -10", "t2 = t1 + 5", "t3 = t2 * 0"]}
+{"original": {"input": "t1 = ptr * 8; t2 = t1 + base;", "output": "t1 = ptr << 3; t2 = t1 + base;"}, "ground_truth": ["t1 = ptr * 8", "t2 = t1 + base"]}
+{"original": {"input": "t1 = A; t2 = t1; C = t2 + 1;", "output": "C = A + 1;"}, "ground_truth": ["t1 = A", "t2 = t1", "C = t2 + 1"]}
+{"original": {"input": "t1 = 3.5 + 4.5; t2 = t1 / 2.0;", "output": "t1 = 8.0; t2 = 4.0;"}, "ground_truth": ["t1 = 3", "t2 = t1 / 2"]}
+{"original": {"input": "t1 = X * 3; Y = t1;", "output": "t_temp = X + X; t1 = t_temp + X; Y = t1;"}, "ground_truth": ["t1 = X * 3", "Y = t1"]}
+{"original": {"input": "L1: t1 = A; B = t1 + C; GOTO L1;", "output": "L1: B = A + C; GOTO L1;"}, "ground_truth": ["B = t1 + C"]}
+{"original": {"input": "t1 = -5 * -4; t2 = t1 - 10;", "output": "t1 = 20; t2 = 10;"}, "ground_truth": ["t2 = t1 - 10"]}
+{"original": {"input": "t1 = M * 16; N = t1;", "output": "t1 = M << 4; N = t1;"}, "ground_truth": ["t1 = M * 16", "N = t1"]}
+{"original": {"input": "t1 = 5; t2 = t1; t3 = t2 * 10; t4 = t3 - 1;", "output": "t3 = 50; t4 = 49;"}, "ground_truth": ["t1 = 5", "t2 = t1", "t3 = t2 * 10", "t4 = t3 - 1"]}
+{"original": {"input": "t1 = i; t2 = t1 * 4; addr = P + t2;", "output": "t2 = i * 4; addr = P + t2;"}, "ground_truth": ["t1 = i", "t2 = t1 * 4", "addr = P + t2"]}
+{"original": {"input": "t1 = 25 % 7; t2 = t1 + 1; t3 = t2 / 2;", "output": "t1 = 4; t2 = 5; t3 = 2;"}, "ground_truth": ["t1 = 25", "t2 = t1 + 1", "t3 = t2 / 2"]}
+{"original": {"input": "t1 = x ** 2; y = t1;", "output": "t1 = x * x; y = t1;"}, "ground_truth": ["t1 = x * None", "y = t1"]}
+{"original": {"input": "t1 = 1 > 0; t2 = 0 == 0; t3 = t1 AND t2; t4 = t3 OR 0;", "output": "t1 = 1; t2 = 1; t3 = 1; t4 = 1;"}, "ground_truth": ["t1 = 1", "t2 = 0", "t3 = t1", "t4 = t3"]}
+{"original": {"input": "t1 = Q * 2; R = t1; S = R / 2; T = S + R;", "output": "t1 = Q + Q; R = t1; S = Q; T = Q + R;"}, "ground_truth": ["t1 = Q * 2", "R = t1", "S = R / 2", "T = S + R"]}
+{"original": {"input": "t1 = 5 + 15; t2 = t1 * 2;", "output": "t1 = 20; t2 = 40;"}, "ground_truth": ["t1 = 20", "t2 = t1 * 2"]}
+{"original": {"input": "t1 = 100 / 4; t2 = t1 - 5; x = t2;", "output": "t1 = 25; t2 = 20; x = 20;"}, "ground_truth": ["t1 = 25", "t2 = t1 - 5", "x = t2"]}
+{"original": {"input": "t1 = a; b = t1; c = b + 10;", "output": "b = a; c = a + 10;"}, "ground_truth": ["t1 = a", "b = t1", "c = b + 10"]}
+{"original": {"input": "t1 = x * 4; y = t1 + z;", "output": "t1 = x << 2; y = t1 + z;"}, "ground_truth": ["t1 = x * 4", "y = t1 + z"]}
+{"original": {"input": "t1 = y / 8; z = t1 + 1;", "output": "t1 = y >> 3; z = t1 + 1;"}, "ground_truth": ["t1 = y / 8", "z = t1 + 1"]}
+{"original": {"input": "t1 = flag AND 0; t2 = 5 == 5; res = t1 OR t2;", "output": "t1 = 0; t2 = 1; res = 1;"}, "ground_truth": ["t1 = flag", "t2 = 5", "res = t1"]}
+{"original": {"input": "t1 = 2.5 + 3.5; t2 = t1 * 10.0; f_res = t2;", "output": "t1 = 6.0; t2 = 60.0; f_res = 60.0;"}, "ground_truth": ["t1 = 2", "t2 = t1 * 10", "f_res = t2"]}
+{"original": {"input": "t1 = 64; t2 = t1; t3 = t2 / 16; result = t3;", "output": "t3 = 4; result = 4;"}, "ground_truth": ["t1 = 64", "t2 = t1", "t3 = t2 / 16", "result = t3"]}
+{"original": {"input": "t1 = arr_size * 16; addr = base + t1;", "output": "t1 = arr_size << 4; addr = base + t1;"}, "ground_truth": ["t1 = arr_size * 16", "addr = base + t1"]}
+{"original": {"input": "t1 = a * 6; b = t1;", "output": "t2 = a << 2; t3 = a << 1; t1 = t2 + t3; b = t1;"}, "ground_truth": ["t1 = a * 6", "b = t1"]}
+{"original": {"input": "temp1 = 10; temp2 = temp1; temp3 = temp2; final = temp3 * x;", "output": "final = 10 * x;"}, "ground_truth": ["temp1 = 10", "temp2 = temp1", "temp3 = temp2", "final = temp3 * x"]}
+{"original": {"input": "t1 = base + 80; t2 = t1; t3 = t2 - 5;", "output": "t1 = base + 80; t3 = base + 75;"}, "ground_truth": ["t1 = base + 80", "t2 = t1", "t3 = t2 - 5"]}
+{"original": {"input": "t1 = x ** 2; y = t1 + 1;", "output": "t1 = x * x; y = t1 + 1;"}, "ground_truth": ["t1 = x * None", "y = t1 + 1"]}
+{"original": {"input": "t1 = 5; t2 = t1; t3 = t2 * 2; result = t3;", "output": "t3 = 10; result = 10;"}, "ground_truth": ["t1 = 5", "t2 = t1", "t3 = t2 * 2", "result = t3"]}
+{"original": {"input": "t1 = a; t2 = b; t3 = t1 + t2; result = t3;", "output": "t3 = a + b; result = t3;"}, "ground_truth": ["t1 = a", "t2 = b", "t3 = t1 + t2", "result = t3"]}
+{"original": {"input": "offset = 4 * 1024; t1 = array_base + offset;", "output": "offset = 4096; t1 = array_base + 4096;"}, "ground_truth": ["offset = 4096", "t1 = array_base + offset"]}
+{"original": {"input": "t1 = x * 3; t2 = t1 + y;", "output": "t3 = x << 1; t1 = x + t3; t2 = t1 + y;"}, "ground_truth": ["t1 = x * 3", "t2 = t1 + y"]}
+{"original": {"input": "t1 = 10; t2 = t1; t3 = t2 + 10; t4 = t3 / 5;", "output": "t3 = 20; t4 = 4;"}, "ground_truth": ["t1 = 10", "t2 = t1", "t3 = t2 + 10", "t4 = t3 / 5"]}
+{"original": {"input": "t1 = 1; t2 = t1 << 5; t3 = 100 / t2; t4 = t3;", "output": "t2 = 32; t3 = 3; t4 = 3;"}, "ground_truth": ["t1 = 1", "t2 = t1", "t3 = 100 / t2", "t4 = t3"]}
+{"original": {"input": "t1 = 5 + 10; t2 = t1 * 2; t3 = t2 + 3;", "output": "t1 = 15; t2 = 30; t3 = 33;"}, "ground_truth": ["t1 = 15", "t2 = t1 * 2", "t3 = t2 + 3"]}
+{"original": {"input": "t1 = A; t2 = B; t3 = t1 + t2; R = t3;", "output": "t3 = A + B; R = t3;"}, "ground_truth": ["t1 = A", "t2 = B", "t3 = t1 + t2", "R = t3"]}
+{"original": {"input": "t1 = i * 8; t2 = j / 4; t3 = t1 + t2;", "output": "t1 = i << 3; t2 = j >> 2; t3 = t1 + t2;"}, "ground_truth": ["t1 = i * 8", "t2 = j / 4", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = 20 - 5; t2 = t1; t3 = t2 * X;", "output": "t1 = 15; t3 = 15 * X;"}, "ground_truth": ["t1 = 15", "t2 = t1", "t3 = t2 * X"]}
+{"original": {"input": "t1 = i * 4; addr = BASE + t1; M[addr] = 0;", "output": "t1 = i << 2; addr = BASE + t1; M[addr] = 0;"}, "ground_truth": ["t1 = i * 4", "addr = BASE + t1"]}
+{"original": {"input": "t1 = 3.14 * 2.0; t2 = 1.0 / t1; R = t2;", "output": "t1 = 6.28; t2 = 0.1592356687898089; R = t2;"}, "ground_truth": ["t1 = 3", "t2 = 1", "R = t2"]}
+{"original": {"input": "t1 = X * 2; t2 = Y * 1; R = t1 + t2;", "output": "t1 = X + X; t2 = Y; R = t1 + t2;"}, "ground_truth": ["t1 = X * 2", "t2 = Y * 1", "R = t1 + t2"]}
+{"original": {"input": "t1 = M[addr]; t2 = t1; t3 = t2 + 1; R = t3;", "output": "t1 = M[addr]; t3 = t1 + 1; R = t3;"}, "ground_truth": ["t1 = M", "t2 = t1", "t3 = t2 + 1", "R = t3"]}
+{"original": {"input": "t1 = 5 > 3; IF t1 GOTO L1; t2 = 0;", "output": "GOTO L1; t2 = 0;"}, "ground_truth": ["t1 = 5", "t2 = 0"]}
+{"original": {"input": "t1 = 100 / 10; t2 = t1; t3 = t2 + Z; t4 = 5 + 20;", "output": "t1 = 10; t3 = 10 + Z; t4 = 25;"}, "ground_truth": ["t1 = 10", "t2 = t1", "t3 = t2 + Z", "t4 = 25"]}
+{"original": {"input": "t1 = j * 16; t2 = BASE + t1; t3 = M[t2];", "output": "t1 = j << 4; t2 = BASE + t1; t3 = M[t2];"}, "ground_truth": ["t1 = j * 16", "t2 = BASE + t1", "t3 = M"]}
+{"original": {"input": "A = B; C = A; D = C + 5; E = D;", "output": "A = B; C = B; D = B + 5; E = D;"}, "ground_truth": ["A = B", "C = A", "D = C + 5", "E = D"]}
+{"original": {"input": "t1 = -5 * 3; t2 = 15 + t1; R = t2 / 1;", "output": "t1 = -15; t2 = 0; R = 0;"}, "ground_truth": ["t2 = 15 + t1", "R = t2 / 1"]}
+{"original": {"input": "t1 = N % 8; t2 = t1 + 1; t3 = t1 / 2;", "output": "t1 = N & 7; t2 = t1 + 1; t3 = t1 >> 1;"}, "ground_truth": ["t1 = N", "t2 = t1 + 1", "t3 = t1 / 2"]}
+{"original": {"input": "t1 = 5; t2 = t1 + 3; t3 = t2; R = t3 * 2;", "output": "t1 = 5; t2 = 8; t3 = 8; R = 16;"}, "ground_truth": ["t1 = 5", "t2 = t1 + 3", "t3 = t2", "R = t3 * 2"]}
+{"original": {"input": "t1 = V / 2; t2 = X * 4; R = t1 + t2;", "output": "t1 = V >> 1; t2 = X << 2; R = t1 + t2;"}, "ground_truth": ["t1 = V / 2", "t2 = X * 4", "R = t1 + t2"]}
+{"original": {"input": "t1 = X == X; t2 = Y != Y; IF t1 GOTO L1; IF t2 GOTO L2;", "output": "t1 = 1; t2 = 0; GOTO L1; IF 0 GOTO L2;"}, "ground_truth": ["t1 = X", "t2 = Y"]}
+{"original": {"input": "t1 = BASE; t2 = t1 + offset; t3 = M[t2];", "output": "t2 = BASE + offset; t3 = M[t2];"}, "ground_truth": ["t1 = BASE", "t2 = t1 + offset", "t3 = M"]}
+{"original": {"input": "t1 = 4 * 4; t2 = X * t1; t3 = t2 + 1;", "output": "t1 = 16; t2 = X << 4; t3 = t2 + 1;"}, "ground_truth": ["t1 = 16", "t2 = X * t1", "t3 = t2 + 1"]}
+{"original": {"input": "t1 = A; t2 = B; t3 = t1 + 5; t4 = t2 - 2; R = t3 + t4;", "output": "t1 = A; t2 = B; t3 = A + 5; t4 = B - 2; R = t3 + t4;"}, "ground_truth": ["t1 = A", "t2 = B", "t3 = t1 + 5", "t4 = t2 - 2", "R = t3 + t4"]}
+{"original": {"input": "t1 = 10 + 5; t2 = t1 * 2; t3 = t2 - 10;", "output": "t1 = 15; t2 = 30; t3 = 20;"}, "ground_truth": ["t1 = 15", "t2 = t1 * 2", "t3 = t2 - 10"]}
+{"original": {"input": "t1 = x * 2; t2 = t1 + y;", "output": "t1 = x + x; t2 = t1 + y;"}, "ground_truth": ["t1 = x * 2", "t2 = t1 + y"]}
+{"original": {"input": "t1 = a; t2 = t1 + 5; result = t2 * 3;", "output": "t2 = a + 5; result = t2 * 3;"}, "ground_truth": ["t1 = a", "t2 = t1 + 5", "result = t2 * 3"]}
+{"original": {"input": "t1 = 100 / 10; t2 = t1 * 5; t3 = t2 + 2;", "output": "t1 = 10; t2 = 50; t3 = 52;"}, "ground_truth": ["t1 = 10", "t2 = t1 * 5", "t3 = t2 + 2"]}
+{"original": {"input": "t1 = index * 8; addr = base + t1; value = M[addr];", "output": "t1 = index << 3; addr = base + t1; value = M[addr];"}, "ground_truth": ["t1 = index * 8", "addr = base + t1", "value = M"]}
+{"original": {"input": "c = 7; t1 = c; t2 = t1 + 3; final = 2 * t2;", "output": "t1 = 7; t2 = 10; final = 20;"}, "ground_truth": ["c = 7", "t1 = c", "t2 = t1 + 3", "final = 2 * t2"]}
+{"original": {"input": "t1 = 0 OR 1; t2 = 1 AND 0; t3 = t1 + t2;", "output": "t1 = 1; t2 = 0; t3 = 1;"}, "ground_truth": ["t1 = 0", "t2 = 1", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = v * 4; t2 = w / 4; t3 = t1 + t2;", "output": "t1 = v << 2; t2 = w >> 2; t3 = t1 + t2;"}, "ground_truth": ["t1 = v * 4", "t2 = w / 4", "t3 = t1 + t2"]}
+{"original": {"input": "temp = k; res = temp * 2; output = res - 1;", "output": "res = k + k; output = res - 1;"}, "ground_truth": ["temp = k", "res = temp * 2", "output = res - 1"]}
+{"original": {"input": "t1 = -5.0 * 3.0; t2 = t1 + 20.0; t3 = t2 / 5.0;", "output": "t1 = -15.0; t2 = 5.0; t3 = 1.0;"}, "ground_truth": ["t2 = t1 + 20", "t3 = t2 / 5"]}
+{"original": {"input": "t1 = N / 16; t2 = M * 16;", "output": "t1 = N >> 4; t2 = M << 4;"}, "ground_truth": ["t1 = N / 16", "t2 = M * 16"]}
+{"original": {"input": "t1 = x; t2 = y; a = t1 + t2; b = t2 * t1;", "output": "a = x + y; b = y * x;"}, "ground_truth": ["t1 = x", "t2 = y", "a = t1 + t2", "b = t2 * t1"]}
+{"original": {"input": "t1 = 4 * 10; t2 = 50 - t1; t3 = 100 / t2;", "output": "t1 = 40; t2 = 10; t3 = 10;"}, "ground_truth": ["t1 = 40", "t2 = 50 - t1", "t3 = 100 / t2"]}
+{"original": {"input": "t1 = v * 2; t2 = 10 / 5; result = t1 + t2;", "output": "t1 = v + v; t2 = 2; result = t1 + t2;"}, "ground_truth": ["t1 = v * 2", "t2 = 2", "result = t1 + t2"]}
+{"original": {"input": "c = 15; t1 = c; t2 = t1 + 5; t3 = 20 - t2;", "output": "t1 = 15; t2 = 20; t3 = 0;"}, "ground_truth": ["c = 15", "t1 = c", "t2 = t1 + 5", "t3 = 20 - t2"]}
+{"original": {"input": "t1 = 5 == 5; t2 = 10 * t1; IF t2 GOTO L1;", "output": "t1 = 1; t2 = 10; IF 10 GOTO L1;"}, "ground_truth": ["t1 = 5", "t2 = 10 * t1"]}
+{"original": {"input": "t1 = M * 3; t2 = t1 + 5;", "output": "t_tmp = M << 1; t1 = M + t_tmp; t2 = t1 + 5;"}, "ground_truth": ["t1 = M * 3", "t2 = t1 + 5"]}
+{"original": {"input": "t1 = base_addr; ptr = t1; offset = ptr + 12;", "output": "ptr = base_addr; offset = ptr + 12;"}, "ground_truth": ["t1 = base_addr", "ptr = t1", "offset = ptr + 12"]}
+{"original": {"input": "i = i + 1; t1 = i * 4; arr[t1] = 0;", "output": "i = i + 1; t1 = i << 2; arr[t1] = 0;"}, "ground_truth": ["i = i + 1", "t1 = i * 4"]}
+{"original": {"input": "t1 = 10; t2 = t1; t3 = t2; final = t3 + 1; x = final / 11;", "output": "t1 = 10; t2 = 10; t3 = 10; final = 11; x = 1;"}, "ground_truth": ["t1 = 10", "t2 = t1", "t3 = t2", "final = t3 + 1", "x = final / 11"]}
+{"original": {"input": "t1 = 5 * 8; t2 = t1 - 10; t3 = t2 / 2;", "output": "t1 = 40; t2 = 30; t3 = 15;"}, "ground_truth": ["t1 = 40", "t2 = t1 - 10", "t3 = t2 / 2"]}
+{"original": {"input": "t1 = x; y = t1 * 2; z = y + 1;", "output": "t1 = x; y = x * 2; z = y + 1;"}, "ground_truth": ["t1 = x", "y = t1 * 2", "z = y + 1"]}
+{"original": {"input": "t1 = a * 8; b = t1 / 4;", "output": "t1 = a << 3; b = t1 >> 2;"}, "ground_truth": ["t1 = a * 8", "b = t1 / 4"]}
+{"original": {"input": "t1 = 99 / 3; t2 = t1 + 1;", "output": "t1 = 33; t2 = 34;"}, "ground_truth": ["t1 = 33", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = 10; t2 = t1; t3 = t2 + 5; result = t3;", "output": "t1 = 10; t2 = 10; t3 = 15; result = 15;"}, "ground_truth": ["t1 = 10", "t2 = t1", "t3 = t2 + 5", "result = t3"]}
+{"original": {"input": "t1 = 0 AND 100; t2 = 5 OR 0;", "output": "t1 = 0; t2 = 5;"}, "ground_truth": ["t1 = 0", "t2 = 5"]}
+{"original": {"input": "t1 = x * 16; t2 = t1 + y;", "output": "t1 = x << 4; t2 = t1 + y;"}, "ground_truth": ["t1 = x * 16", "t2 = t1 + y"]}
+{"original": {"input": "t1 = p; t2 = t1; t3 = q * 2; r = t2 + t3;", "output": "t1 = p; t2 = p; t3 = q * 2; r = p + t3;"}, "ground_truth": ["t1 = p", "t2 = t1", "t3 = q * 2", "r = t2 + t3"]}
+{"original": {"input": "t1 = arr_base + 4 * 10; t2 = arr_base + 40;", "output": "t1 = arr_base + 40; t2 = arr_base + 40;"}, "ground_truth": ["t1 = arr_base + 4", "t2 = arr_base + 40"]}
+{"original": {"input": "t1 = 99 + 0; t2 = z * 1;", "output": "t1 = 99; t2 = z;"}, "ground_truth": ["t1 = 99", "t2 = z * 1"]}
+{"original": {"input": "t1 = 20; t2 = t1; t3 = t2; final = t3 * 3;", "output": "t1 = 20; t2 = 20; t3 = 20; final = 60;"}, "ground_truth": ["t1 = 20", "t2 = t1", "t3 = t2", "final = t3 * 3"]}
+{"original": {"input": "t1 = a * 2; t2 = b * 2; result = t1 + t2;", "output": "t1 = a + a; t2 = b + b; result = t1 + t2;"}, "ground_truth": ["t1 = a * 2", "t2 = b * 2", "result = t1 + t2"]}
+{"original": {"input": "t1 = y / 8; z = t1 + 1;", "output": "t1 = y >> 3; z = t1 + 1;"}, "ground_truth": ["t1 = y / 8", "z = t1 + 1"]}
+{"original": {"input": "t1 = 3.5 + 1.5; t2 = t1 * 4.0;", "output": "t1 = 5.0; t2 = 20.0;"}, "ground_truth": ["t1 = 3", "t2 = t1 * 4"]}
+{"original": {"input": "t1 = x * 15;", "output": "t2 = x << 4; t1 = t2 - x;"}, "ground_truth": ["t1 = x * 15"]}
+{"original": {"input": "t1 = 100 > 50; t2 = 100 < 50; result = t1 OR t2;", "output": "t1 = 1; t2 = 0; result = 1;"}, "ground_truth": ["t1 = 100", "t2 = 100", "result = t1"]}
+{"original": {"input": "t_copy = initial; x = t_copy * 5; y = t_copy + 1;", "output": "t_copy = initial; x = initial * 5; y = initial + 1;"}, "ground_truth": ["t_copy = initial", "x = t_copy * 5", "y = t_copy + 1"]}
+{"original": {"input": "t1 = 15 + 22; c = t1 + 1; t2 = 5 - 1; result = c * t2;", "output": "t1 = 37; c = 38; t2 = 4; result = 152;"}, "ground_truth": ["t1 = 37", "c = t1 + 1", "t2 = 4", "result = c * t2"]}
+{"original": {"input": "t_tmp = 100; V = t_tmp; W = t_tmp; X = V + W;", "output": "V = 100; W = 100; X = 200;"}, "ground_truth": ["t_tmp = 100", "V = t_tmp", "W = t_tmp", "X = V + W"]}
+{"original": {"input": "t1 = idx * 4; array_access = base + t1;", "output": "t1 = idx << 2; array_access = base + t1;"}, "ground_truth": ["t1 = idx * 4", "array_access = base + t1"]}
+{"original": {"input": "y = x; z = y; a = 5 + z; b = z * 2;", "output": "a = 5 + x; b = x * 2;"}, "ground_truth": ["y = x", "z = y", "a = 5 + z", "b = z * 2"]}
+{"original": {"input": "offset = index * 8; ptr = buffer + offset;", "output": "offset = index << 3; ptr = buffer + offset;"}, "ground_truth": ["offset = index * 8", "ptr = buffer + offset"]}
+{"original": {"input": "flag1 = 10 < 5; flag2 = 10 > 5; t3 = flag1 OR flag2;", "output": "flag1 = 0; flag2 = 1; t3 = 1;"}, "ground_truth": ["flag1 = 10", "flag2 = 10", "t3 = flag1"]}
+{"original": {"input": "t1 = 100 - 200; t2 = -t1; final = t2 + 50;", "output": "t1 = -100; t2 = 100; final = 150;"}, "ground_truth": ["t1 = -100", "final = t2 + 50"]}
+{"original": {"input": "avg = total / 16; ratio = total * avg;", "output": "avg = total >> 4; ratio = total * avg;"}, "ground_truth": ["avg = total / 16", "ratio = total * avg"]}
+{"original": {"input": "i = 5; t1 = i * 4; a[t1] = 10; i_new = i + 1;", "output": "i = 5; t1 = 20; a[20] = 10; i_new = 6;"}, "ground_truth": ["i = 5", "t1 = i * 4", "i_new = i + 1"]}
+{"original": {"input": "t1 = x * 3; z = t1 + 10;", "output": "t1 = x << 1; t1 = t1 + x; z = t1 + 10;"}, "ground_truth": ["t1 = x * 3", "z = t1 + 10"]}
+{"original": {"input": "p = q; addr = p + 4; result = M[addr];", "output": "addr = q + 4; result = M[addr];"}, "ground_truth": ["p = q", "addr = p + 4", "result = M"]}
+{"original": {"input": "base = 1000; offset = 5; ptr = base + offset; val = M[ptr];", "output": "base = 1000; offset = 5; ptr = 1005; val = M[1005];"}, "ground_truth": ["base = 1000", "offset = 5", "ptr = base + offset", "val = M"]}
+{"original": {"input": "t1 = length * 2; total_len = t1 + 50;", "output": "t1 = length + length; total_len = t1 + 50;"}, "ground_truth": ["t1 = length * 2", "total_len = t1 + 50"]}
+{"original": {"input": "v = u; IF v == 0 GOTO L1; v_sq = v * v;", "output": "IF u == 0 GOTO L1; v_sq = u * u;"}, "ground_truth": ["v = u", "v_sq = v * v"]}
+{"original": {"input": "t1 = 1 AND 0; t2 = 1 OR 0; t3 = NOT t1;", "output": "t1 = 0; t2 = 1; t3 = 1;"}, "ground_truth": ["t1 = 1", "t2 = 1", "t3 = NOT"]}
+{"original": {"input": "R1 = 15; R2 = R1; R3 = R2; total = R3 + 5; R4 = total - 10;", "output": "total = 20; R4 = 10;"}, "ground_truth": ["R1 = 15", "R2 = R1", "R3 = R2", "total = R3 + 5", "R4 = total - 10"]}
+{"original": {"input": "cost = items * 10; tax = cost / 5;", "output": "t1 = items << 3; t2 = items << 1; cost = t1 + t2; tax = cost / 5;"}, "ground_truth": ["cost = items * 10", "tax = cost / 5"]}
+{"original": {"input": "t9 = (25 + 75) / 5; limit = t9 - 10;", "output": "t9 = 20; limit = 10;"}, "ground_truth": ["limit = t9 - 10"]}
+{"original": {"input": "width = 1; height = width; area = 100 * height;", "output": "width = 1; height = 1; area = 100;"}, "ground_truth": ["width = 1", "height = width", "area = 100 * height"]}
+{"original": {"input": "t_size = N * 16; M = 5; t_addr = base + t_size; result = M[t_addr];", "output": "t_size = N << 4; M = 5; t_addr = base + t_size; result = M[t_addr];"}, "ground_truth": ["t_size = N * 16", "M = 5", "t_addr = base + t_size", "result = M"]}
+{"original": {"input": "t1 = 10 + 20; t2 = t1 - 5;", "output": "t1 = 30; t2 = 25;"}, "ground_truth": ["t1 = 30", "t2 = t1 - 5"]}
+{"original": {"input": "t3 = P * 32;", "output": "t3 = P << 5;"}, "ground_truth": ["t3 = P * 32"]}
+{"original": {"input": "x = y; z = x + 5; w = x;", "output": "z = y + 5; w = y;"}, "ground_truth": ["x = y", "z = x + 5", "w = x"]}
+{"original": {"input": "t4 = (10 < 5) OR (100 > 50);", "output": "t4 = 1;"}, "ground_truth": []}
+{"original": {"input": "temp1 = A; temp2 = temp1; result = temp2 + B;", "output": "result = A + B;"}, "ground_truth": ["temp1 = A", "temp2 = temp1", "result = temp2 + B"]}
+{"original": {"input": "t5 = M * 2; t6 = N * 2;", "output": "t5 = M + M; t6 = N + N;"}, "ground_truth": ["t5 = M * 2", "t6 = N * 2"]}
+{"original": {"input": "t7 = 10 * (2 + 3); t8 = t7 / 5;", "output": "t7 = 50; t8 = 10;"}, "ground_truth": ["t7 = 10 * None", "t8 = t7 / 5"]}
+{"original": {"input": "C1 = 15; C2 = C1; R = C2 + 5;", "output": "R = 20;"}, "ground_truth": ["C1 = 15", "C2 = C1", "R = C2 + 5"]}
+{"original": {"input": "t9 = X * 7;", "output": "t9 = (X << 3) - X;"}, "ground_truth": ["t9 = X * 7"]}
+{"original": {"input": "t10 = 1.5 + 2.5; Y = t10 * 2.0;", "output": "t10 = 4.0; Y = 8.0;"}, "ground_truth": ["t10 = 1", "Y = t10 * 2"]}
+{"original": {"input": "base_ptr = array_start; addr = base_ptr + offset * 4;", "output": "addr = array_start + offset * 4;"}, "ground_truth": ["base_ptr = array_start", "addr = base_ptr + offset"]}
+{"original": {"input": "t11 = V / 16;", "output": "t11 = V >> 4;"}, "ground_truth": ["t11 = V / 16"]}
+{"original": {"input": "t12 = A + B; C = t12; t12 = 5; D = t12;", "output": "C = A + B; t12 = 5; D = 5;"}, "ground_truth": ["t12 = A + B", "C = t12", "t12 = 5", "D = t12"]}
+{"original": {"input": "t14 = 8 * 4; t15 = t14 * A;", "output": "t14 = 32; t15 = A << 5;"}, "ground_truth": ["t14 = 32", "t15 = t14 * A"]}
+{"original": {"input": "tA = 10; tB = tA; tC = tB + 5; tA = 20; D = tC;", "output": "tC = 15; tA = 20; D = 15;"}, "ground_truth": ["tA = 10", "tB = tA", "tC = tB + 5", "tA = 20", "D = tC"]}
+{"original": {"input": "temp = i * 3;", "output": "temp = (i << 1) + i;"}, "ground_truth": ["temp = i * 3"]}
+{"original": {"input": "t16 = -5 + 15;", "output": "t16 = 10;"}, "ground_truth": []}
+{"original": {"input": "temp_k = k; t17 = temp_k * 4;", "output": "t17 = k << 2;"}, "ground_truth": ["temp_k = k", "t17 = temp_k * 4"]}
+{"original": {"input": "t18 = 100 / 10 + 7 - 2;", "output": "t18 = 15;"}, "ground_truth": ["t18 = 10"]}
+{"original": {"input": "t19 = 1; t20 = t19 + 1; t21 = t20 * 8; R = t21;", "output": "t19 = 1; t20 = 2; R = 16;"}, "ground_truth": ["t19 = 1", "t20 = t19 + 1", "t21 = t20 * 8", "R = t21"]}
+{"original": {"input": "t1 = x * 8; t2 = y / 4; t3 = z * 2;", "output": "t1 = x << 3; t2 = y >> 2; t3 = z + z;"}, "ground_truth": ["t1 = x * 8", "t2 = y / 4", "t3 = z * 2"]}
+{"original": {"input": "t1 = a + b; x = t1; y = t1; z = x;", "output": "t1 = a + b; x = t1; y = x; z = x;"}, "ground_truth": ["t1 = a + b", "x = t1", "y = t1", "z = x"]}
+{"original": {"input": "t1 = i * 6; t2 = j * 9; t3 = k * 10;", "output": "t1 = i << 2; t1 = t1 + i; t1 = t1 + i; t2 = j << 3; t2 = t2 + j; t3 = k << 3; t3 = t3 + k; t3 = t3 + k;"}, "ground_truth": ["t1 = i * 6", "t2 = j * 9", "t3 = k * 10"]}
+{"original": {"input": "t1 = 100; t2 = t1; t3 = t2 - 50; if t3 goto L1;", "output": "t1 = 100; t3 = t1 - 50; if t3 goto L1;"}, "ground_truth": ["t1 = 100", "t2 = t1", "t3 = t2 - 50"]}
+{"original": {"input": "t1 = (1 != 1) AND (5 == 5); t2 = 10 OR 0;", "output": "t1 = 0 AND 1; t1 = 0; t2 = 1;"}, "ground_truth": ["t2 = 10"]}
+{"original": {"input": "t1 = x ** 2; t2 = y ** 3; t3 = z ** 4;", "output": "t1 = x * x; t2 = y * y * y; t3 = z * z * z * z;"}, "ground_truth": ["t1 = x * None", "t2 = y * None", "t3 = z * None"]}
+{"original": {"input": "a = b; c = a; d = c + 5; e = d - a;", "output": "a = b; c = b; d = c + 5; e = d - b;"}, "ground_truth": ["a = b", "c = a", "d = c + 5", "e = d - a"]}
+{"original": {"input": "t1 = 5.5 + 4.5; t2 = t1 * 0.5; t3 = 10.0 / 4.0;", "output": "t1 = 10.0; t2 = t1 * 0.5; t3 = 2.5;"}, "ground_truth": ["t1 = 5", "t2 = t1 * 0", "t3 = 10"]}
+{"original": {"input": "t1 = x * 7; t2 = y * 15;", "output": "t1 = x << 3; t1 = t1 - x; t2 = y << 4; t2 = t2 - y;"}, "ground_truth": ["t1 = x * 7", "t2 = y * 15"]}
+{"original": {"input": "ptr = &A[i]; temp = ptr; *temp = 5; temp2 = temp;", "output": "ptr = &A[i]; *ptr = 5; temp2 = ptr;"}, "ground_truth": ["temp = ptr", "temp2 = temp"]}
+{"original": {"input": "t1 = 10; t2 = t1 / 5; t3 = t2 * 2; t4 = t3 - 4;", "output": "t1 = 10; t2 = 2; t3 = t2 * 2; t4 = 0;"}, "ground_truth": ["t1 = 10", "t2 = t1 / 5", "t3 = t2 * 2", "t4 = t3 - 4"]}
+{"original": {"input": "t1 = x / 16; t2 = y / 8; t3 = z / 2;", "output": "t1 = x >> 4; t2 = y >> 3; t3 = z >> 1;"}, "ground_truth": ["t1 = x / 16", "t2 = y / 8", "t3 = z / 2"]}
+{"original": {"input": "tA = 5; tB = 6; tC = tA; x = tC + tB;", "output": "tA = 5; tB = 6; x = tA + tB;"}, "ground_truth": ["tA = 5", "tB = 6", "tC = tA", "x = tC + tB"]}
+{"original": {"input": "t1 = 10; t2 = 5; t3 = t1 + t2; if t3 == 15 goto L1;", "output": "t1 = 10; t2 = 5; t3 = 15; if 15 == 15 goto L1;"}, "ground_truth": ["t1 = 10", "t2 = 5", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = 50 - 1; t2 = t1 + 1; t3 = t2 / 5; t4 = t3 * 2;", "output": "t1 = 49; t2 = 50; t3 = 10; t4 = t3 << 1;"}, "ground_truth": ["t1 = 49", "t2 = t1 + 1", "t3 = t2 / 5", "t4 = t3 * 2"]}
+{"original": {"input": "t1 = x * 1; t2 = y + 0; t3 = z * 0;", "output": "t1 = x; t2 = y; t3 = 0;"}, "ground_truth": ["t1 = x * 1", "t2 = y + 0", "t3 = z * 0"]}
+{"original": {"input": "t1 = a; t2 = b; t3 = t1 + t2; a_new = t3; a_final = a_new;", "output": "t1 = a; t2 = b; t3 = t1 + t2; a_final = t3;"}, "ground_truth": ["t1 = a", "t2 = b", "t3 = t1 + t2", "a_new = t3", "a_final = a_new"]}
+{"original": {"input": "t4 = 5.0 * 1.5; t5 = t4 + 2.5;", "output": "t4 = 7.5; t5 = 10.0;"}, "ground_truth": ["t4 = 5", "t5 = t4 + 2"]}
+{"original": {"input": "t6 = 0xAA & 0xFF; t7 = t6 ^ 0x00;", "output": "t6 = 170; t7 = 170;"}, "ground_truth": ["t6 = 0xAA", "t7 = t6"]}
+{"original": {"input": "t8 = i * 8; t9 = j / 4;", "output": "t8 = i << 3; t9 = j >> 2;"}, "ground_truth": ["t8 = i * 8", "t9 = j / 4"]}
+{"original": {"input": "t10 = x * 6; t11 = y * 5;", "output": "t10 = x << 2 + x << 1; t11 = y << 2 + y;"}, "ground_truth": ["t10 = x * 6", "t11 = y * 5"]}
+{"original": {"input": "t12 = z % 32; t13 = w * 12;", "output": "t12 = z & 31; t13 = w << 3 + w << 2;"}, "ground_truth": ["t12 = z", "t13 = w * 12"]}
+{"original": {"input": "i = i * 2; j = M[i * 4];", "output": "i = i + i; j = M[i << 2];"}, "ground_truth": ["i = i * 2", "j = M"]}
+{"original": {"input": "t1 = A; B = t1; C = t1 + 5;", "output": "B = A; C = A + 5;"}, "ground_truth": ["t1 = A", "B = t1", "C = t1 + 5"]}
+{"original": {"input": "t2 = x; t3 = t2; t4 = y + t3; t5 = t3 - 1;", "output": "t4 = y + x; t5 = x - 1;"}, "ground_truth": ["t2 = x", "t3 = t2", "t4 = y + t3", "t5 = t3 - 1"]}
+{"original": {"input": "t6 = 100; t7 = t6; print t7; t6 = 50;", "output": "t7 = 100; print 100; t6 = 50;"}, "ground_truth": ["t6 = 100", "t7 = t6", "t6 = 50"]}
+{"original": {"input": "ptr = base_addr; index = ptr + 16; value = M[index];", "output": "index = base_addr + 16; value = M[index];"}, "ground_truth": ["ptr = base_addr", "index = ptr + 16", "value = M"]}
+{"original": {"input": "t_ret = call compute; result = t_ret + 1;", "output": "result = call compute + 1;"}, "ground_truth": ["t_ret = call", "result = t_ret + 1"]}
+{"original": {"input": "t_loop_val = 5 * 10 - 2; L1: if i < 10 goto L1; j = t_loop_val;", "output": "t_loop_val = 48; L1: if i < 10 goto L1; j = 48;"}, "ground_truth": ["t_loop_val = 50", "j = t_loop_val"]}
+{"original": {"input": "t_mult = X * 3; t_index = M[t_mult]; t_val = t_index + 1;", "output": "t_mult = X + X + X; t_index = M[t_mult]; t_val = t_index + 1;"}, "ground_truth": ["t_mult = X * 3", "t_index = M", "t_val = t_index + 1"]}
+{"original": {"input": "t_const = 1; t_power = x ** t_const;", "output": "t_const = 1; t_power = x;"}, "ground_truth": ["t_const = 1", "t_power = x * None"]}
+{"original": {"input": "t_arr_idx = 4 * 2 + 1; t_val = Array[t_arr_idx];", "output": "t_arr_idx = 9; t_val = Array[t_arr_idx];"}, "ground_truth": ["t_arr_idx = 8", "t_val = Array"]}
+{"original": {"input": "t_bool = 10 == 10; if t_bool goto L_true;", "output": "goto L_true;"}, "ground_truth": ["t_bool = 10"]}
+{"original": {"input": "t_y = Y; Z = t_y * 10; A = t_y + 5;", "output": "Z = Y * 10; A = Y + 5;"}, "ground_truth": ["t_y = Y", "Z = t_y * 10", "A = t_y + 5"]}
+{"original": {"input": "t_init = 5; t_inc = t_init + 1; L2: i = i + t_inc;", "output": "t_init = 5; t_inc = 6; L2: i = i + 6;"}, "ground_truth": ["t_init = 5", "t_inc = t_init + 1"]}
+{"original": {"input": "t1 = 10 + 20; t2 = t1 * 3; t3 = t2 - 5;", "output": "t1 = 30; t2 = 90; t3 = 85;"}, "ground_truth": ["t1 = 30", "t2 = t1 * 3", "t3 = t2 - 5"]}
+{"original": {"input": "t1 = X * 8; t2 = Y / 4; Z = t1 + t2;", "output": "t1 = X << 3; t2 = Y >> 2; Z = t1 + t2;"}, "ground_truth": ["t1 = X * 8", "t2 = Y / 4", "Z = t1 + t2"]}
+{"original": {"input": "t1 = A; t2 = t1; t3 = B; C = t2 + t3;", "output": "C = A + B;"}, "ground_truth": ["t1 = A", "t2 = t1", "t3 = B", "C = t2 + t3"]}
+{"original": {"input": "t1 = 100 / 10; t2 = t1 * 5; V = t2 + 2;", "output": "t1 = 10; t2 = 50; V = 52;"}, "ground_truth": ["t1 = 10", "t2 = t1 * 5", "V = t2 + 2"]}
+{"original": {"input": "t1 = W * 2; t2 = t1 + W; R = t2 / 16;", "output": "t1 = W + W; t2 = t1 + W; R = t2 >> 4;"}, "ground_truth": ["t1 = W * 2", "t2 = t1 + W", "R = t2 / 16"]}
+{"original": {"input": "t1 = Y; Z = t1; if Z > 0 goto L1; R = Z * 2;", "output": "Z = Y; if Y > 0 goto L1; R = Y << 1;"}, "ground_truth": ["t1 = Y", "Z = t1", "R = Z * 2"]}
+{"original": {"input": "t1 = 5; t2 = 4; t3 = t1 * t2; A[t3] = X;", "output": "t3 = 20; A[20] = X;"}, "ground_truth": ["t1 = 5", "t2 = 4", "t3 = t1 * t2"]}
+{"original": {"input": "t1 = P; Q = t1 + 10; t2 = P; R = t2 - 5;", "output": "Q = P + 10; R = P - 5;"}, "ground_truth": ["t1 = P", "Q = t1 + 10", "t2 = P", "R = t2 - 5"]}
+{"original": {"input": "t1 = 15; t2 = 3; t3 = t1 % t2; if t3 == 0 goto L_END;", "output": "t3 = 0; if 0 == 0 goto L_END;"}, "ground_truth": ["t1 = 15", "t2 = 3", "t3 = t1"]}
+{"original": {"input": "t1 = C * 6; t2 = D * 12;", "output": "t1 = C << 2 + C << 1; t2 = D << 3 + D << 2;"}, "ground_truth": ["t1 = C * 6", "t2 = D * 12"]}
+{"original": {"input": "t1 = M; N = t1; t1 = 50; L = N;", "output": "N = M; t1 = 50; L = M;"}, "ground_truth": ["t1 = M", "N = t1", "t1 = 50", "L = N"]}
+{"original": {"input": "t1 = 1.5 + 2.5; t2 = t1 * 2.0; CALL f(t2);", "output": "t1 = 4.0; t2 = 8.0; CALL f(8.0);"}, "ground_truth": ["t1 = 1", "t2 = t1 * 2"]}
+{"original": {"input": "t1 = i * 4; t2 = t1 + j; A[t2] = 0;", "output": "t1 = i << 2; t2 = t1 + j; A[t2] = 0;"}, "ground_truth": ["t1 = i * 4", "t2 = t1 + j"]}
+{"original": {"input": "t1 = param; t2 = t1 + 1; CALL func(t2); V = t1 - 1;", "output": "t2 = param + 1; CALL func(t2); V = param - 1;"}, "ground_truth": ["t1 = param", "t2 = t1 + 1", "V = t1 - 1"]}
+{"original": {"input": "t1 = 1 == 0; if t1 goto L_FAIL; X = 5;", "output": "t1 = 0; if 0 goto L_FAIL; X = 5;"}, "ground_truth": ["t1 = 1", "X = 5"]}
+{"original": {"input": "t1 = Z * 3; t2 = t1 * 5;", "output": "t1 = Z + Z + Z; t2 = t1 << 2 + t1;"}, "ground_truth": ["t1 = Z * 3", "t2 = t1 * 5"]}
+{"original": {"input": "R = S + T; t1 = R; W = t1 * 10; X = t1 / 2;", "output": "R = S + T; W = R * 10; X = R >> 1;"}, "ground_truth": ["R = S + T", "t1 = R", "W = t1 * 10", "X = t1 / 2"]}
+{"original": {"input": "t1 = 20 / 2; t2 = t1 * 2; t3 = t2 + 1;", "output": "t1 = 10; t2 = 20; t3 = 21;"}, "ground_truth": ["t1 = 10", "t2 = t1 * 2", "t3 = t2 + 1"]}
+{"original": {"input": "t1 = - (100 - 50); t2 = -t1; GOTO L1;", "output": "t1 = -50; t2 = 50; GOTO L1;"}, "ground_truth": []}
+{"original": {"input": "t1 = 10; t2 = 20; t3 = t1 + t2; t4 = t3 * 2; Z = t4 + 5;", "output": "t3 = 30; t4 = t3 + t3; Z = t4 + 5;"}, "ground_truth": ["t1 = 10", "t2 = 20", "t3 = t1 + t2", "t4 = t3 * 2", "Z = t4 + 5"]}
+{"original": {"input": "t1 = 15 + 5; t2 = t1 * 2;", "output": "t1 = 20; t2 = 40;"}, "ground_truth": ["t1 = 20", "t2 = t1 * 2"]}
+{"original": {"input": "t3 = 100.0 / 4.0; a = t3 + 1.0;", "output": "t3 = 25.0; a = 26.0;"}, "ground_truth": ["t3 = 100", "a = t3 + 1"]}
+{"original": {"input": "t4 = 8 - 3; t5 = -t4; b = t5;", "output": "t4 = 5; t5 = -5; b = -5;"}, "ground_truth": ["t4 = 5", "b = t5"]}
+{"original": {"input": "t6 = 5 < 10; IFZ t6 GOTO L1;", "output": "t6 = 1; GOTO L2;"}, "ground_truth": ["t6 = 5"]}
+{"original": {"input": "t7 = 7 * 6; t8 = t7 % 10;", "output": "t7 = 42; t8 = 2;"}, "ground_truth": ["t7 = 42", "t8 = t7"]}
+{"original": {"input": "t10 = 16 >> 2; result = t10 + 1;", "output": "t10 = 4; result = 5;"}, "ground_truth": ["t10 = 16", "result = t10 + 1"]}
+{"original": {"input": "t11 = a; t12 = t11 + 5; t13 = t11 - 1;", "output": "t12 = a + 5; t13 = a - 1;"}, "ground_truth": ["t11 = a", "t12 = t11 + 5", "t13 = t11 - 1"]}
+{"original": {"input": "t14 = b; c = t14 * 2; d = t14 - 1; e = t14;", "output": "c = b * 2; d = b - 1; e = b;"}, "ground_truth": ["t14 = b", "c = t14 * 2", "d = t14 - 1", "e = t14"]}
+{"original": {"input": "i_temp = 0; L1: if i_temp < 10 GOTO L2; i_temp = i_temp + 1;", "output": "L1: if 0 < 10 GOTO L2; i_temp = 1;"}, "ground_truth": ["i_temp = 0", "i_temp = i_temp + 1"]}
+{"original": {"input": "t15 = x; t16 = t15; y = t16;", "output": "y = x;"}, "ground_truth": ["t15 = x", "t16 = t15", "y = t16"]}
+{"original": {"input": "t17 = flag; IFZ t17 GOTO L3; t18 = t17;", "output": "IFZ flag GOTO L3; t18 = flag;"}, "ground_truth": ["t17 = flag", "t18 = t17"]}
+{"original": {"input": "t19 = y; PARAM t19; CALL f, 1; t20 = y;", "output": "PARAM y; CALL f, 1; t20 = y;"}, "ground_truth": ["t19 = y", "t20 = y"]}
+{"original": {"input": "t21 = z; t22 = t21 * 2;", "output": "t22 = z + z;"}, "ground_truth": ["t21 = z", "t22 = t21 * 2"]}
+{"original": {"input": "t23 = p * 8; t24 = t23 / 4;", "output": "t23 = p << 3; t24 = t23 >> 2;"}, "ground_truth": ["t23 = p * 8", "t24 = t23 / 4"]}
+{"original": {"input": "t25 = q / 4; t26 = q * 2;", "output": "t25 = q >> 2; t26 = q + q;"}, "ground_truth": ["t25 = q / 4", "t26 = q * 2"]}
+{"original": {"input": "t27 = i * 16; a[t27] = 0;", "output": "t27 = i << 4; a[t27] = 0;"}, "ground_truth": ["t27 = i * 16"]}
+{"original": {"input": "t28 = x * 10; t29 = t28 / 5;", "output": "t_tmp1 = x << 3; t_tmp2 = x << 1; t28 = t_tmp1 + t_tmp2; t29 = t28 / 5;"}, "ground_truth": ["t28 = x * 10", "t29 = t28 / 5"]}
+{"original": {"input": "t30 = m * 3; t31 = m + 1;", "output": "t_tmp = m << 1; t30 = t_tmp + m; t31 = m + 1;"}, "ground_truth": ["t30 = m * 3", "t31 = m + 1"]}
+{"original": {"input": "t32 = array; t33 = t32 + 8; *t33 = 5;", "output": "t33 = array + 8; *t33 = 5;"}, "ground_truth": ["t32 = array", "t33 = t32 + 8"]}
+{"original": {"input": "t1 = 10 + 5; t2 = t1 * 2; x = t2 / 5;", "output": "t1 = 15; t2 = 30; x = 6;"}, "ground_truth": ["t1 = 15", "t2 = t1 * 2", "x = t2 / 5"]}
+{"original": {"input": "t3 = width * 4; array_access = base + t3;", "output": "t3 = width SHL 2; array_access = base + t3;"}, "ground_truth": ["t3 = width * 4", "array_access = base + t3"]}
+{"original": {"input": "t4 = a; t5 = t4 + b; c = t5 * 2; t4 = 10;", "output": "t5 = a + b; c = t5 * 2; t4 = 10;"}, "ground_truth": ["t4 = a", "t5 = t4 + b", "c = t5 * 2", "t4 = 10"]}
+{"original": {"input": "t6 = 500 / 10; t7 = 12 % 3; IF t7 GOTO L1;", "output": "t6 = 50; t7 = 0; GOTO L2;"}, "ground_truth": ["t6 = 50", "t7 = 12"]}
+{"original": {"input": "t8 = input * 8; t9 = t8 + 1;", "output": "t8 = input SHL 3; t9 = t8 + 1;"}, "ground_truth": ["t8 = input * 8", "t9 = t8 + 1"]}
+{"original": {"input": "t10 = z; t11 = t10 * 2; y = t11 - t10;", "output": "t11 = z * 2; y = t11 - z;"}, "ground_truth": ["t10 = z", "t11 = t10 * 2", "y = t11 - t10"]}
+{"original": {"input": "t12 = 100 * 0; t13 = 99 OR 0; t14 = t12 + t13;", "output": "t12 = 0; t13 = 99; t14 = 99;"}, "ground_truth": ["t12 = 0", "t13 = 99", "t14 = t12 + t13"]}
+{"original": {"input": "t15 = count / 16; t16 = t15 * 2;", "output": "t15 = count SHR 4; t16 = t15 + t15;"}, "ground_truth": ["t15 = count / 16", "t16 = t15 * 2"]}
+{"original": {"input": "t17 = p; q = t17; r = t17 + 5; t17 = -1;", "output": "q = p; r = p + 5; t17 = -1;"}, "ground_truth": ["t17 = p", "q = t17", "r = t17 + 5"]}
+{"original": {"input": "t18 = 10.5 + 2.5; t19 = t18 / 2.0; result = t19;", "output": "t18 = 13.0; t19 = 6.5; result = 6.5;"}, "ground_truth": ["t18 = 10", "t19 = t18 / 2", "result = t19"]}
+{"original": {"input": "t20 = value * 1; t21 = value / 1; t22 = t20 + t21;", "output": "t20 = value; t21 = value; t22 = value + value;"}, "ground_truth": ["t20 = value * 1", "t21 = value / 1", "t22 = t20 + t21"]}
+{"original": {"input": "t23 = index; t24 = t23 * 4; addr = base + t24;", "output": "t24 = index SHL 2; addr = base + t24;"}, "ground_truth": ["t23 = index", "t24 = t23 * 4", "addr = base + t24"]}
+{"original": {"input": "t25 = &arr[i]; ptr = t25; *ptr = 10;", "output": "t25 = &arr[i]; *t25 = 10;"}, "ground_truth": ["ptr = t25"]}
+{"original": {"input": "t26 = 256 / 32; t27 = 7 AND 3; t28 = t26 * t27;", "output": "t26 = 8; t27 = 3; t28 = 24;"}, "ground_truth": ["t26 = 8", "t27 = 7", "t28 = t26 * t27"]}
+{"original": {"input": "t29 = length * 3; t30 = t29 + 1;", "output": "t29 = length + length + length; t30 = t29 + 1;"}, "ground_truth": ["t29 = length * 3", "t30 = t29 + 1"]}
+{"original": {"input": "t31 = x; t32 = t31; t33 = t32 + 5; output = t33;", "output": "t33 = x + 5; output = t33;"}, "ground_truth": ["t31 = x", "t32 = t31", "t33 = t32 + 5", "output = t33"]}
+{"original": {"input": "t34 = size / 2; t35 = t34 * 4;", "output": "t34 = size SHR 1; t35 = t34 SHL 2;"}, "ground_truth": ["t34 = size / 2", "t35 = t34 * 4"]}
+{"original": {"input": "t36 = 15 < 10; t37 = NOT t36; IF t37 GOTO L3;", "output": "t36 = 0; t37 = 1; GOTO L3;"}, "ground_truth": ["t36 = 15", "t37 = NOT"]}
+{"original": {"input": "t38 = &arr; t39 = t38; *(t39 + 8) = 5; *(t38 + 12) = 6;", "output": "t38 = &arr; *(t38 + 8) = 5; *(t38 + 12) = 6;"}, "ground_truth": ["t39 = t38"]}
+{"original": {"input": "t40 = base + 10; t41 = t40 - 5; t42 = t41 + 20;", "output": "t40 = base + 10; t41 = base + 5; t42 = base + 25;"}, "ground_truth": ["t40 = base + 10", "t41 = t40 - 5", "t42 = t41 + 20"]}
+{"original": {"input": "t5 = 2 * 6 - 2; t6 = x + t5;", "output": "t5 = 10; t6 = x + t5;"}, "ground_truth": ["t5 = 12", "t6 = x + t5"]}
+{"original": {"input": "t9 = 12 > 5; t10 = t9 + z;", "output": "t9 = 1; t10 = 1 + z;"}, "ground_truth": ["t9 = 12", "t10 = t9 + z"]}
+{"original": {"input": "t13 = 100 / 10; t14 = t13 * 5;", "output": "t13 = 10; t14 = 50;"}, "ground_truth": ["t13 = 10", "t14 = t13 * 5"]}
+{"original": {"input": "t1 = x * 2; t2 = t1 + y;", "output": "t1 = x + x; t2 = t1 + y;"}, "ground_truth": ["t1 = x * 2", "t2 = t1 + y"]}
+{"original": {"input": "t3 = a * 4; t4 = b / t3;", "output": "t3 = a << 2; t4 = b / t3;"}, "ground_truth": ["t3 = a * 4", "t4 = b / t3"]}
+{"original": {"input": "t5 = y * 8; return t5;", "output": "t5 = y << 3; return t5;"}, "ground_truth": ["t5 = y * 8"]}
+{"original": {"input": "t6 = z / 16; t7 = t6 * 2;", "output": "t6 = z >> 4; t7 = t6 * 2;"}, "ground_truth": ["t6 = z / 16", "t7 = t6 * 2"]}
+{"original": {"input": "t8 = c * 3; d = t8 + 1;", "output": "t9 = c << 1; t8 = t9 + c; d = t8 + 1;"}, "ground_truth": ["t8 = c * 3", "d = t8 + 1"]}
+{"original": {"input": "t10 = k * 5; L1: if t10 > 10 goto L2;", "output": "t11 = k << 2; t10 = t11 + k; L1: if t10 > 10 goto L2;"}, "ground_truth": ["t10 = k * 5"]}
+{"original": {"input": "t1 = a; b = t1 + 10; c = t1 * 2;", "output": "b = a + 10; c = a * 2;"}, "ground_truth": ["t1 = a", "b = t1 + 10", "c = t1 * 2"]}
+{"original": {"input": "t2 = y; if t2 < 0 goto L_END; t3 = t2 * 5;", "output": "if y < 0 goto L_END; t3 = y * 5;"}, "ground_truth": ["t2 = y", "t3 = t2 * 5"]}
+{"original": {"input": "t4 = 50; param t4; call print_num;", "output": "param 50; call print_num;"}, "ground_truth": ["t4 = 50"]}
+{"original": {"input": "t5 = x; t6 = t5; t7 = t6 + z;", "output": "t7 = x + z;"}, "ground_truth": ["t5 = x", "t6 = t5", "t7 = t6 + z"]}
+{"original": {"input": "t8 = arr[i]; t9 = t8; sum = sum + t9;", "output": "sum = sum + arr[i];"}, "ground_truth": ["t8 = arr", "t9 = t8", "sum = sum + t9"]}
+{"original": {"input": "t10 = offset; t11 = base + t10; t12 = M[t11];", "output": "t11 = base + offset; t12 = M[t11];"}, "ground_truth": ["t10 = offset", "t11 = base + t10", "t12 = M"]}
+{"original": {"input": "t13 = val; return t13;", "output": "return val;"}, "ground_truth": ["t13 = val"]}
+{"original": {"input": "t2 = 100 / 4; t3 = t2 * 2;", "output": "t2 = 25; t3 = 50;"}, "ground_truth": ["t2 = 25", "t3 = t2 * 2"]}
+{"original": {"input": "t4 = 5 * 8; x = t4 + 2;", "output": "t4 = 40; x = 42;"}, "ground_truth": ["t4 = 40", "x = t4 + 2"]}
+{"original": {"input": "IF 5 < 10 GOTO L1; t5 = 1;", "output": "GOTO L1;"}, "ground_truth": ["t5 = 1"]}
+{"original": {"input": "f1 = 3.5 - 1.0; f2 = f1 * 10.0;", "output": "f1 = 2.5; f2 = 25.0;"}, "ground_truth": ["f1 = 3", "f2 = f1 * 10"]}
+{"original": {"input": "t6 = 4 * 16; A[t6] = 1; t7 = 0 - 5;", "output": "t6 = 64; A[64] = 1; t7 = -5;"}, "ground_truth": ["t6 = 64", "t7 = -5"]}
+{"original": {"input": "t8 = i * 8; j = t8 + 1;", "output": "t8 = i << 3; j = t8 + 1;"}, "ground_truth": ["t8 = i * 8", "j = t8 + 1"]}
+{"original": {"input": "t9 = x * 2; y = t9 + 5;", "output": "t9 = x + x; y = t9 + 5;"}, "ground_truth": ["t9 = x * 2", "y = t9 + 5"]}
+{"original": {"input": "t10 = z / 4; IF t10 > 1 GOTO L3;", "output": "t10 = z >> 2; IF t10 > 1 GOTO L3;"}, "ground_truth": ["t10 = z / 4"]}
+{"original": {"input": "t11 = array_idx * 16; MEM[t11] = 10;", "output": "t11 = array_idx << 4; MEM[t11] = 10;"}, "ground_truth": ["t11 = array_idx * 16"]}
+{"original": {"input": "t12 = k * 3; t13 = t12 / 2;", "output": "t12 = k + k; t12 = t12 + k; t13 = t12 >> 1;"}, "ground_truth": ["t12 = k * 3", "t13 = t12 / 2"]}
+{"original": {"input": "t14 = j; t15 = 10 + t14;", "output": "t15 = 10 + j;"}, "ground_truth": ["t14 = j", "t15 = 10 + t14"]}
+{"original": {"input": "t16 = c; d = t16 * 5; IF t16 < 0 GOTO L4;", "output": "d = c * 5; IF c < 0 GOTO L4;"}, "ground_truth": ["t16 = c", "d = t16 * 5"]}
+{"original": {"input": "t17 = result; RETURN t17;", "output": "RETURN result;"}, "ground_truth": ["t17 = result"]}
+{"original": {"input": "temp = i * 4; t18 = temp; A[t18] = 5;", "output": "temp = i * 4; A[temp] = 5;"}, "ground_truth": ["temp = i * 4", "t18 = temp"]}
+{"original": {"input": "t19 = M[10]; t20 = t19 + 5; t21 = t20;", "output": "t19 = M[10]; t21 = t19 + 5;"}, "ground_truth": ["t19 = M", "t20 = t19 + 5", "t21 = t20"]}
+{"original": {"input": "t22 = a; t23 = t22 * 4; b = t23 + 1;", "output": "t23 = a << 2; b = t23 + 1;"}, "ground_truth": ["t22 = a", "t23 = t22 * 4", "b = t23 + 1"]}
+{"original": {"input": "t24 = 100 / 10; t25 = v * 2; x = t24 + t25;", "output": "t24 = 10; t25 = v + v; x = 10 + t25;"}, "ground_truth": ["t24 = 10", "t25 = v * 2", "x = t24 + t25"]}
+{"original": {"input": "t26 = a; t27 = 20 * 5; b = t26 + t27;", "output": "b = a + 100;"}, "ground_truth": ["t26 = a", "t27 = 100", "b = t26 + t27"]}
+{"original": {"input": "t28 = P; t29 = 0; t30 = t28 + t29; *t30 = 1;", "output": "*P = 1;"}, "ground_truth": ["t28 = P", "t29 = 0", "t30 = t28 + t29"]}
+{"original": {"input": "t1 = 2.0 / 0.5; t2 = t1 - 1.0; R = t2;", "output": "t1 = 4.0; t2 = t1 - 1.0; R = t2;"}, "ground_truth": ["t1 = 2", "t2 = t1 - 1", "R = t2"]}
+{"original": {"input": "t1 = 10 > 5; if t1 goto L1; goto L2;", "output": "t1 = 1; goto L1;"}, "ground_truth": ["t1 = 10"]}
+{"original": {"input": "t1 = X * 8; Y = t1 + 1;", "output": "t1 = X << 3; Y = t1 + 1;"}, "ground_truth": ["t1 = X * 8", "Y = t1 + 1"]}
+{"original": {"input": "t1 = Y / 4; Z = t1 + 1;", "output": "t1 = Y >> 2; Z = t1 + 1;"}, "ground_truth": ["t1 = Y / 4", "Z = t1 + 1"]}
+{"original": {"input": "t1 = A * 2; t2 = B * 4; R = t1 + t2;", "output": "t1 = A + A; t2 = B << 2; R = t1 + t2;"}, "ground_truth": ["t1 = A * 2", "t2 = B * 4", "R = t1 + t2"]}
+{"original": {"input": "t1 = Z / 1; t2 = W % 1; R = t1 + t2;", "output": "t1 = Z; t2 = 0; R = t1 + t2;"}, "ground_truth": ["t1 = Z / 1", "t2 = W", "R = t1 + t2"]}
+{"original": {"input": "t1 = A; B = t1 + 5; C = 10;", "output": "B = A + 5; C = 10;"}, "ground_truth": ["t1 = A", "B = t1 + 5", "C = 10"]}
+{"original": {"input": "t1 = X; t2 = t1; Y = t2 * 10; Z = t2 + 1;", "output": "Y = X * 10; Z = X + 1;"}, "ground_truth": ["t1 = X", "t2 = t1", "Y = t2 * 10", "Z = t2 + 1"]}
+{"original": {"input": "t1 = 10; X = t1; Y = X + 5;", "output": "X = 10; Y = 15;"}, "ground_truth": ["t1 = 10", "X = t1", "Y = X + 5"]}
+{"original": {"input": "t1 = 3 * 4; t2 = X * 16; Y = t1 + t2;", "output": "t1 = 12; t2 = X << 4; Y = t1 + t2;"}, "ground_truth": ["t1 = 12", "t2 = X * 16", "Y = t1 + t2"]}
+{"original": {"input": "t1 = 100 + 50; R = t1 / 50; S = R * 2;", "output": "t1 = 150; R = 3; S = 6;"}, "ground_truth": ["t1 = 150", "R = t1 / 50", "S = R * 2"]}
+{"original": {"input": "t1 = P * 64; Q = R + t1;", "output": "t1 = P << 6; Q = R + t1;"}, "ground_truth": ["t1 = P * 64", "Q = R + t1"]}
+{"original": {"input": "t1 = call func_A; B = t1; C = B - 1; D = B + 1;", "output": "t1 = call func_A; C = t1 - 1; D = t1 + 1;"}, "ground_truth": ["t1 = call", "B = t1", "C = B - 1", "D = B + 1"]}
+{"original": {"input": "t1 = 10 - 20; t2 = 5 * t1; t3 = t2 + 10;", "output": "t1 = -10; t2 = -50; t3 = -40;"}, "ground_truth": ["t1 = -10", "t2 = 5 * t1", "t3 = t2 + 10"]}
+{"original": {"input": "t1 = R; A = t1 * 2; B = t1 + 10; C = t1 / 4;", "output": "A = R * 2; B = R + 10; C = R / 4;"}, "ground_truth": ["t1 = R", "A = t1 * 2", "B = t1 + 10", "C = t1 / 4"]}
+{"original": {"input": "i = 5; t1 = i * 4; i = i + 1; t2 = i * 8;", "output": "i = 5; t1 = i << 2; i = i + 1; t2 = i << 3;"}, "ground_truth": ["i = 5", "t1 = i * 4", "i = i + 1", "t2 = i * 8"]}
+{"original": {"input": "t1 = 7 / 7; t2 = t1 * X; t3 = t2 + 1;", "output": "t1 = 1; t2 = X; t3 = X + 1;"}, "ground_truth": ["t1 = 1", "t2 = t1 * X", "t3 = t2 + 1"]}
+{"original": {"input": "t1 = M; t2 = t1; t3 = t2; RESULT = t3;", "output": "RESULT = M;"}, "ground_truth": ["t1 = M", "t2 = t1", "t3 = t2", "RESULT = t3"]}
+{"original": {"input": "t1 = 10 + 20; t2 = t1 * 3; t3 = t2 - 5;", "output": "t1 = 30; t2 = 90; t3 = 85;"}, "ground_truth": ["t1 = 30", "t2 = t1 * 3", "t3 = t2 - 5"]}
+{"original": {"input": "t4 = 10.0 / 2.0; t5 = t4 - 1.5; t6 = t5 + 0.5;", "output": "t4 = 5.0; t5 = 3.5; t6 = 4.0;"}, "ground_truth": ["t4 = 10", "t5 = t4 - 1", "t6 = t5 + 0"]}
+{"original": {"input": "t7 = 50 * 0; t8 = 100 + t7; t9 = t8 / 10;", "output": "t7 = 0; t8 = 100; t9 = 10;"}, "ground_truth": ["t7 = 0", "t8 = 100 + t7", "t9 = t8 / 10"]}
+{"original": {"input": "t12 = 10 / 2 + 5; t13 = t12 * 2;", "output": "t12 = 10; t13 = 20;"}, "ground_truth": ["t12 = 5", "t13 = t12 * 2"]}
+{"original": {"input": "t14 = -5 + 15; t15 = t14 - 3;", "output": "t14 = 10; t15 = 7;"}, "ground_truth": ["t15 = t14 - 3"]}
+{"original": {"input": "t16 = 1000 - 995; t17 = t16 * (20 + 2);", "output": "t16 = 5; t17 = 110;"}, "ground_truth": ["t16 = 5", "t17 = t16 * None"]}
+{"original": {"input": "t18 = x * 4; y = t18 + 1;", "output": "t18 = x << 2; y = t18 + 1;"}, "ground_truth": ["t18 = x * 4", "y = t18 + 1"]}
+{"original": {"input": "t19 = z * 8; w = t19 + z;", "output": "t19 = z << 3; w = t19 + z;"}, "ground_truth": ["t19 = z * 8", "w = t19 + z"]}
+{"original": {"input": "t20 = a / 16; b = t20;", "output": "t20 = a >> 4; b = t20;"}, "ground_truth": ["t20 = a / 16", "b = t20"]}
+{"original": {"input": "t21 = c * 2; d = t21;", "output": "t21 = c + c; d = t21;"}, "ground_truth": ["t21 = c * 2", "d = t21"]}
+{"original": {"input": "t23 = g / 2; h = t23 * 5;", "output": "t23 = g >> 1; h = t23 * 5;"}, "ground_truth": ["t23 = g / 2", "h = t23 * 5"]}
+{"original": {"input": "t24 = 0 - i; j = t24;", "output": "t24 = -i; j = t24;"}, "ground_truth": ["t24 = 0 - i", "j = t24"]}
+{"original": {"input": "t25 = k; l = t25 + 10; m = t25 - 2;", "output": "l = k + 10; m = k - 2;"}, "ground_truth": ["t25 = k", "l = t25 + 10", "m = t25 - 2"]}
+{"original": {"input": "t26 = n; t27 = t26 * 5; o = t27;", "output": "t27 = n * 5; o = t27;"}, "ground_truth": ["t26 = n", "t27 = t26 * 5", "o = t27"]}
+{"original": {"input": "t28 = p; q = t28; r = q + 1;", "output": "r = p + 1;"}, "ground_truth": ["t28 = p", "q = t28", "r = q + 1"]}
+{"original": {"input": "t29 = 5; t30 = t29; s = t30 + 10; t = t30 - 2;", "output": "s = 15; t = 3;"}, "ground_truth": ["t29 = 5", "t30 = t29", "s = t30 + 10", "t = t30 - 2"]}
+{"original": {"input": "t31 = idx; u = arr[t31]; v = t31 + 1;", "output": "u = arr[idx]; v = idx + 1;"}, "ground_truth": ["t31 = idx", "u = arr", "v = t31 + 1"]}
+{"original": {"input": "t32 = x + y; t33 = t32; z = t33;", "output": "z = x + y;"}, "ground_truth": ["t32 = x + y", "t33 = t32", "z = t33"]}
+{"original": {"input": "t1 = 100 + 50 - 10; t2 = t1 * 2; x = t2;", "output": "t1 = 140; t2 = t1 * 2; x = t2;"}, "ground_truth": ["t1 = 150", "t2 = t1 * 2", "x = t2"]}
+{"original": {"input": "t1 = 99 MOD 11; result = t1;", "output": "t1 = 0; result = t1;"}, "ground_truth": ["t1 = 99", "result = t1"]}
+{"original": {"input": "t1 = (5 > 2) AND (3 == 3); IF t1 GOTO L1;", "output": "t1 = 1; IF t1 GOTO L1;"}, "ground_truth": []}
+{"original": {"input": "t1 = 3.1415 * 0.0; t2 = 1.0 / 0.5; y = t1 + t2;", "output": "t1 = 0.0; t2 = 2.0; y = 2.0;"}, "ground_truth": ["t1 = 3", "t2 = 1", "y = t1 + t2"]}
+{"original": {"input": "t1 = 100 * 50; t2 = t1 + 500; CALL func(t2);", "output": "t1 = 5000; t2 = 5500; CALL func(5500);"}, "ground_truth": ["t1 = 5000", "t2 = t1 + 500"]}
+{"original": {"input": "t1 = 1 OR 0; t2 = NOT t1; z = t2;", "output": "t1 = 1; t2 = 0; z = 0;"}, "ground_truth": ["t1 = 1", "t2 = NOT", "z = t2"]}
+{"original": {"input": "t1 = 1 + 2 + 3 + 4 + 5; x = t1;", "output": "t1 = 15; x = t1;"}, "ground_truth": ["t1 = 3", "x = t1"]}
+{"original": {"input": "t1 = X * 4; t2 = t1 + 1;", "output": "t1 = X SHL 2; t2 = t1 + 1;"}, "ground_truth": ["t1 = X * 4", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = A / 8; B = t1;", "output": "t1 = A SHR 3; B = t1;"}, "ground_truth": ["t1 = A / 8", "B = t1"]}
+{"original": {"input": "t1 = P * 5; Q = t1;", "output": "t1 = P SHL 2; t2 = P + t1; Q = t2;"}, "ground_truth": ["t1 = P * 5", "Q = t1"]}
+{"original": {"input": "t1 = N * 9; M = t1;", "output": "t1 = N SHL 3; t2 = N + t1; M = t2;"}, "ground_truth": ["t1 = N * 9", "M = t1"]}
+{"original": {"input": "t1 = Y * 2; Z = t1 + Y;", "output": "t1 = Y + Y; Z = t1 + Y;"}, "ground_truth": ["t1 = Y * 2", "Z = t1 + Y"]}
+{"original": {"input": "t1 = K * 6; L = t1;", "output": "t1 = K SHL 2; t2 = K SHL 1; t1 = t1 + t2; L = t1;"}, "ground_truth": ["t1 = K * 6", "L = t1"]}
+{"original": {"input": "t1 = i * 1; j = t1 + 5;", "output": "t1 = i; j = t1 + 5;"}, "ground_truth": ["t1 = i * 1", "j = t1 + 5"]}
+{"original": {"input": "t1 = a + b; x = t1; y = x;", "output": "t1 = a + b; x = t1; y = t1;"}, "ground_truth": ["t1 = a + b", "x = t1", "y = x"]}
+{"original": {"input": "r1 = W; r2 = r1; r3 = r2 * 10; r4 = r3;", "output": "r1 = W; r3 = W * 10; r4 = r3;"}, "ground_truth": ["r1 = W", "r2 = r1", "r3 = r2 * 10", "r4 = r3"]}
+{"original": {"input": "t1 = 10; c = t1; d = c + 5; e = d * 2;", "output": "t1 = 10; d = 15; e = 30;"}, "ground_truth": ["t1 = 10", "c = t1", "d = c + 5", "e = d * 2"]}
+{"original": {"input": "t1 = x[i]; y = t1; z = t1 + y;", "output": "t1 = x[i]; z = t1 + t1;"}, "ground_truth": ["t1 = x", "y = t1", "z = t1 + y"]}
+{"original": {"input": "a = b; c = a; d = c; e = d + 1;", "output": "a = b; e = b + 1;"}, "ground_truth": ["a = b", "c = a", "d = c", "e = d + 1"]}
+{"original": {"input": "t1 = A; IF t1 < 0 GOTO L1; B = t1 + 5;", "output": "IF A < 0 GOTO L1; B = A + 5;"}, "ground_truth": ["t1 = A", "B = t1 + 5"]}
+{"original": {"input": "t1 = 10 * 5; x = t1 + 3;", "output": "t1 = 50; x = 53;"}, "ground_truth": ["t1 = 50", "x = t1 + 3"]}
+{"original": {"input": "t2 = a * 4; b = t2 + 1;", "output": "t2 = a << 2; b = t2 + 1;"}, "ground_truth": ["t2 = a * 4", "b = t2 + 1"]}
+{"original": {"input": "t3 = 100; t4 = t3; y = t4 / 10;", "output": "y = 100 / 10; y = 10;"}, "ground_truth": ["t3 = 100", "t4 = t3", "y = t4 / 10"]}
+{"original": {"input": "t5 = 55 - 5; t6 = t5 / 10; z = t6 * 2;", "output": "t6 = 5; z = 10;"}, "ground_truth": ["t5 = 50", "t6 = t5 / 10", "z = t6 * 2"]}
+{"original": {"input": "t7 = index * 16; addr = t7 + base;", "output": "t7 = index << 4; addr = t7 + base;"}, "ground_truth": ["t7 = index * 16", "addr = t7 + base"]}
+{"original": {"input": "t8 = input_val; output_val = t8; t8 = 0;", "output": "output_val = input_val; t8 = 0;"}, "ground_truth": ["t8 = input_val", "output_val = t8", "t8 = 0"]}
+{"original": {"input": "t9 = 20 + 30; t10 = t9 + 50; IF t10 < 100 GOTO L1;", "output": "IF 100 < 100 GOTO L1;"}, "ground_truth": ["t9 = 50", "t10 = t9 + 50"]}
+{"original": {"input": "t11 = ptr / 8; result = t11 + offset;", "output": "t11 = ptr >> 3; result = t11 + offset;"}, "ground_truth": ["t11 = ptr / 8", "result = t11 + offset"]}
+{"original": {"input": "t12 = 1; t13 = 2; t14 = t12 + t13; IF t14 == 3 GOTO L2;", "output": "IF 1 GOTO L2;"}, "ground_truth": ["t12 = 1", "t13 = 2", "t14 = t12 + t13"]}
+{"original": {"input": "t15 = val_a; t16 = t15; t17 = t16; final = t17 * 2;", "output": "final = val_a * 2;"}, "ground_truth": ["t15 = val_a", "t16 = t15", "t17 = t16", "final = t17 * 2"]}
+{"original": {"input": "t18 = i * 2; j = t18 + i;", "output": "t18 = i << 1; j = t18 + i;"}, "ground_truth": ["t18 = i * 2", "j = t18 + i"]}
+{"original": {"input": "t19 = c; d = t19; e = d + 1; f = e;", "output": "e = c + 1; f = e;"}, "ground_truth": ["t19 = c", "d = t19", "e = d + 1", "f = e"]}
+{"original": {"input": "t20 = -5; t21 = 15; t22 = t20 + t21;", "output": "t22 = 10;"}, "ground_truth": ["t21 = 15", "t22 = t20 + t21"]}
+{"original": {"input": "t23 = array_size / 2; element_count = t23;", "output": "t23 = array_size >> 1; element_count = t23;"}, "ground_truth": ["t23 = array_size / 2", "element_count = t23"]}
+{"original": {"input": "t24 = flag; IF t24 GOTO L3; t25 = 0;", "output": "IF flag GOTO L3; t25 = 0;"}, "ground_truth": ["t24 = flag", "t25 = 0"]}
+{"original": {"input": "t26 = 3.14 * 2.0; t27 = t26 + 0.5;", "output": "t27 = 6.78;"}, "ground_truth": ["t26 = 3", "t27 = t26 + 0"]}
+{"original": {"input": "t28 = input_x * 9; output_y = t28;", "output": "t29 = input_x << 3; t28 = input_x + t29; output_y = t28;"}, "ground_truth": ["t28 = input_x * 9", "output_y = t28"]}
+{"original": {"input": "t30 = 0 AND 1; t31 = 1 OR 0; t32 = t30 + t31;", "output": "t32 = 1;"}, "ground_truth": ["t30 = 0", "t31 = 1", "t32 = t30 + t31"]}
+{"original": {"input": "t33 = 100; t34 = 5; t35 = t33 / t34; t36 = t35 * 4;", "output": "t35 = 20; t36 = 80;"}, "ground_truth": ["t33 = 100", "t34 = 5", "t35 = t33 / t34", "t36 = t35 * 4"]}
+{"original": {"input": "t37 = base_ptr; t38 = t37 * 4; ptr_addr = t38;", "output": "t37 = base_ptr; t38 = base_ptr << 2; ptr_addr = t38;"}, "ground_truth": ["t37 = base_ptr", "t38 = t37 * 4", "ptr_addr = t38"]}
+{"original": {"input": "t1 = 5 + 10; t2 = t1 / 3;", "output": "t1 = 15; t2 = 5;"}, "ground_truth": ["t1 = 15", "t2 = t1 / 3"]}
+{"original": {"input": "t3 = x * 8; t4 = y * 4; t5 = t3 + t4;", "output": "t3 = x << 3; t4 = y << 2; t5 = t3 + t4;"}, "ground_truth": ["t3 = x * 8", "t4 = y * 4", "t5 = t3 + t4"]}
+{"original": {"input": "t6 = a; t7 = t6; b = t7 + 1;", "output": "b = a + 1;"}, "ground_truth": ["t6 = a", "t7 = t6", "b = t7 + 1"]}
+{"original": {"input": "t8 = 100 * 0; t9 = t8 + 5;", "output": "t8 = 0; t9 = 5;"}, "ground_truth": ["t8 = 0", "t9 = t8 + 5"]}
+{"original": {"input": "t10 = z * 6; t11 = t10 / 2;", "output": "t_tmp = z << 2; t_tmp2 = z << 1; t10 = t_tmp + t_tmp2; t11 = t10 >> 1;"}, "ground_truth": ["t10 = z * 6", "t11 = t10 / 2"]}
+{"original": {"input": "ptr1 = arr_base; ptr2 = ptr1; load v1, ptr2[i];", "output": "load v1, arr_base[i];"}, "ground_truth": ["ptr1 = arr_base", "ptr2 = ptr1"]}
+{"original": {"input": "t12 = 1 == 0; t13 = 4.0 / 2.0; t14 = t12 OR 1;", "output": "t12 = 0; t13 = 2.0; t14 = 1;"}, "ground_truth": ["t12 = 1", "t13 = 4", "t14 = t12"]}
+{"original": {"input": "t15 = m / 32; t16 = n / 8;", "output": "t15 = m >> 5; t16 = n >> 3;"}, "ground_truth": ["t15 = m / 32", "t16 = n / 8"]}
+{"original": {"input": "t17 = 20; t18 = t17; t19 = t18 - 10; result = t19 + 5;", "output": "t17 = 20; t19 = 10; result = 15;"}, "ground_truth": ["t17 = 20", "t18 = t17", "t19 = t18 - 10", "result = t19 + 5"]}
+{"original": {"input": "t20 = 255 & 15; t21 = 3 | 4;", "output": "t20 = 15; t21 = 7;"}, "ground_truth": ["t20 = 255", "t21 = 3"]}
+{"original": {"input": "t22 = c * 3; d = t22 + 1;", "output": "t22 = c + c + c; d = t22 + 1;"}, "ground_truth": ["t22 = c * 3", "d = t22 + 1"]}
+{"original": {"input": "t23 = p; t24 = q; if t24 > 5 goto L1;", "output": "t23 = p; if q > 5 goto L1;"}, "ground_truth": ["t23 = p", "t24 = q"]}
+{"original": {"input": "t25 = 0 - 50; t26 = 50 * 1; t27 = t25 + t26;", "output": "t25 = -50; t26 = 50; t27 = 0;"}, "ground_truth": ["t25 = -50", "t26 = 50", "t27 = t25 + t26"]}
+{"original": {"input": "t28 = f * 7; t29 = t28 + f;", "output": "t_s1 = f << 3; t28 = t_s1 - f; t29 = t28 + f;"}, "ground_truth": ["t28 = f * 7", "t29 = t28 + f"]}
+{"original": {"input": "t30 = r; t31 = t30; t32 = t31; e = t32;", "output": "e = r;"}, "ground_truth": ["t30 = r", "t31 = t30", "t32 = t31", "e = t32"]}
+{"original": {"input": "t35 = g * 0; h = t35 + 1; j = 1 + h;", "output": "t35 = 0; h = 1; j = 2;"}, "ground_truth": ["t35 = g * 0", "h = t35 + 1", "j = 1 + h"]}
+{"original": {"input": "t36 = addr_a; t37 = t36; store t37, 10; t38 = load t37;", "output": "store addr_a, 10; t38 = load addr_a;"}, "ground_truth": ["t36 = addr_a", "t37 = t36", "t38 = load"]}
+{"original": {"input": "t39 = (5 < 3) AND (10 > 5); t40 = 20 / 100;", "output": "t39 = 0; t40 = 0;"}, "ground_truth": ["t40 = 0"]}
+{"original": {"input": "t41 = k * 10; t42 = k * 1;", "output": "t_sh1 = k << 3; t_sh2 = k << 1; t41 = t_sh1 + t_sh2; t42 = k;"}, "ground_truth": ["t41 = k * 10", "t42 = k * 1"]}
+{"original": {"input": "t1 = 5 + 15; t2 = t1 * 2;", "output": "t1 = 20; t2 = 40;"}, "ground_truth": ["t1 = 20", "t2 = t1 * 2"]}
+{"original": {"input": "t1 = 100 / 5; t2 = t1 - 1;", "output": "t1 = 20; t2 = 19;"}, "ground_truth": ["t1 = 20", "t2 = t1 - 1"]}
+{"original": {"input": "t1 = x * 2; y = t1 + 5;", "output": "t1 = x + x; y = t1 + 5;"}, "ground_truth": ["t1 = x * 2", "y = t1 + 5"]}
+{"original": {"input": "t1 = a; b = t1 + 10; c = b * 2;", "output": "b = a + 10; c = b * 2;"}, "ground_truth": ["t1 = a", "b = t1 + 10", "c = b * 2"]}
+{"original": {"input": "t1 = 3.5 + 1.5; t2 = t1 * 10;", "output": "t1 = 5.0; t2 = 50.0;"}, "ground_truth": ["t1 = 3", "t2 = t1 * 10"]}
+{"original": {"input": "t1 = i * 4; array[t1] = 0;", "output": "t1 = i << 2; array[t1] = 0;"}, "ground_truth": ["t1 = i * 4"]}
+{"original": {"input": "t1 = 8; t2 = x * t1; y = t2;", "output": "t1 = 8; t2 = x << 3; y = t2;"}, "ground_truth": ["t1 = 8", "t2 = x * t1", "y = t2"]}
+{"original": {"input": "t1 = 50; t2 = t1; t3 = t2 - 20; z = t3;", "output": "t1 = 50; t3 = 30; z = t3;"}, "ground_truth": ["t1 = 50", "t2 = t1", "t3 = t2 - 20", "z = t3"]}
+{"original": {"input": "t1 = y / 16; z = t1 + 1;", "output": "t1 = y >> 4; z = t1 + 1;"}, "ground_truth": ["t1 = y / 16", "z = t1 + 1"]}
+{"original": {"input": "t1 = 1; t2 = 0; t3 = t1 & t2; t4 = t3 + 5;", "output": "t3 = 0; t4 = 5;"}, "ground_truth": ["t1 = 1", "t2 = 0", "t3 = t1", "t4 = t3 + 5"]}
+{"original": {"input": "t1 = 5; t2 = t1 * 3; t3 = t2 / 5;", "output": "t1 = 5; t2 = 15; t3 = 3;"}, "ground_truth": ["t1 = 5", "t2 = t1 * 3", "t3 = t2 / 5"]}
+{"original": {"input": "t1 = x; t2 = t1 + 1; y = t2; t3 = x;", "output": "t2 = x + 1; y = t2; t3 = x;"}, "ground_truth": ["t1 = x", "t2 = t1 + 1", "y = t2", "t3 = x"]}
+{"original": {"input": "t1 = j * 32; array[t1] = k;", "output": "t1 = j << 5; array[t1] = k;"}, "ground_truth": ["t1 = j * 32"]}
+{"original": {"input": "t1 = 10; t2 = 20; t3 = t1 > t2; if t3 goto L_END;", "output": "t1 = 10; t2 = 20; if 0 goto L_END;"}, "ground_truth": ["t1 = 10", "t2 = 20", "t3 = t1"]}
+{"original": {"input": "t1 = ptr; t2 = 1; *t1 = t2; t3 = *t1;", "output": "t2 = 1; *ptr = t2; t3 = 1;"}, "ground_truth": ["t1 = ptr", "t2 = 1"]}
+{"original": {"input": "t1 = a; t2 = 3; x = t1 * t2;", "output": "t2 = 3; t_temp = a + a; x = t_temp + a;"}, "ground_truth": ["t1 = a", "t2 = 3", "x = t1 * t2"]}
+{"original": {"input": "t1 = 7; t2 = 4; t3 = t1 * t2; t4 = t3 + 5;", "output": "t3 = 28; t4 = 33;"}, "ground_truth": ["t1 = 7", "t2 = 4", "t3 = t1 * t2", "t4 = t3 + 5"]}
+{"original": {"input": "t1 = x; t2 = y; z = t1 + t2; w = t1 - t2;", "output": "z = x + y; w = x - y;"}, "ground_truth": ["t1 = x", "t2 = y", "z = t1 + t2", "w = t1 - t2"]}
+{"original": {"input": "t1 = 5 * 8 / 2; x = t1 + 1;", "output": "t1 = 20; x = t1 + 1;"}, "ground_truth": ["t1 = 40", "x = t1 + 1"]}
+{"original": {"input": "t1 = 1.5 * 4; t2 = 100 / 10;", "output": "t1 = 6.0; t2 = 10;"}, "ground_truth": ["t1 = 1", "t2 = 10"]}
+{"original": {"input": "t1 = 5 > 3; t2 = 8 == 9; if t1 goto L1;", "output": "t1 = 1; t2 = 0; if t1 goto L1;"}, "ground_truth": ["t1 = 5", "t2 = 8"]}
+{"original": {"input": "t1 = -5 * 3; t2 = 25 % 4;", "output": "t1 = -15; t2 = 1;"}, "ground_truth": ["t2 = 25"]}
+{"original": {"input": "t1 = a + (10 - 2); t2 = t1 * 5;", "output": "t1 = a + 8; t2 = t1 * 5;"}, "ground_truth": ["t1 = a + None", "t2 = t1 * 5"]}
+{"original": {"input": "t1 = x * 2; y = t1 + 5;", "output": "t1 = x + x; y = t1 + 5;"}, "ground_truth": ["t1 = x * 2", "y = t1 + 5"]}
+{"original": {"input": "t2 = y * 16; t3 = t2 / 4;", "output": "t2 = y << 4; t3 = t2 / 4;"}, "ground_truth": ["t2 = y * 16", "t3 = t2 / 4"]}
+{"original": {"input": "t3 = z / 8; a = t3 + 1;", "output": "t3 = z >> 3; a = t3 + 1;"}, "ground_truth": ["t3 = z / 8", "a = t3 + 1"]}
+{"original": {"input": "t4 = 4 * count; M[t4] = val;", "output": "t4 = count << 2; M[t4] = val;"}, "ground_truth": ["t4 = 4 * count"]}
+{"original": {"input": "t6 = j * 9;", "output": "t7 = j << 3; t6 = t7 + j;"}, "ground_truth": ["t6 = j * 9"]}
+{"original": {"input": "t1 = a; t2 = 5; x = t1 + t2;", "output": "t2 = 5; x = a + t2;"}, "ground_truth": ["t1 = a", "t2 = 5", "x = t1 + t2"]}
+{"original": {"input": "t1 = b; t2 = t1; c = t2 * 10; d = t2 / 2;", "output": "t2 = b; c = t2 * 10; d = t2 / 2;"}, "ground_truth": ["t1 = b", "t2 = t1", "c = t2 * 10", "d = t2 / 2"]}
+{"original": {"input": "t1 = y; if t1 < 0 goto L1; t2 = 10;", "output": "if y < 0 goto L1; t2 = 10;"}, "ground_truth": ["t1 = y", "t2 = 10"]}
+{"original": {"input": "t1 = addr; t2 = t1 + 4; M[t2] = 0;", "output": "t2 = addr + 4; M[t2] = 0;"}, "ground_truth": ["t1 = addr", "t2 = t1 + 4"]}
+{"original": {"input": "a = 10; t1 = b; c = t1 + 5; a = 20; return c;", "output": "a = 10; c = b + 5; a = 20; return c;"}, "ground_truth": ["a = 10", "t1 = b", "c = t1 + 5", "a = 20"]}
+{"original": {"input": "t1 = X; x = t1; y = t1; z = t1 + 1;", "output": "x = X; y = X; z = X + 1;"}, "ground_truth": ["t1 = X", "x = t1", "y = t1", "z = t1 + 1"]}
+{"original": {"input": "t1 = ptr; t2 = t1 + 1; M[t2] = 1;", "output": "t2 = ptr + 1; M[t2] = 1;"}, "ground_truth": ["t1 = ptr", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = 10 + 20; t2 = t1 * 5; t3 = 100 / t2;", "output": "t1 = 30; t2 = 150; t3 = 0;"}, "ground_truth": ["t1 = 30", "t2 = t1 * 5", "t3 = 100 / t2"]}
+{"original": {"input": "t1 = x; y = t1; z = t1 + 5; t1 = w;", "output": "y = x; z = x + 5; t1 = w;"}, "ground_truth": ["t1 = x", "y = t1", "z = t1 + 5", "t1 = w"]}
+{"original": {"input": "t1 = A * 8; t2 = B * 4; t3 = C * 16;", "output": "t1 = A << 3; t2 = B << 2; t3 = C << 4;"}, "ground_truth": ["t1 = A * 8", "t2 = B * 4", "t3 = C * 16"]}
+{"original": {"input": "t1 = 5 > 3; t2 = t1 AND 0; t3 = 100 + 1;", "output": "t1 = 1; t2 = 0; t3 = 101;"}, "ground_truth": ["t1 = 5", "t2 = t1", "t3 = 101"]}
+{"original": {"input": "t1 = R1; R2 = t1; R3 = R2; t4 = R3;", "output": "R2 = R1; R3 = R1; t4 = R1;"}, "ground_truth": ["t1 = R1", "R2 = t1", "R3 = R2", "t4 = R3"]}
+{"original": {"input": "t1 = X * 3; Y = t1 + Z;", "output": "t_tmp = X + X; t1 = t_tmp + X; Y = t1 + Z;"}, "ground_truth": ["t1 = X * 3", "Y = t1 + Z"]}
+{"original": {"input": "t1 = 3.5 + 1.5; t2 = t1 / 0.5; t3 = t2 - 10;", "output": "t1 = 5.0; t2 = 10.0; t3 = 0.0;"}, "ground_truth": ["t1 = 3", "t2 = t1 / 0", "t3 = t2 - 10"]}
+{"original": {"input": "t1 = K / 8; t2 = J / 4; t3 = M / 32;", "output": "t1 = K >> 3; t2 = J >> 2; t3 = M >> 5;"}, "ground_truth": ["t1 = K / 8", "t2 = J / 4", "t3 = M / 32"]}
+{"original": {"input": "t1 = 10; t2 = t1 + 5; t3 = t2 * 2; result = t3;", "output": "t1 = 10; t2 = 15; t3 = 30; result = 30;"}, "ground_truth": ["t1 = 10", "t2 = t1 + 5", "t3 = t2 * 2", "result = t3"]}
+{"original": {"input": "t1 = a; t2 = t1; c = t2; d = c + 1;", "output": "c = a; d = a + 1; t1 = a; t2 = a;"}, "ground_truth": ["t1 = a", "t2 = t1", "c = t2", "d = c + 1"]}
+{"original": {"input": "t1 = P * 7; Q = t1 + 1;", "output": "t_tmp1 = P << 2; t_tmp2 = P << 1; t_tmp3 = t_tmp1 + t_tmp2; t1 = t_tmp3 + P; Q = t1 + 1;"}, "ground_truth": ["t1 = P * 7", "Q = t1 + 1"]}
+{"original": {"input": "t1 = 100 / 10; t2 = 99 % 10; t3 = t1 + t2;", "output": "t1 = 10; t2 = 9; t3 = 19;"}, "ground_truth": ["t1 = 10", "t2 = 99", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = A + B; X = t1; t2 = X; Z = t2; Y = t1;", "output": "t1 = A + B; X = t1; Z = t1; Y = t1;"}, "ground_truth": ["t1 = A + B", "X = t1", "t2 = X", "Z = t2", "Y = t1"]}
+{"original": {"input": "t1 = 1; t2 = t1 * 10; t3 = t2 / 5;", "output": "t1 = 1; t2 = 10; t3 = 2;"}, "ground_truth": ["t1 = 1", "t2 = t1 * 10", "t3 = t2 / 5"]}
+{"original": {"input": "t1 = -5; t2 = t1 + 10; t3 = 100 - t2;", "output": "t1 = -5; t2 = 5; t3 = 95;"}, "ground_truth": ["t2 = t1 + 10", "t3 = 100 - t2"]}
+{"original": {"input": "t1 = N * 9; R = t1 - 1;", "output": "t_tmp = N << 3; t1 = t_tmp + N; R = t1 - 1;"}, "ground_truth": ["t1 = N * 9", "R = t1 - 1"]}
+{"original": {"input": "t1 = 10 < 5; IF t1 GOTO L1; t2 = 5; L1:", "output": "t2 = 5; L1:"}, "ground_truth": ["t1 = 10", "t2 = 5"]}
+{"original": {"input": "t1 = 0xF0 AND 0x0F; t2 = 0xAA OR 0x55; result = t1 + t2;", "output": "t1 = 0; t2 = 0xFF; result = 255;"}, "ground_truth": ["t1 = 0xF0", "t2 = 0xAA", "result = t1 + t2"]}
+{"original": {"input": "t1 = V; V_copy = t1; Z = V_copy + 1; W = V_copy;", "output": "Z = V + 1; W = V; t1 = V; V_copy = V;"}, "ground_truth": ["t1 = V", "V_copy = t1", "Z = V_copy + 1", "W = V_copy"]}
+{"original": {"input": "t1 = 5 * 0; t2 = 10 + t1; IF t2 > 50 GOTO L1; t3 = 1;", "output": "t2 = 10; t3 = 1;"}, "ground_truth": ["t1 = 0", "t2 = 10 + t1", "t3 = 1"]}
+{"original": {"input": "t1 = 10 * 5; t2 = t1 + 3;", "output": "t1 = 50; t2 = 53;"}, "ground_truth": ["t1 = 50", "t2 = t1 + 3"]}
+{"original": {"input": "t3 = 100 / 5; t4 = t3 - 2;", "output": "t3 = 20; t4 = 18;"}, "ground_truth": ["t3 = 20", "t4 = t3 - 2"]}
+{"original": {"input": "t5 = a + 0; t6 = 1 * t5;", "output": "t5 = a; t6 = a;"}, "ground_truth": ["t5 = a + 0", "t6 = 1 * t5"]}
+{"original": {"input": "t7 = 1 AND 1; t8 = t7 OR 0;", "output": "t7 = 1; t8 = 1;"}, "ground_truth": ["t7 = 1", "t8 = t7"]}
+{"original": {"input": "t9 = 15 % 4; t10 = t9 + 1;", "output": "t9 = 3; t10 = 4;"}, "ground_truth": ["t9 = 15", "t10 = t9 + 1"]}
+{"original": {"input": "t11 = 40.0 / 2.0; t12 = t11 * 0.5;", "output": "t11 = 20.0; t12 = 10.0;"}, "ground_truth": ["t11 = 40", "t12 = t11 * 0"]}
+{"original": {"input": "t13 = x * 4; t14 = t13 + y;", "output": "t13 = x << 2; t14 = t13 + y;"}, "ground_truth": ["t13 = x * 4", "t14 = t13 + y"]}
+{"original": {"input": "t15 = z * 2; t16 = t15 / 8;", "output": "t15 = z + z; t16 = t15 >> 3;"}, "ground_truth": ["t15 = z * 2", "t16 = t15 / 8"]}
+{"original": {"input": "t17 = w / 16; t18 = t17 * 3;", "output": "t17 = w >> 4; t18 = t17 * 3;"}, "ground_truth": ["t17 = w / 16", "t18 = t17 * 3"]}
+{"original": {"input": "t19 = p * 8; t20 = p * 16;", "output": "t19 = p << 3; t20 = p << 4;"}, "ground_truth": ["t19 = p * 8", "t20 = p * 16"]}
+{"original": {"input": "t21 = k * 32; t22 = t21 - 5;", "output": "t21 = k << 5; t22 = t21 - 5;"}, "ground_truth": ["t21 = k * 32", "t22 = t21 - 5"]}
+{"original": {"input": "t23 = array_size % 2; IF t23 == 1 GOTO L1;", "output": "t23 = array_size AND 1; IF t23 == 1 GOTO L1;"}, "ground_truth": ["t23 = array_size"]}
+{"original": {"input": "t24 = a; b = t24 + 5; c = t24 - 1;", "output": "b = a + 5; c = a - 1;"}, "ground_truth": ["t24 = a", "b = t24 + 5", "c = t24 - 1"]}
+{"original": {"input": "t25 = q; r = t25; s = r * 2;", "output": "s = q * 2;"}, "ground_truth": ["t25 = q", "r = t25", "s = r * 2"]}
+{"original": {"input": "t26 = M[i]; t27 = t26; t28 = t27 + 10;", "output": "t26 = M[i]; t28 = t26 + 10;"}, "ground_truth": ["t26 = M", "t27 = t26", "t28 = t27 + 10"]}
+{"original": {"input": "t29 = 5; IF t29 > x GOTO L2; x = t29;", "output": "IF 5 > x GOTO L2; x = 5;"}, "ground_truth": ["t29 = 5", "x = t29"]}
+{"original": {"input": "t30 = flag; t31 = t30; GOTO L3;", "output": "t30 = flag; GOTO L3;"}, "ground_truth": ["t30 = flag", "t31 = t30"]}
+{"original": {"input": "t32 = tmp_val; result = t32 / 2; next_val = t32 + 1;", "output": "result = tmp_val / 2; next_val = tmp_val + 1;"}, "ground_truth": ["t32 = tmp_val", "result = t32 / 2", "next_val = t32 + 1"]}
+{"original": {"input": "t33 = 3 + 5; t34 = t33; t35 = t34 * 16;", "output": "t33 = 8; t35 = t33 << 4;"}, "ground_truth": ["t33 = 8", "t34 = t33", "t35 = t34 * 16"]}
+{"original": {"input": "t36 = 100; t37 = 50 - t36; t38 = t37 * 2;", "output": "t37 = -50; t38 = t37 + t37;"}, "ground_truth": ["t36 = 100", "t37 = 50 - t36", "t38 = t37 * 2"]}
+{"original": {"input": "t1 = 5 + 7; t2 = t1 * 10; x = t2;", "output": "t1 = 12; t2 = 120; x = t2;"}, "ground_truth": ["t1 = 12", "t2 = t1 * 10", "x = t2"]}
+{"original": {"input": "t3 = 100 / 4; t4 = t3 - 5; y = t4;", "output": "t3 = 25; t4 = 20; y = t4;"}, "ground_truth": ["t3 = 25", "t4 = t3 - 5", "y = t4"]}
+{"original": {"input": "t6 = 4.0 * 2.5; t7 = t6 + 1.0;", "output": "t6 = 10.0; t7 = 11.0;"}, "ground_truth": ["t6 = 4", "t7 = t6 + 1"]}
+{"original": {"input": "a = 2; b = 3; t8 = a * b + 1; result = t8;", "output": "a = 2; b = 3; t8 = 7; result = t8;"}, "ground_truth": ["a = 2", "b = 3", "t8 = a * b", "result = t8"]}
+{"original": {"input": "t9 = 15 % 4; t10 = 20 / t9;", "output": "t9 = 3; t10 = 6;"}, "ground_truth": ["t9 = 15", "t10 = 20 / t9"]}
+{"original": {"input": "t12 = i * 2; x = t12;", "output": "t12 = i + i; x = t12;"}, "ground_truth": ["t12 = i * 2", "x = t12"]}
+{"original": {"input": "t13 = j * 8; y = t13;", "output": "t13 = j << 3; y = t13;"}, "ground_truth": ["t13 = j * 8", "y = t13"]}
+{"original": {"input": "t14 = k / 4; z = t14;", "output": "t14 = k >> 2; z = t14;"}, "ground_truth": ["t14 = k / 4", "z = t14"]}
+{"original": {"input": "t15 = m * 3; p = t15 + 1;", "output": "t15 = m + m + m; p = t15 + 1;"}, "ground_truth": ["t15 = m * 3", "p = t15 + 1"]}
+{"original": {"input": "t16 = index * 16; array[t16] = 0;", "output": "t16 = index << 4; array[t16] = 0;"}, "ground_truth": ["t16 = index * 16"]}
+{"original": {"input": "t18 = A; B = t18 + 10; C = t18;", "output": "B = A + 10; C = A;"}, "ground_truth": ["t18 = A", "B = t18 + 10", "C = t18"]}
+{"original": {"input": "t19 = X; t20 = t19; Y = t20 * 5;", "output": "Y = X * 5;"}, "ground_truth": ["t19 = X", "t20 = t19", "Y = t20 * 5"]}
+{"original": {"input": "t21 = data[i]; Z = t21;", "output": "Z = data[i];"}, "ground_truth": ["t21 = data", "Z = t21"]}
+{"original": {"input": "t22 = R1; R2 = t22; t23 = R2; t24 = t23 + 1;", "output": "t24 = R1 + 1;"}, "ground_truth": ["t22 = R1", "R2 = t22", "t23 = R2", "t24 = t23 + 1"]}
+{"original": {"input": "t25 = P; if t25 > 5 goto L_exit; Q = t25 * 2;", "output": "if P > 5 goto L_exit; Q = P * 2;"}, "ground_truth": ["t25 = P", "Q = t25 * 2"]}
+{"original": {"input": "t26 = base; array_ptr = t26; offset = array_ptr + 4;", "output": "array_ptr = base; offset = base + 4;"}, "ground_truth": ["t26 = base", "array_ptr = t26", "offset = array_ptr + 4"]}
+{"original": {"input": "t27 = foo(); t28 = t27; result_a = t28; result_b = t28 + 1;", "output": "t27 = foo(); result_a = t27; result_b = t27 + 1;"}, "ground_truth": ["t27 = foo", "t28 = t27", "result_a = t28", "result_b = t28 + 1"]}
+{"original": {"input": "t3 = 10.0 / 2.0; t4 = t3 + x;", "output": "t3 = 5.0; t4 = t3 + x;"}, "ground_truth": ["t3 = 10", "t4 = t3 + x"]}
+{"original": {"input": "t5 = 10 == 10; if t5 goto L1; t6 = 5 + 3;", "output": "t5 = 1; if t5 goto L1; t6 = 8;"}, "ground_truth": ["t5 = 10", "t6 = 8"]}
+{"original": {"input": "t7 = -(-5); t8 = t7 * y;", "output": "t7 = 5; t8 = t7 * y;"}, "ground_truth": ["t8 = t7 * y"]}
+{"original": {"input": "t9 = a * 2; b = t9 + c;", "output": "t9 = a + a; b = t9 + c;"}, "ground_truth": ["t9 = a * 2", "b = t9 + c"]}
+{"original": {"input": "t10 = x * 8; y = t10 / 2;", "output": "t10 = x << 3; y = t10 >> 1;"}, "ground_truth": ["t10 = x * 8", "y = t10 / 2"]}
+{"original": {"input": "t11 = z / 4; w = t11 - 1;", "output": "t11 = z >> 2; w = t11 - 1;"}, "ground_truth": ["t11 = z / 4", "w = t11 - 1"]}
+{"original": {"input": "t12 = m * 3; n = t12 + 5;", "output": "t12 = m + m; t12 = t12 + m; n = t12 + 5;"}, "ground_truth": ["t12 = m * 3", "n = t12 + 5"]}
+{"original": {"input": "t13 = p; q = t13; r = q + 1;", "output": "q = p; r = q + 1;"}, "ground_truth": ["t13 = p", "q = t13", "r = q + 1"]}
+{"original": {"input": "t14 = a; b = t14; c = b; d = c + 1;", "output": "b = a; c = a; d = a + 1;"}, "ground_truth": ["t14 = a", "b = t14", "c = b", "d = c + 1"]}
+{"original": {"input": "t15 = x + y; z = t15; w = t15; t16 = 5;", "output": "t15 = x + y; z = t15; w = t15;"}, "ground_truth": ["t15 = x + y", "z = t15", "w = t15", "t16 = 5"]}
+{"original": {"input": "t17 = a + b; c = t17; d = a + b;", "output": "t17 = a + b; c = t17; d = t17;"}, "ground_truth": ["t17 = a + b", "c = t17", "d = a + b"]}
+{"original": {"input": "t18 = 10; t19 = 5; t20 = t18 + t19; t21 = 10 + 5;", "output": "t18 = 10; t19 = 5; t20 = 15; t21 = t20;"}, "ground_truth": ["t18 = 10", "t19 = 5", "t20 = t18 + t19", "t21 = 15"]}
+{"original": {"input": "t22 = i * 4; a[t22] = 0; t23 = i * 4; b[t23] = 1;", "output": "t22 = i << 2; a[t22] = 0; b[t22] = 1;"}, "ground_truth": ["t22 = i * 4", "t23 = i * 4"]}
+{"original": {"input": "x = a + b; y = 5; z = x + 1;", "output": "x = a + b; z = x + 1;"}, "ground_truth": ["x = a + b", "y = 5", "z = x + 1"]}
+{"original": {"input": "L1: t24 = k * 5; i = i + 1; j = t24 + i; if i < 10 goto L1;", "output": "t24 = k * 5; L1: i = i + 1; j = t24 + i; if i < 10 goto L1;"}, "ground_truth": ["i = i + 1", "j = t24 + i"]}
+{"original": {"input": "t25 = 10 + 5; t26 = x * 2; y = t25 + t26;", "output": "t25 = 15; t26 = x + x; y = t25 + t26;"}, "ground_truth": ["t25 = 15", "t26 = x * 2", "y = t25 + t26"]}
+{"original": {"input": "t27 = 4; t28 = 2; t29 = t27 / t28; if t29 > 1 goto L2; t30 = 99;", "output": "t27 = 4; t28 = 2; t29 = 2; if t29 > 1 goto L2;"}, "ground_truth": ["t27 = 4", "t28 = 2", "t29 = t27 / t28", "t30 = 99"]}
+{"original": {"input": "t31 = x; if t31 > 0 goto L3; t32 = x; L3: y = t31 + 1;", "output": "if x > 0 goto L3; L3: y = x + 1;"}, "ground_truth": ["t31 = x", "t32 = x"]}
+{"original": {"input": "t33 = a + 10; b = t33 + 5; c = t33 + 5;", "output": "t33 = a + 10; t34 = t33 + 5; b = t34; c = t34;"}, "ground_truth": ["t33 = a + 10", "b = t33 + 5", "c = t33 + 5"]}
+{"original": {"input": "t2 = x * 2;", "output": "t2 = x + x;"}, "ground_truth": ["t2 = x * 2"]}
+{"original": {"input": "t3 = a; b = t3 + c;", "output": "b = a + c;"}, "ground_truth": ["t3 = a", "b = t3 + c"]}
+{"original": {"input": "t4 = 5 * (10 / 2);", "output": "t4 = 25;"}, "ground_truth": ["t4 = 5 * None"]}
+{"original": {"input": "t5 = y * 16;", "output": "t5 = y << 4;"}, "ground_truth": ["t5 = y * 16"]}
+{"original": {"input": "t6 = P; Q = 20; R = t6 + Q; S = R - t6;", "output": "Q = 20; R = P + Q; S = R - P;"}, "ground_truth": ["t6 = P", "Q = 20", "R = t6 + Q", "S = R - t6"]}
+{"original": {"input": "t7 = 15 - 20;", "output": "t7 = -5;"}, "ground_truth": ["t7 = -5"]}
+{"original": {"input": "t8 = W / 8;", "output": "t8 = W >> 3;"}, "ground_truth": ["t8 = W / 8"]}
+{"original": {"input": "t9 = 3.14 * 2.0; t10 = t9 + 1.0;", "output": "t9 = 6.28; t10 = 7.28;"}, "ground_truth": ["t9 = 3", "t10 = t9 + 1"]}
+{"original": {"input": "t11 = flag; IF t11 GOTO L1; X = 5;", "output": "IF flag GOTO L1; X = 5;"}, "ground_truth": ["t11 = flag", "X = 5"]}
+{"original": {"input": "t12 = N * 7;", "output": "t_tmp = N << 3; t12 = t_tmp - N;"}, "ground_truth": ["t12 = N * 7"]}
+{"original": {"input": "t13 = (50 / 5) + 2;", "output": "t13 = 12;"}, "ground_truth": []}
+{"original": {"input": "i = 5; t14 = i; arr[t14] = val;", "output": "arr[5] = val;"}, "ground_truth": ["i = 5", "t14 = i"]}
+{"original": {"input": "t16 = 2 * 3 * 4;", "output": "t16 = 24;"}, "ground_truth": ["t16 = 6"]}
+{"original": {"input": "t17 = i * 4; t18 = t17 + base;", "output": "t17 = i << 2; t18 = t17 + base;"}, "ground_truth": ["t17 = i * 4", "t18 = t17 + base"]}
+{"original": {"input": "addr = base; t19 = addr; M[t19] = 10;", "output": "M[base] = 10;"}, "ground_truth": ["addr = base", "t19 = addr"]}
+{"original": {"input": "t20 = 1 AND 1; t21 = t20 OR 0;", "output": "t20 = 1; t21 = 1;"}, "ground_truth": ["t20 = 1", "t21 = t20"]}
+{"original": {"input": "x = y; z = x + 1; x = 10; w = x * 2;", "output": "z = y + 1; x = 10; w = 20;"}, "ground_truth": ["x = y", "z = x + 1", "x = 10", "w = x * 2"]}
+{"original": {"input": "t22 = M * 9;", "output": "t_tmp = M << 3; t22 = t_tmp + M;"}, "ground_truth": ["t22 = M * 9"]}
+{"original": {"input": "t1 = 5 + 12; t2 = t1 * 3; t3 = t2 - 1;", "output": "t1 = 17; t2 = 51; t3 = 50;"}, "ground_truth": ["t1 = 17", "t2 = t1 * 3", "t3 = t2 - 1"]}
+{"original": {"input": "t1 = x * 8; t2 = y / 4; t3 = z % 2;", "output": "t1 = x << 3; t2 = y >> 2; t3 = z & 1;"}, "ground_truth": ["t1 = x * 8", "t2 = y / 4", "t3 = z"]}
+{"original": {"input": "t1 = a; b = t1 + 10; c = t1 - 5;", "output": "b = a + 10; c = a - 5;"}, "ground_truth": ["t1 = a", "b = t1 + 10", "c = t1 - 5"]}
+{"original": {"input": "L1: if 1 == 1 goto L2; t1 = 0; goto L3; L2: t1 = 1; L3: ;", "output": "t1 = 1; goto L3; L1: L2: L3: ;"}, "ground_truth": ["t1 = 0"]}
+{"original": {"input": "t1 = z * 2; t2 = t1 + 15; t3 = t2 / 2;", "output": "t1 = z + z; t2 = t1 + 15; t3 = t2 >> 1;"}, "ground_truth": ["t1 = z * 2", "t2 = t1 + 15", "t3 = t2 / 2"]}
+{"original": {"input": "t1 = 100; t2 = t1; t3 = t2; result = t3 + 5;", "output": "result = 100 + 5;"}, "ground_truth": ["t1 = 100", "t2 = t1", "t3 = t2", "result = t3 + 5"]}
+{"original": {"input": "t1 = 3.5 * 2.0; t2 = t1 - 7.0; t3 = 5.0 / 2.0;", "output": "t1 = 7.0; t2 = 0.0; t3 = 2.5;"}, "ground_truth": ["t1 = 3", "t2 = t1 - 7", "t3 = 5"]}
+{"original": {"input": "t1 = x ** 4; t2 = y * 3;", "output": "t1 = x * x * x * x; t2 = y + y + y;"}, "ground_truth": ["t1 = x * None", "t2 = y * 3"]}
+{"original": {"input": "ptr = base; t1 = ptr[i]; y = t1; z = t1 + 1;", "output": "t1 = base[i]; y = t1; z = t1 + 1;"}, "ground_truth": ["ptr = base", "t1 = ptr", "y = t1", "z = t1 + 1"]}
+{"original": {"input": "t1 = 4 * 8; t2 = array + t1; *t2 = 99;", "output": "t2 = array + 32; *t2 = 99;"}, "ground_truth": ["t1 = 32", "t2 = array + t1"]}
+{"original": {"input": "t1 = x * 16; t2 = y % 4; t3 = 100 / 10;", "output": "t1 = x << 4; t2 = y & 3; t3 = 10;"}, "ground_truth": ["t1 = x * 16", "t2 = y", "t3 = 10"]}
+{"original": {"input": "t1 = &x; t2 = t1; *t2 = 5; y = 7;", "output": "*&x = 5; y = 7;"}, "ground_truth": ["t2 = t1", "y = 7"]}
+{"original": {"input": "t1 = -(-12); t2 = !0; t3 = 100 + 0;", "output": "t1 = 12; t2 = 1; t3 = 100;"}, "ground_truth": ["t3 = 100"]}
+{"original": {"input": "t1 = x * 9; t2 = y * 15;", "output": "t3 = x << 3; t1 = t3 + x; t4 = y << 4; t5 = y - t4; t2 = t4 - y;"}, "ground_truth": ["t1 = x * 9", "t2 = y * 15"]}
+{"original": {"input": "t1 = y; if z > 0 goto L2; y = t1 + 1; goto L3; L2: y = t1; L3: ;", "output": "if z > 0 goto L2; y = y + 1; goto L3; L2: L3: ;"}, "ground_truth": ["t1 = y", "y = t1 + 1"]}
+{"original": {"input": "t1 = 60 / 3; t2 = 30 - t1; t3 = t2 * 5;", "output": "t1 = 20; t2 = 10; t3 = 50;"}, "ground_truth": ["t1 = 20", "t2 = 30 - t1", "t3 = t2 * 5"]}
+{"original": {"input": "t1 = 512 * z; t2 = x / 64;", "output": "t1 = z << 9; t2 = x >> 6;"}, "ground_truth": ["t1 = 512 * z", "t2 = x / 64"]}
+{"original": {"input": "t1 = R1; R2 = t1; R3 = t1; R4 = R2 + R3;", "output": "R2 = R1; R3 = R1; R4 = R1 + R1;"}, "ground_truth": ["t1 = R1", "R2 = t1", "R3 = t1", "R4 = R2 + R3"]}
+{"original": {"input": "t1 = 10 < 5; t2 = 10 >= 10; t3 = (3 | 0);", "output": "t1 = 0; t2 = 1; t3 = 3;"}, "ground_truth": ["t1 = 10", "t2 = 10"]}
+{"original": {"input": "t1 = w * 7; t2 = v * 5;", "output": "t3 = w << 3; t1 = t3 - w; t4 = v << 2; t2 = t4 + v;"}, "ground_truth": ["t1 = w * 7", "t2 = v * 5"]}
+{"original": {"input": "t1 = 15 + 7; t2 = t1 * 2; t3 = X + t2;", "output": "t1 = 22; t2 = 44; t3 = X + 44;", "type": "Constant Folding (Chained)"}, "ground_truth": ["t1 = 22", "t2 = t1 * 2", "t3 = X + t2"]}
+{"original": {"input": "t1 = Y * 4; t2 = t1 + 10;", "output": "t1 = Y << 2; t2 = t1 + 10;", "type": "Strength Reduction (Multiplication to Shift)"}, "ground_truth": ["t1 = Y * 4", "t2 = t1 + 10"]}
+{"original": {"input": "t1 = A; t2 = t1; t3 = B + t2;", "output": "t3 = B + A;", "type": "Copy Propagation (Chained)"}, "ground_truth": ["t1 = A", "t2 = t1", "t3 = B + t2"]}
+{"original": {"input": "t1 = 100 / 25; t2 = t1 - 1;", "output": "t1 = 4; t2 = 3;", "type": "Constant Folding (Division/Subtraction)"}, "ground_truth": ["t1 = 4", "t2 = t1 - 1"]}
+{"original": {"input": "t1 = Z * 9; t2 = t1 + 5;", "output": "t_tmp = Z << 3; t1 = t_tmp + Z; t2 = t1 + 5;", "type": "Strength Reduction (Multiplication by 9)"}, "ground_truth": ["t1 = Z * 9", "t2 = t1 + 5"]}
+{"original": {"input": "t1 = 5.0 + 3.5; t2 = t1 / 0.5;", "output": "t1 = 8.5; t2 = 17.0;", "type": "Constant Folding (Floating Point)"}, "ground_truth": ["t1 = 5", "t2 = t1 / 0"]}
+{"original": {"input": "t4 = X; t5 = t4 * 2; t6 = t5 + 1;", "output": "t5 = X + X; t6 = t5 + 1;", "type": "Copy Propagation followed by Strength Reduction"}, "ground_truth": ["t4 = X", "t5 = t4 * 2", "t6 = t5 + 1"]}
+{"original": {"input": "t1 = V / 8;", "output": "t1 = V >> 3;", "type": "Strength Reduction (Division to Shift)"}, "ground_truth": ["t1 = V / 8"]}
+{"original": {"input": "t1 = -5 * 6; t2 = A + t1;", "output": "t1 = -30; t2 = A + -30;", "type": "Constant Folding (Negative numbers)"}, "ground_truth": ["t2 = A + t1"]}
+{"original": {"input": "t1 = P; t2 = Q; t3 = P * t2;", "output": "t3 = P * Q;", "type": "Copy Propagation (Trivial but redundant intermediate)"}, "ground_truth": ["t1 = P", "t2 = Q", "t3 = P * t2"]}
+{"original": {"input": "t1 = M * 3; t2 = t1 + 10;", "output": "t1 = M + M; t1 = t1 + M; t2 = t1 + 10;", "type": "Strength Reduction (Multiplication by 3)"}, "ground_truth": ["t1 = M * 3", "t2 = t1 + 10"]}
+{"original": {"input": "t1 = 7; t2 = 3; t3 = t1 % t2; t4 = t3 + 5;", "output": "t3 = 1; t4 = 6;", "type": "Constant Folding (Modulo)"}, "ground_truth": ["t1 = 7", "t2 = 3", "t3 = t1", "t4 = t3 + 5"]}
+{"original": {"input": "t1 = 10; t2 = t1; t3 = t2; t4 = A[t3];", "output": "t4 = A[10];", "type": "Copy Propagation (Multiple steps)"}, "ground_truth": ["t1 = 10", "t2 = t1", "t3 = t2", "t4 = A"]}
+{"original": {"input": "t1 = B * 16; t2 = B + t1;", "output": "t1 = B << 4; t2 = B + t1;", "type": "Strength Reduction (Shift)"}, "ground_truth": ["t1 = B * 16", "t2 = B + t1"]}
+{"original": {"input": "t1 = 5; t2 = 10; if t1 < t2 goto L1; goto L2;", "output": "goto L1;", "type": "Constant Folding (Control Flow Resolution)"}, "ground_truth": ["t1 = 5", "t2 = 10"]}
+{"original": {"input": "t1 = 1; t2 = t1; t3 = t2 + 1; t4 = t3 * R;", "output": "t3 = 2; t4 = 2 * R;", "type": "Copy Propagation and Constant Folding"}, "ground_truth": ["t1 = 1", "t2 = t1", "t3 = t2 + 1", "t4 = t3 * R"]}
+{"original": {"input": "t1 = K * 6; t2 = t1 + K;", "output": "t_tmp = K << 2; t_tmp = t_tmp + K; t1 = t_tmp + K; t2 = t1 + K;", "type": "Strength Reduction (Multiplication by 6 = 4+2)"}, "ground_truth": ["t1 = K * 6", "t2 = t1 + K"]}
+{"original": {"input": "t1 = 50 - 1; t2 = 1; t3 = t1 / t2;", "output": "t1 = 49; t3 = 49;", "type": "Constant Folding and Copy Propagation (implicit division by 1)"}, "ground_truth": ["t1 = 49", "t2 = 1", "t3 = t1 / t2"]}
+{"original": {"input": "t1 = 1000; t2 = 1000; t3 = t1 + t2;", "output": "t3 = 2000;", "type": "Constant Folding (Large numbers)"}, "ground_truth": ["t1 = 1000", "t2 = 1000", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = S; t2 = t1; t3 = t2 * 8; t4 = t3 + 2;", "output": "t3 = S << 3; t4 = t3 + 2;", "type": "Copy Propagation followed by Strength Reduction"}, "ground_truth": ["t1 = S", "t2 = t1", "t3 = t2 * 8", "t4 = t3 + 2"]}
+{"original": {"input": "t1 = 100 + 50; t2 = t1 * 2; result = t2 / 5;", "output": "t1 = 150; t2 = 300; result = 60;"}, "ground_truth": ["t1 = 150", "t2 = t1 * 2", "result = t2 / 5"]}
+{"original": {"input": "t1 = x * 8; t2 = y * 4; t3 = z * 2;", "output": "t1 = x << 3; t2 = y << 2; t3 = z + z;"}, "ground_truth": ["t1 = x * 8", "t2 = y * 4", "t3 = z * 2"]}
+{"original": {"input": "t1 = a + b; t2 = t1; c = t2; d = t1;", "output": "t1 = a + b; c = t1; d = t1;"}, "ground_truth": ["t1 = a + b", "t2 = t1", "c = t2", "d = t1"]}
+{"original": {"input": "t1 = 99 / 11; t2 = 25 % 7; t3 = t1 + t2;", "output": "t1 = 9; t2 = 4; t3 = 13;"}, "ground_truth": ["t1 = 9", "t2 = 25", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = val * 2; t2 = t1 - 10; t3 = 5 + 0;", "output": "t1 = val + val; t2 = t1 - 10; t3 = 5;"}, "ground_truth": ["t1 = val * 2", "t2 = t1 - 10", "t3 = 5"]}
+{"original": {"input": "t1 = flag; t2 = t1; IFZ t2 GOTO L1; t3 = 5.0 + 7.5;", "output": "t1 = flag; t2 = flag; IFZ flag GOTO L1; t3 = 12.5;"}, "ground_truth": ["t1 = flag", "t2 = t1", "t3 = 5"]}
+{"original": {"input": "t1 = 1; t2 = 0; t3 = t1 OR t2; t4 = NOT t3;", "output": "t1 = 1; t2 = 0; t3 = 1; t4 = 0;"}, "ground_truth": ["t1 = 1", "t2 = 0", "t3 = t1", "t4 = NOT"]}
+{"original": {"input": "t1 = A; t2 = t1; t3 = t2 * 16; PUSH t3;", "output": "t1 = A; t2 = A; t3 = A << 4; PUSH t3;"}, "ground_truth": ["t1 = A", "t2 = t1", "t3 = t2 * 16"]}
+{"original": {"input": "t1 = index * 4; t2 = base + t1; LOAD arr, t2; t3 = index / 2;", "output": "t1 = index << 2; t2 = base + t1; LOAD arr, t2; t3 = index >> 1;"}, "ground_truth": ["t1 = index * 4", "t2 = base + t1", "t3 = index / 2"]}
+{"original": {"input": "t1 = x; y = t1; z = y; w = z + 10;", "output": "y = x; z = x; w = x + 10;"}, "ground_truth": ["t1 = x", "y = t1", "z = y", "w = z + 10"]}
+{"original": {"input": "t1 = 50; t2 = t1; t3 = t2 - 20; result = t3 * 3;", "output": "t1 = 50; t2 = 50; t3 = 30; result = 90;"}, "ground_truth": ["t1 = 50", "t2 = t1", "t3 = t2 - 20", "result = t3 * 3"]}
+{"original": {"input": "t1 = alpha; t2 = beta; gamma = t1; delta = t2;", "output": "gamma = alpha; delta = beta;"}, "ground_truth": ["t1 = alpha", "t2 = beta", "gamma = t1", "delta = t2"]}
+{"original": {"input": "t1 = 100 * 0; t2 = 99 / 1; t3 = t1 + t2;", "output": "t1 = 0; t2 = 99; t3 = 99;"}, "ground_truth": ["t1 = 0", "t2 = 99", "t3 = t1 + t2"]}
+{"original": {"input": "PUSH param1; CALL function_a; t1 = RETVAL; final = t1 + 5;", "output": "PUSH param1; CALL function_a; final = RETVAL + 5;"}, "ground_truth": ["t1 = RETVAL", "final = t1 + 5"]}
+{"original": {"input": "t1 = -10; t2 = 5; t3 = t1 + t2; t4 = t3 * 2;", "output": "t1 = -10; t2 = 5; t3 = -5; t4 = -10;"}, "ground_truth": ["t2 = 5", "t3 = t1 + t2", "t4 = t3 * 2"]}
+{"original": {"input": "t1 = 77; t2 = t1; t3 = 2; t4 = t2 * t3; x = t4 / 14;", "output": "t1 = 77; t2 = 77; t3 = 2; t4 = 154; x = 11;"}, "ground_truth": ["t1 = 77", "t2 = t1", "t3 = 2", "t4 = t2 * t3", "x = t4 / 14"]}
+{"original": {"input": "t1 = arr[i]; t2 = i * 2; arr[t2] = 0;", "output": "t1 = arr[i]; t2 = i + i; arr[t2] = 0;"}, "ground_truth": ["t1 = arr", "t2 = i * 2"]}
+{"original": {"input": "t1 = 5.0; t2 = 0.5; t3 = 10.0; t4 = (t1 / t2) + t3;", "output": "t1 = 5.0; t2 = 0.5; t3 = 10.0; t4 = 20.0;"}, "ground_truth": ["t1 = 5", "t2 = 0", "t3 = 10"]}
+{"original": {"input": "t1 = &buffer; t2 = t1 + 500; t3 = t2 - 300; result = t3;", "output": "t1 = &buffer; t2 = t1 + 500; t3 = t1 + 200; result = t3;"}, "ground_truth": ["t2 = t1 + 500", "t3 = t2 - 300", "result = t3"]}
+{"original": {"input": "t1 = R0; t2 = R1; R0 = t2; t3 = R0; result = t3;", "output": "t1 = R0; t2 = R1; R0 = R1; result = R1;"}, "ground_truth": ["t1 = R0", "t2 = R1", "R0 = t2", "t3 = R0", "result = t3"]}
+{"original": {"input": "t1 = 5 + 3; t2 = t1 * 10; t3 = t2 - 2;", "output": "t1 = 8; t2 = 80; t3 = 78;"}, "ground_truth": ["t1 = 8", "t2 = t1 * 10", "t3 = t2 - 2"]}
+{"original": {"input": "t4 = 100.0 / 4.0; t5 = t4 + 5.5; t6 = t5 / 2.0;", "output": "t4 = 25.0; t5 = 30.5; t6 = 15.25;"}, "ground_truth": ["t4 = 100", "t5 = t4 + 5", "t6 = t5 / 2"]}
+{"original": {"input": "t7 = 25 % 7; t8 = t7 * 3;", "output": "t7 = 4; t8 = 12;"}, "ground_truth": ["t7 = 25", "t8 = t7 * 3"]}
+{"original": {"input": "t11 = -(-10); t12 = t11 * 1; t13 = ARR[t12];", "output": "t11 = 10; t12 = 10; t13 = ARR[10];"}, "ground_truth": ["t12 = t11 * 1", "t13 = ARR"]}
+{"original": {"input": "t14 = 8 * 4; t15 = 100 / t14; t16 = t15 + 1;", "output": "t14 = 32; t15 = 3; t16 = 4;"}, "ground_truth": ["t14 = 32", "t15 = 100 / t14", "t16 = t15 + 1"]}
+{"original": {"input": "t17 = x * 8; t18 = t17 + 1;", "output": "t17 = x << 3; t18 = t17 + 1;"}, "ground_truth": ["t17 = x * 8", "t18 = t17 + 1"]}
+{"original": {"input": "t19 = y / 16; t20 = t19 - 2;", "output": "t19 = y >> 4; t20 = t19 - 2;"}, "ground_truth": ["t19 = y / 16", "t20 = t19 - 2"]}
+{"original": {"input": "t21 = z * 2; t22 = t21 * 2;", "output": "t21 = z + z; t22 = z << 2;"}, "ground_truth": ["t21 = z * 2", "t22 = t21 * 2"]}
+{"original": {"input": "t23 = p * 7; t24 = q + t23;", "output": "t23 = p << 3 - p; t24 = q + t23;"}, "ground_truth": ["t23 = p * 7", "t24 = q + t23"]}
+{"original": {"input": "L1: t25 = i * 4; ARR[t25] = 0; i = i + 1; GOTO L1;", "output": "t_addr = &ARR; L1: ARR[t_addr] = 0; t_addr = t_addr + 4; i = i + 1; GOTO L1;"}, "ground_truth": ["i = i + 1"]}
+{"original": {"input": "t26 = x * 3; t27 = t26 + x;", "output": "t26 = x + x + x; t27 = t26 + x;"}, "ground_truth": ["t26 = x * 3", "t27 = t26 + x"]}
+{"original": {"input": "t28 = y ^ 3; t29 = t28 * z;", "output": "t28 = y * y * y; t29 = t28 * z;"}, "ground_truth": ["t28 = y", "t29 = t28 * z"]}
+{"original": {"input": "t30 = a; t31 = t30; b = t31 + 5; c = t30 * 2;", "output": "b = a + 5; c = a * 2;"}, "ground_truth": ["t30 = a", "t31 = t30", "b = t31 + 5", "c = t30 * 2"]}
+{"original": {"input": "t32 = 42; IF x < 0 GOTO L_END; y = t32; L_END: z = y + 1;", "output": "t32 = 42; IF x < 0 GOTO L_END; y = 42; L_END: z = y + 1;"}, "ground_truth": ["t32 = 42", "y = t32"]}
+{"original": {"input": "t33 = &data; t34 = t33 + 8; *t34 = 10;", "output": "t34 = &data + 8; *t34 = 10;"}, "ground_truth": ["t34 = t33 + 8"]}
+{"original": {"input": "t35 = ARR[i]; t36 = t35; t37 = t36 * 2; t38 = t35 + 1;", "output": "t35 = ARR[i]; t37 = t35 * 2; t38 = t35 + 1;"}, "ground_truth": ["t35 = ARR", "t36 = t35", "t37 = t36 * 2", "t38 = t35 + 1"]}
+{"original": {"input": "t39 = 15; t40 = t39 + 5; t41 = t40; x = t41 / 4;", "output": "t39 = 15; t40 = 20; x = 5;"}, "ground_truth": ["t39 = 15", "t40 = t39 + 5", "t41 = t40", "x = t41 / 4"]}
+{"original": {"input": "t42 = m; t43 = n; o = t42 + t43;", "output": "o = m + n;"}, "ground_truth": ["t42 = m", "t43 = n", "o = t42 + t43"]}
+{"original": {"input": "t44 = 6; t45 = t44 * x; y = t45; z = t44 + 2;", "output": "y = 6 * x; z = 8;"}, "ground_truth": ["t44 = 6", "t45 = t44 * x", "y = t45", "z = t44 + 2"]}
+{"original": {"input": "t1 = 15 + 25; t2 = t1 * 2; t3 = t2 - 10;", "output": "t1 = 40; t2 = 80; t3 = 70;"}, "ground_truth": ["t1 = 40", "t2 = t1 * 2", "t3 = t2 - 10"]}
+{"original": {"input": "t1 = 5 * 8; t2 = t1 / 4; t3 = t2 + 1;", "output": "t1 = 40; t2 = 10; t3 = 11;"}, "ground_truth": ["t1 = 40", "t2 = t1 / 4", "t3 = t2 + 1"]}
+{"original": {"input": "t1 = a * 2; t2 = b / 4;", "output": "t1 = a + a; t2 = b SHR 2;"}, "ground_truth": ["t1 = a * 2", "t2 = b / 4"]}
+{"original": {"input": "t1 = 1 AND 1; t2 = 0 OR 1; t3 = NOT t1;", "output": "t1 = 1; t2 = 1; t3 = 0;"}, "ground_truth": ["t1 = 1", "t2 = 0", "t3 = NOT"]}
+{"original": {"input": "t1 = x; t2 = y; t3 = t1 + t2; z = t3 / 2;", "output": "z = (x + y) / 2;"}, "ground_truth": ["t1 = x", "t2 = y", "t3 = t1 + t2", "z = t3 / 2"]}
+{"original": {"input": "t1 = 125.0 / 5.0; t2 = t1 + 3.0;", "output": "t1 = 25.0; t2 = 28.0;"}, "ground_truth": ["t1 = 125", "t2 = t1 + 3"]}
+{"original": {"input": "t1 = i * 8; t2 = base + t1;", "output": "t1 = i SHL 3; t2 = base + t1;"}, "ground_truth": ["t1 = i * 8", "t2 = base + t1"]}
+{"original": {"input": "t1 = p; t2 = q; t3 = 10; R = t1 + t2 + t3;", "output": "R = p + q + 10;"}, "ground_truth": ["t1 = p", "t2 = q", "t3 = 10", "R = t1 + t2"]}
+{"original": {"input": "t1 = 100 * 0; t2 = 50 + t1; t3 = t2 * 1;", "output": "t1 = 0; t2 = 50; t3 = 50;"}, "ground_truth": ["t1 = 0", "t2 = 50 + t1", "t3 = t2 * 1"]}
+{"original": {"input": "t1 = index * 16; t2 = t1 + array_base;", "output": "t1 = index SHL 4; t2 = t1 + array_base;"}, "ground_truth": ["t1 = index * 16", "t2 = t1 + array_base"]}
+{"original": {"input": "t1 = x + 1; y = t1; z = y * 5;", "output": "z = (x + 1) * 5;"}, "ground_truth": ["t1 = x + 1", "y = t1", "z = y * 5"]}
+{"original": {"input": "t1 = 5 % 2; t2 = 10 / 3; t3 = t1 + t2;", "output": "t1 = 1; t2 = 3; t3 = 4;"}, "ground_truth": ["t1 = 5", "t2 = 3", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = M; t2 = N; t3 = t1 * t2; R = t3 + 10;", "output": "R = M * N + 10;"}, "ground_truth": ["t1 = M", "t2 = N", "t3 = t1 * t2", "R = t3 + 10"]}
+{"original": {"input": "t1 = 3 * x; t2 = t1 - x;", "output": "t1 = x + x + x; t2 = t1 - x;"}, "ground_truth": ["t1 = 3 * x", "t2 = t1 - x"]}
+{"original": {"input": "t1 = 32; t2 = t1; t3 = t2 / 8; t4 = 5 + t3;", "output": "t4 = 5 + 4;"}, "ground_truth": ["t1 = 32", "t2 = t1", "t3 = t2 / 8", "t4 = 5 + t3"]}
+{"original": {"input": "t1 = base + 4 * 12; t2 = t1 + 8;", "output": "t1 = base + 48; t2 = t1 + 8;"}, "ground_truth": ["t1 = base + 4", "t2 = t1 + 8"]}
+{"original": {"input": "t1 = a * a; t2 = t1 + 0; t3 = t2 + b;", "output": "t3 = a * a + b;"}, "ground_truth": ["t1 = a * a", "t2 = t1 + 0", "t3 = t2 + b"]}
+{"original": {"input": "t1 = 70; t2 = t1; t3 = t2; t4 = t3 * 2;", "output": "t4 = 140;"}, "ground_truth": ["t1 = 70", "t2 = t1", "t3 = t2", "t4 = t3 * 2"]}
+{"original": {"input": "t1 = offset * 6; t2 = offset + 1; GOTO L1;", "output": "t1 = (offset SHL 2) + (offset + offset); t2 = offset + 1; GOTO L1;"}, "ground_truth": ["t1 = offset * 6", "t2 = offset + 1"]}
+{"original": {"input": "t1 = 5; arg1 = t1; CALL func; t2 = arg1;", "output": "arg1 = 5; CALL func; t2 = 5;"}, "ground_truth": ["t1 = 5", "arg1 = t1", "t2 = arg1"]}
+{"original": {"input": "t1 = 5 + 12; t2 = t1 * 2; x = t2;", "output": "t1 = 17; t2 = 34; x = 34;"}, "ground_truth": ["t1 = 17", "t2 = t1 * 2", "x = t2"]}
+{"original": {"input": "t3 = 100 / 4; t4 = t3 - 10; y = t4;", "output": "t3 = 25; t4 = 15; y = 15;"}, "ground_truth": ["t3 = 25", "t4 = t3 - 10", "y = t4"]}
+{"original": {"input": "t5 = 0 == 0; t6 = 1 AND t5; result = t6;", "output": "t5 = 1; t6 = 1; result = 1;"}, "ground_truth": ["t5 = 0", "t6 = 1", "result = t6"]}
+{"original": {"input": "t7 = (30 - 1) * 0; t8 = t7 + x; z = t8;", "output": "t7 = 0; t8 = x; z = x;"}, "ground_truth": ["t8 = t7 + x", "z = t8"]}
+{"original": {"input": "t9 = 100 >> 2; t10 = t9 OR 5; final = t10;", "output": "t9 = 25; t10 = 29; final = 29;"}, "ground_truth": ["t9 = 100", "t10 = t9", "final = t10"]}
+{"original": {"input": "t11 = 5 MOD 2; t12 = 100 / t11; output = t12;", "output": "t11 = 1; t12 = 100; output = 100;"}, "ground_truth": ["t11 = 5", "t12 = 100 / t11", "output = t12"]}
+{"original": {"input": "t13 = 10 < 5; IF t13 GOTO L1; a = 1; L1: b = 2;", "output": "t13 = 0; IF 0 GOTO L1; a = 1; L1: b = 2;"}, "ground_truth": ["t13 = 10", "a = 1"]}
+{"original": {"input": "t1 = i * 8; t2 = j * 4; t3 = k * 16;", "output": "t1 = i << 3; t2 = j << 2; t3 = k << 4;"}, "ground_truth": ["t1 = i * 8", "t2 = j * 4", "t3 = k * 16"]}
+{"original": {"input": "t4 = x * 2; t5 = y / 2; t6 = z * 32;", "output": "t4 = x + x; t5 = y >> 1; t6 = z << 5;"}, "ground_truth": ["t4 = x * 2", "t5 = y / 2", "t6 = z * 32"]}
+{"original": {"input": "t7 = a * 7; t8 = b * 9; t9 = c * 5;", "output": "t7 = a << 3 - a; t8 = b << 3 + b; t9 = c << 2 + c;"}, "ground_truth": ["t7 = a * 7", "t8 = b * 9", "t9 = c * 5"]}
+{"original": {"input": "t10 = p / 4; t11 = q / 8; t12 = r * 6;", "output": "t10 = p >> 2; t11 = q >> 3; t12 = r << 2 + r << 1;"}, "ground_truth": ["t10 = p / 4", "t11 = q / 8", "t12 = r * 6"]}
+{"original": {"input": "t13 = arr * 20; t14 = arr * 10;", "output": "t13 = arr << 4 + arr << 2; t14 = arr << 3 + arr << 1;"}, "ground_truth": ["t13 = arr * 20", "t14 = arr * 10"]}
+{"original": {"input": "t15 = count * 3; t16 = count * 15;", "output": "t15 = count + count + count; t16 = count << 4 - count;"}, "ground_truth": ["t15 = count * 3", "t16 = count * 15"]}
+{"original": {"input": "t17 = index * 64; t18 = data / 128;", "output": "t17 = index << 6; t18 = data >> 7;"}, "ground_truth": ["t17 = index * 64", "t18 = data / 128"]}
+{"original": {"input": "t1 = 5; t2 = t1; t3 = t2 + 10; x = t3;", "output": "t1 = 5; t3 = 15; x = 15;"}, "ground_truth": ["t1 = 5", "t2 = t1", "t3 = t2 + 10", "x = t3"]}
+{"original": {"input": "t4 = a[i]; t5 = t4; b[j] = t5; IF t5 GOTO L2;", "output": "t4 = a[i]; b[j] = t4; IF t4 GOTO L2;"}, "ground_truth": ["t4 = a", "t5 = t4"]}
+{"original": {"input": "t6 = x; t7 = t6; t8 = y; t9 = t7 + t8;", "output": "t6 = x; t8 = y; t9 = x + y;"}, "ground_truth": ["t6 = x", "t7 = t6", "t8 = y", "t9 = t7 + t8"]}
+{"original": {"input": "t10 = 4 * 4; t11 = t10; PRINT t11;", "output": "t10 = 16; PRINT 16;"}, "ground_truth": ["t10 = 16", "t11 = t10"]}
+{"original": {"input": "t12 = 100; t13 = t12; t14 = t13 / 2; t15 = t14 - 5;", "output": "t12 = 100; t14 = 50; t15 = 45;"}, "ground_truth": ["t12 = 100", "t13 = t12", "t14 = t13 / 2", "t15 = t14 - 5"]}
+{"original": {"input": "t16 = y; t17 = t16; t18 = t17 * 8; t19 = t18 + 1;", "output": "t16 = y; t18 = y << 3; t19 = t18 + 1;"}, "ground_truth": ["t16 = y", "t17 = t16", "t18 = t17 * 8", "t19 = t18 + 1"]}
+{"original": {"input": "t1 = 5 * 12; t2 = t1 + 3;", "output": "t1 = 60; t2 = 63;"}, "ground_truth": ["t1 = 60", "t2 = t1 + 3"]}
+{"original": {"input": "t3 = 100 / 4 - 5; t4 = t3 * 2;", "output": "t3 = 20; t4 = 40;"}, "ground_truth": ["t3 = 25", "t4 = t3 * 2"]}
+{"original": {"input": "t5 = 1 AND 0; t6 = 5 == 5; t7 = t5 OR t6;", "output": "t5 = 0; t6 = 1; t7 = 1;"}, "ground_truth": ["t5 = 1", "t6 = 5", "t7 = t5"]}
+{"original": {"input": "t8 = 8 * 4 + 16; t9 = t8 + base_addr;", "output": "t8 = 48; t9 = 48 + base_addr;"}, "ground_truth": ["t8 = 32", "t9 = t8 + base_addr"]}
+{"original": {"input": "t10 = 3.5 + 1.5; t11 = t10 / 2.0;", "output": "t10 = 5.0; t11 = 2.5;"}, "ground_truth": ["t10 = 3", "t11 = t10 / 2"]}
+{"original": {"input": "t12 = 50 MOD 7; t13 = t12 * 99;", "output": "t12 = 1; t13 = 99;"}, "ground_truth": ["t12 = 50", "t13 = t12 * 99"]}
+{"original": {"input": "t14 = -10 + 25; IF t14 < 0 GOTO L_ERR;", "output": "t14 = 15; IF 15 < 0 GOTO L_ERR;"}, "ground_truth": []}
+{"original": {"input": "t1 = a; b = t1; c = t1 + 5;", "output": "b = a; c = a + 5;"}, "ground_truth": ["t1 = a", "b = t1", "c = t1 + 5"]}
+{"original": {"input": "t2 = x; t3 = t2; y = t3 * z;", "output": "y = x * z;"}, "ground_truth": ["t2 = x", "t3 = t2", "y = t3 * z"]}
+{"original": {"input": "p = q; *r = p; CALL func, p;", "output": "*r = q; CALL func, q;"}, "ground_truth": ["p = q"]}
+{"original": {"input": "R1 = R0; x = R1 + 1; y = R0 * 2;", "output": "x = R0 + 1; y = R0 * 2;"}, "ground_truth": ["R1 = R0", "x = R1 + 1", "y = R0 * 2"]}
+{"original": {"input": "temp = k + 1; m = temp; n = temp * 2;", "output": "m = k + 1; t_mult = k + 1; n = t_mult * 2;"}, "ground_truth": ["temp = k + 1", "m = temp", "n = temp * 2"]}
+{"original": {"input": "t_addr = &array[0]; t_ptr = t_addr; LOAD x, t_ptr;", "output": "LOAD x, &array[0];"}, "ground_truth": ["t_ptr = t_addr"]}
+{"original": {"input": "t_idx = i * 4; array[t_idx] = x; t_next = t_idx + 4;", "output": "t_idx = i << 2; array[t_idx] = x; t_next = t_idx + 4;"}, "ground_truth": ["t_idx = i * 4", "t_next = t_idx + 4"]}
+{"original": {"input": "t_val = y * 2; t_res = t_val + z;", "output": "t_val = y + y; t_res = t_val + z;"}, "ground_truth": ["t_val = y * 2", "t_res = t_val + z"]}
+{"original": {"input": "t_big = k * 8; t_small = t_big - 1;", "output": "t_big = k << 3; t_small = t_big - 1;"}, "ground_truth": ["t_big = k * 8", "t_small = t_big - 1"]}
+{"original": {"input": "t_div = j / 16; t_mod = j MOD 16;", "output": "t_div = j >> 4; t_mod = j MOD 16;"}, "ground_truth": ["t_div = j / 16", "t_mod = j"]}
+{"original": {"input": "t_triple = x * 3; y = t_triple + 1;", "output": "t_s = x << 1; t_triple = t_s + x; y = t_triple + 1;"}, "ground_truth": ["t_triple = x * 3", "y = t_triple + 1"]}
+{"original": {"input": "t_a = x * 4; t_b = 10 + 2; result = t_a + t_b;", "output": "t_a = x << 2; t_b = 12; result = t_a + 12;"}, "ground_truth": ["t_a = x * 4", "t_b = 12", "result = t_a + t_b"]}
+{"original": {"input": "t1 = 50 * 5; t2 = t1 + 10;", "output": "t2 = 260;"}, "ground_truth": ["t1 = 250", "t2 = t1 + 10"]}
+{"original": {"input": "t1 = x * 2; t2 = t1 + y; R = t2;", "output": "t1 = x + x; t2 = t1 + y; R = t2;"}, "ground_truth": ["t1 = x * 2", "t2 = t1 + y", "R = t2"]}
+{"original": {"input": "t1 = 1000 / 10; t2 = 100; if t1 != t2 goto L1;", "output": "if 100 != 100 goto L1;"}, "ground_truth": ["t1 = 100", "t2 = 100"]}
+{"original": {"input": "t1 = a; t2 = t1 + 5; R = t2;", "output": "R = a + 5;"}, "ground_truth": ["t1 = a", "t2 = t1 + 5", "R = t2"]}
+{"original": {"input": "t1 = 128 / 4;", "output": "t1 = 128 >> 2;"}, "ground_truth": ["t1 = 32"]}
+{"original": {"input": "t1 = x * 16; t2 = t1 + z;", "output": "t1 = x << 4; t2 = t1 + z;"}, "ground_truth": ["t1 = x * 16", "t2 = t1 + z"]}
+{"original": {"input": "t1 = 4.0 * 2.5; t2 = t1 + 1.0; R = t2;", "output": "R = 11.0;"}, "ground_truth": ["t1 = 4", "t2 = t1 + 1", "R = t2"]}
+{"original": {"input": "t1 = M + 0; t2 = t1; R = t2;", "output": "R = M;"}, "ground_truth": ["t1 = M + 0", "t2 = t1", "R = t2"]}
+{"original": {"input": "t1 = base + 10 * 8; t2 = t1; arr_ptr = t2;", "output": "arr_ptr = base + 80;"}, "ground_truth": ["t1 = base + 10", "t2 = t1", "arr_ptr = t2"]}
+{"original": {"input": "a = b; c = a; d = c + 1; R = d;", "output": "R = b + 1;"}, "ground_truth": ["a = b", "c = a", "d = c + 1", "R = d"]}
+{"original": {"input": "t1 = 5 * 1; t2 = t1; t3 = t2 + 10;", "output": "t3 = 15;"}, "ground_truth": ["t1 = 5", "t2 = t1", "t3 = t2 + 10"]}
+{"original": {"input": "t1 = 5 OR 0; t2 = 1 AND 0; R = t1 + t2;", "output": "R = 5;"}, "ground_truth": ["t1 = 5", "t2 = 1", "R = t1 + t2"]}
+{"original": {"input": "t1 = y; t2 = y; R = t1 + t2;", "output": "R = y + y;"}, "ground_truth": ["t1 = y", "t2 = y", "R = t1 + t2"]}
+{"original": {"input": "t1 = V * 0.5;", "output": "t1 = V / 2;"}, "ground_truth": ["t1 = V * 0"]}
+{"original": {"input": "t1 = 10; t2 = t1; t3 = t2; t4 = t3; R = t4 * 5;", "output": "R = 50;"}, "ground_truth": ["t1 = 10", "t2 = t1", "t3 = t2", "t4 = t3", "R = t4 * 5"]}
+{"original": {"input": "t1 = 99 + 1; t2 = 100; if t1 == t2 goto L1;", "output": "goto L1;"}, "ground_truth": ["t1 = 100", "t2 = 100"]}
+{"original": {"input": "t1 = &A; t2 = t1; *t2 = 5;", "output": "*&A = 5;"}, "ground_truth": ["t2 = t1"]}
+{"original": {"input": "t1 = D * 4; t2 = t1 + E; R = t2;", "output": "t1 = D << 2; t2 = t1 + E; R = t2;"}, "ground_truth": ["t1 = D * 4", "t2 = t1 + E", "R = t2"]}
+{"original": {"input": "t1 = -(-100); t2 = t1 / 2; R = t2;", "output": "R = 50;"}, "ground_truth": ["t2 = t1 / 2", "R = t2"]}
+{"original": {"input": "t1 = i; t2 = a[t1]; t3 = t2; R = t3;", "output": "R = a[i];"}, "ground_truth": ["t1 = i", "t2 = a", "t3 = t2", "R = t3"]}
+{"original": {"input": "t1 = 5 * 10; t2 = t1 + 3; t3 = t2 * 2;", "output": "t1 = 50; t2 = 53; t3 = 106;"}, "ground_truth": ["t1 = 50", "t2 = t1 + 3", "t3 = t2 * 2"]}
+{"original": {"input": "t1 = a * 8; t2 = b / 4; t3 = c % 2;", "output": "t1 = a << 3; t2 = b >> 2; t3 = c & 1;"}, "ground_truth": ["t1 = a * 8", "t2 = b / 4", "t3 = c"]}
+{"original": {"input": "t1 = x; y = t1; z = t1 + 5; t1 = 0;", "output": "y = x; z = x + 5; t1 = 0;"}, "ground_truth": ["t1 = x", "y = t1", "z = t1 + 5", "t1 = 0"]}
+{"original": {"input": "t1 = 100 / 25; t2 = t1 + 7; if t2 < 10 goto L1;", "output": "t1 = 4; t2 = 11; if 11 < 10 goto L1;"}, "ground_truth": ["t1 = 4", "t2 = t1 + 7"]}
+{"original": {"input": "if 5 == 5 goto L1; t1 = 99; L1: t2 = t1 + 1;", "output": "goto L1; L1: t2 = t1 + 1;"}, "ground_truth": ["t1 = 99"]}
+{"original": {"input": "t1 = 3 * a; t2 = t1 + b;", "output": "t3 = a + a; t1 = t3 + a; t2 = t1 + b;"}, "ground_truth": ["t1 = 3 * a", "t2 = t1 + b"]}
+{"original": {"input": "t1 = 0 + x; t2 = y * 1; t3 = z - 0;", "output": "t1 = x; t2 = y; t3 = z;"}, "ground_truth": ["t1 = 0 + x", "t2 = y * 1", "t3 = z - 0"]}
+{"original": {"input": "t1 = base_addr; ptr = t1; offset = ptr + 12; t1 = 0;", "output": "ptr = base_addr; offset = base_addr + 12; t1 = 0;"}, "ground_truth": ["t1 = base_addr", "ptr = t1", "offset = ptr + 12", "t1 = 0"]}
+{"original": {"input": "t1 = 100; t2 = t1 / 10; t3 = t2 * 3;", "output": "t1 = 100; t2 = 10; t3 = 30;"}, "ground_truth": ["t1 = 100", "t2 = t1 / 10", "t3 = t2 * 3"]}
+{"original": {"input": "t1 = i * 16; addr = array + t1;", "output": "t1 = i << 4; addr = array + t1;"}, "ground_truth": ["t1 = i * 16", "addr = array + t1"]}
+{"original": {"input": "t1 = a; b = t1; c = b; d = c + 1;", "output": "b = a; c = a; d = a + 1;"}, "ground_truth": ["t1 = a", "b = t1", "c = b", "d = c + 1"]}
+{"original": {"input": "t1 = 10 & 5; t2 = 20 | 30;", "output": "t1 = 0; t2 = 30;"}, "ground_truth": ["t1 = 10", "t2 = 20"]}
+{"original": {"input": "t1 = x * 6; y = t1 + z;", "output": "t2 = x << 2; t3 = t2 + x; t1 = t3 + x; y = t1 + z;"}, "ground_truth": ["t1 = x * 6", "y = t1 + z"]}
+{"original": {"input": "t1 = p; q = t1; r = 5; t1 = q; s = t1 + r;", "output": "q = p; r = 5; s = p + 5;"}, "ground_truth": ["t1 = p", "q = t1", "r = 5", "t1 = q", "s = t1 + r"]}
+{"original": {"input": "t1 = - (5 + 3); t2 = 100 / (t1 + 8);", "output": "t1 = -8; t2 = 100 / 0;"}, "ground_truth": ["t2 = 100 / None"]}
+{"original": {"input": "t1 = 100; if t1 > 0 goto L1; L2: t2 = 5;", "output": "goto L1; L2: t2 = 5;"}, "ground_truth": ["t1 = 100"]}
+{"original": {"input": "t1 = y * 2; t2 = x / 2; t3 = x + t1;", "output": "t1 = y + y; t2 = x >> 1; t3 = x + t1;"}, "ground_truth": ["t1 = y * 2", "t2 = x / 2", "t3 = x + t1"]}
+{"original": {"input": "t1 = addr; *t1 = val; t2 = t1; t3 = *t2;", "output": "*addr = val; t3 = *addr;"}, "ground_truth": ["t1 = addr", "t2 = t1"]}
+{"original": {"input": "t1 = 7 / 2; t2 = t1 * 2;", "output": "t1 = 3; t2 = 6;"}, "ground_truth": ["t1 = 3", "t2 = t1 * 2"]}
+{"original": {"input": "t1 = arr[i * 4];", "output": "t2 = i << 2; t1 = arr[t2];"}, "ground_truth": ["t1 = arr"]}
+{"original": {"input": "t3 = 25 * 4; t4 = t3 / 10; t5 = t4 + 1;", "output": "t3 = 100; t4 = 10; t5 = t4 + 1;"}, "ground_truth": ["t3 = 100", "t4 = t3 / 10", "t5 = t4 + 1"]}
+{"original": {"input": "t6 = 10 < 5; t7 = 5 == 5; t8 = t6 OR t7;", "output": "t6 = 0; t7 = 1; t8 = 1;"}, "ground_truth": ["t6 = 10", "t7 = 5", "t8 = t6"]}
+{"original": {"input": "t9 = 100 - (50 + 20);", "output": "t9 = 30;"}, "ground_truth": ["t9 = 100 - None"]}
+{"original": {"input": "t11 = 17 % 5; t12 = t11 + 3;", "output": "t11 = 2; t12 = 5;"}, "ground_truth": ["t11 = 17", "t12 = t11 + 3"]}
+{"original": {"input": "t13 = 200 / 2; t14 = t13 - 70; result = t14 * 1;", "output": "t13 = 100; t14 = 30; result = 30;"}, "ground_truth": ["t13 = 100", "t14 = t13 - 70", "result = t14 * 1"]}
+{"original": {"input": "t15 = x * 2;", "output": "t15 = x + x;"}, "ground_truth": ["t15 = x * 2"]}
+{"original": {"input": "t16 = y * 4; t17 = t16 + z;", "output": "t16 = y << 2; t17 = t16 + z;"}, "ground_truth": ["t16 = y * 4", "t17 = t16 + z"]}
+{"original": {"input": "t18 = z / 8;", "output": "t18 = z >> 3;"}, "ground_truth": ["t18 = z / 8"]}
+{"original": {"input": "t19 = index * 16; A[t19] = value;", "output": "t19 = index << 4; A[t19] = value;"}, "ground_truth": ["t19 = index * 16"]}
+{"original": {"input": "t20 = c * 5; v = t20 + 1;", "output": "t20 = (c << 2) + c; v = t20 + 1;"}, "ground_truth": ["t20 = c * 5", "v = t20 + 1"]}
+{"original": {"input": "t21 = k / 32;", "output": "t21 = k >> 5;"}, "ground_truth": ["t21 = k / 32"]}
+{"original": {"input": "t22 = length * 9; total = t22 + 10;", "output": "t22 = (length << 3) + length; total = t22 + 10;"}, "ground_truth": ["t22 = length * 9", "total = t22 + 10"]}
+{"original": {"input": "t23 = a; b = t23 + 5;", "output": "b = a + 5;"}, "ground_truth": ["t23 = a", "b = t23 + 5"]}
+{"original": {"input": "t24 = p; t25 = t24; q = t25 * 2;", "output": "q = p * 2;"}, "ground_truth": ["t24 = p", "t25 = t24", "q = t25 * 2"]}
+{"original": {"input": "t26 = flag; if t26 GOTO L1;", "output": "if flag GOTO L1;"}, "ground_truth": ["t26 = flag"]}
+{"original": {"input": "t27 = i; t28 = t27 * 4; M[t28] = 1;", "output": "t28 = i * 4; M[t28] = 1;"}, "ground_truth": ["t27 = i", "t28 = t27 * 4"]}
+{"original": {"input": "t29 = x; y = t29; t29 = 100;", "output": "y = x; t29 = 100;"}, "ground_truth": ["t29 = x", "y = t29", "t29 = 100"]}
+{"original": {"input": "t30 = limit; v1 = t30 + 1; v2 = t30 - 1;", "output": "v1 = limit + 1; v2 = limit - 1;"}, "ground_truth": ["t30 = limit", "v1 = t30 + 1", "v2 = t30 - 1"]}
+{"original": {"input": "t1 = 40 / 8; t2 = t1 - 3; t3 = t2 * 10;", "output": "t1 = 5; t2 = 2; t3 = 20;"}, "ground_truth": ["t1 = 5", "t2 = t1 - 3", "t3 = t2 * 10"]}
+{"original": {"input": "t1 = 100 % 3; t2 = 99 + t1;", "output": "t1 = 1; t2 = 100;"}, "ground_truth": ["t1 = 100", "t2 = 99 + t1"]}
+{"original": {"input": "t1 = 5 > 3; t2 = t1 + 1;", "output": "t1 = 1; t2 = 2;"}, "ground_truth": ["t1 = 5", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = 2 * 2 * 2; t2 = 40 / t1;", "output": "t1 = 8; t2 = 5;"}, "ground_truth": ["t1 = 4", "t2 = 40 / t1"]}
+{"original": {"input": "t1 = x * 4; t2 = t1 + 1;", "output": "t1 = x << 2; t2 = t1 + 1;"}, "ground_truth": ["t1 = x * 4", "t2 = t1 + 1"]}
+{"original": {"input": "t1 = y / 16;", "output": "t1 = y >> 4;"}, "ground_truth": ["t1 = y / 16"]}
+{"original": {"input": "t1 = i * 8; i = i + 1; L1: if (i < limit) goto L1;", "output": "t1_iv = t1_iv + 8; i = i + 1; L1: if (i < limit) goto L1;"}, "ground_truth": ["t1 = i * 8", "i = i + 1"]}
+{"original": {"input": "t1 = x ** 3;", "output": "t2 = x * x; t1 = t2 * x;"}, "ground_truth": ["t1 = x * None"]}
+{"original": {"input": "t1 = A * 10; B = t1 + 1;", "output": "t2 = A << 3; t3 = A << 1; t1 = t2 + t3; B = t1 + 1;"}, "ground_truth": ["t1 = A * 10", "B = t1 + 1"]}
+{"original": {"input": "t1 = V * 1; t2 = t1 + W;", "output": "t1 = V; t2 = V + W;"}, "ground_truth": ["t1 = V * 1", "t2 = t1 + W"]}
+{"original": {"input": "t1 = x; y = t1 + 5; z = t1;", "output": "y = x + 5; z = x;"}, "ground_truth": ["t1 = x", "y = t1 + 5", "z = t1"]}
+{"original": {"input": "t1 = a; t2 = t1; t3 = t2; b = t3 - 1;", "output": "b = a - 1;"}, "ground_truth": ["t1 = a", "t2 = t1", "t3 = t2", "b = t3 - 1"]}
+{"original": {"input": "t1 = 100; x = t1; y = t1; t2 = x + y;", "output": "x = 100; y = 100; t2 = x + y;"}, "ground_truth": ["t1 = 100", "x = t1", "y = t1", "t2 = x + y"]}
+{"original": {"input": "t1 = limit; if (i > t1) goto L1; t1 = 0;", "output": "if (i > limit) goto L1; t1 = 0;"}, "ground_truth": ["t1 = limit", "t1 = 0"]}
+{"original": {"input": "p = &A; t1 = p; t2 = *t1; t3 = t2 + 1;", "output": "p = &A; t2 = *p; t3 = t2 + 1;"}, "ground_truth": ["t1 = p", "t3 = t2 + 1"]}
+{"original": {"input": "x = 1; t1 = x; y = 2; z = t1 + y; t1 = 5;", "output": "x = 1; y = 2; z = x + y; t1 = 5;"}, "ground_truth": ["x = 1", "t1 = x", "y = 2", "z = t1 + y", "t1 = 5"]}
+{"original": {"input": "t1 = 15 + 3; t2 = t1 * 2; a = t2 - 6;", "output": "a = 30;"}, "ground_truth": ["t1 = 18", "t2 = t1 * 2", "a = t2 - 6"]}
+{"original": {"input": "t1 = 5 * 10; x = t1; y = x + 1;", "output": "x = 50; y = 51;"}, "ground_truth": ["t1 = 50", "x = t1", "y = x + 1"]}
+{"original": {"input": "t1 = i * 8; array[t1] = 0; t2 = t1 / 4;", "output": "t1 = i << 3; array[t1] = 0; t2 = i << 1;"}, "ground_truth": ["t1 = i * 8", "t2 = t1 / 4"]}
+{"original": {"input": "t1 = a; t2 = t1; t3 = t2 + b; return t3;", "output": "t3 = a + b; return t3;"}, "ground_truth": ["t1 = a", "t2 = t1", "t3 = t2 + b"]}
+{"original": {"input": "t1 = 1 < 0; IF t1 GOTO L1; GOTO L2;", "output": "GOTO L2;"}, "ground_truth": ["t1 = 1"]}
+{"original": {"input": "t1 = i * 1; t2 = t1 + 5; t3 = t2 / 1;", "output": "t3 = i + 5;"}, "ground_truth": ["t1 = i * 1", "t2 = t1 + 5", "t3 = t2 / 1"]}
+{"original": {"input": "t1 = 100 / 25; t2 = t1 - 4; result = t2 * 5;", "output": "result = 0;"}, "ground_truth": ["t1 = 4", "t2 = t1 - 4", "result = t2 * 5"]}
+{"original": {"input": "t1 = 99; t2 = t1 + 1; t3 = t2; result = t3;", "output": "result = 100;"}, "ground_truth": ["t1 = 99", "t2 = t1 + 1", "t3 = t2", "result = t3"]}
+{"original": {"input": "t1 = M; t2 = N; P = t1 + t2; Q = t2;", "output": "P = M + N; Q = N;"}, "ground_truth": ["t1 = M", "t2 = N", "P = t1 + t2", "Q = t2"]}
+{"original": {"input": "t1 = 25 % 5; t2 = 1 + t1; t3 = t2 + 10;", "output": "t3 = 11;"}, "ground_truth": ["t1 = 25", "t2 = 1 + t1", "t3 = t2 + 10"]}
+{"original": {"input": "t1 = 4 * x; y = t1; z = t1 + 1;", "output": "t1 = x << 2; y = t1; z = t1 + 1;"}, "ground_truth": ["t1 = 4 * x", "y = t1", "z = t1 + 1"]}
+{"original": {"input": "t1 = P; Q = t1; R = t1 + 5; S = R;", "output": "Q = P; R = P + 5; S = R;"}, "ground_truth": ["t1 = P", "Q = t1", "R = t1 + 5", "S = R"]}
+{"original": {"input": "t1 = 200 / 10; t2 = 20 / t1; t3 = t2 + 5; t4 = t3 * 3;", "output": "t4 = 18;"}, "ground_truth": ["t1 = 20", "t2 = 20 / t1", "t3 = t2 + 5", "t4 = t3 * 3"]}
+{"original": {"input": "t1 = A / 2; t2 = t1 + 1; t3 = t2 * 2;", "output": "t1 = A >> 1; t2 = t1 + 1; t3 = t2 << 1;"}, "ground_truth": ["t1 = A / 2", "t2 = t1 + 1", "t3 = t2 * 2"]}
+{"original": {"input": "a = 1; b = a; c = b; d = c + a;", "output": "a = 1; b = 1; c = 1; d = 2;"}, "ground_truth": ["a = 1", "b = a", "c = b", "d = c + a"]}
+{"original": {"input": "t1 = 6 + 10; t2 = t1 * 16; t3 = t2 - 1;", "output": "t2 = 16 << 4; t3 = t2 - 1;"}, "ground_truth": ["t1 = 16", "t2 = t1 * 16", "t3 = t2 - 1"]}
+{"original": {"input": "t1 = i * 3; t2 = t1 + i; array[t2] = 0;", "output": "t2 = i * 4; array[t2] = 0;"}, "ground_truth": ["t1 = i * 3", "t2 = t1 + i"]}
+{"original": {"input": "t1 = R; CALL func(t1); t2 = R; return t2;", "output": "CALL func(R); return R;"}, "ground_truth": ["t1 = R", "t2 = R"]}
+{"original": {"input": "t1 = 100 == 100; IF t1 GOTO L_TRUE; GOTO L_FALSE;", "output": "GOTO L_TRUE;"}, "ground_truth": ["t1 = 100"]}
+{"original": {"input": "t1 = X + 0; t2 = t1 / 1; t3 = t2 * 2; t4 = t3 + 5;", "output": "t3 = X + X; t4 = t3 + 5;"}, "ground_truth": ["t1 = X + 0", "t2 = t1 / 1", "t3 = t2 * 2", "t4 = t3 + 5"]}
+{"original": {"input": "t2 = 100.0 / 4.0;", "output": "t2 = 25.0;"}, "ground_truth": ["t2 = 100"]}
+{"original": {"input": "t3 = 0 AND 1;", "output": "t3 = 0;"}, "ground_truth": ["t3 = 0"]}
+{"original": {"input": "t4 = 50 + 20; t5 = t4 - 70;", "output": "t4 = 70; t5 = 0;"}, "ground_truth": ["t4 = 70", "t5 = t4 - 70"]}
+{"original": {"input": "t6 = 100 % 17;", "output": "t6 = 15;"}, "ground_truth": ["t6 = 100"]}
+{"original": {"input": "t7 = 2 << 3;", "output": "t7 = 16;"}, "ground_truth": ["t7 = 2"]}
+{"original": {"input": "t8 = idx * 2;", "output": "t8 = idx << 1;"}, "ground_truth": ["t8 = idx * 2"]}
+{"original": {"input": "t9 = offset * 8;", "output": "t9 = offset << 3;"}, "ground_truth": ["t9 = offset * 8"]}
+{"original": {"input": "t10 = val / 4;", "output": "t10 = val >> 2;"}, "ground_truth": ["t10 = val / 4"]}
+{"original": {"input": "t11 = count * 3;", "output": "t11 = count + count; t11 = t11 + count;"}, "ground_truth": ["t11 = count * 3"]}
+{"original": {"input": "t12 = A; t13 = t12 + B;", "output": "t13 = A + B;"}, "ground_truth": ["t12 = A", "t13 = t12 + B"]}
+{"original": {"input": "t14 = Z; Y = t14;", "output": "Y = Z;"}, "ground_truth": ["t14 = Z", "Y = t14"]}
+{"original": {"input": "t15 = 100; t16 = t15; t17 = t16; X = t17;", "output": "X = 100;"}, "ground_truth": ["t15 = 100", "t16 = t15", "t17 = t16", "X = t17"]}
+{"original": {"input": "t18 = P; P_new = t18 + 5;", "output": "P_new = P + 5;"}, "ground_truth": ["t18 = P", "P_new = t18 + 5"]}
+{"original": {"input": "t19 = X + Y; t20 = X + Y; R = t19 + t20;", "output": "t19 = X + Y; R = t19 + t19;"}, "ground_truth": ["t19 = X + Y", "t20 = X + Y", "R = t19 + t20"]}
+{"original": {"input": "t21 = A * 1; B = t21 + 0;", "output": "B = A;"}, "ground_truth": ["t21 = A * 1", "B = t21 + 0"]}
+{"original": {"input": "t22 = 5; t23 = 10; t24 = t22 + t23; V = t23;", "output": "V = 10;"}, "ground_truth": ["t22 = 5", "t23 = 10", "t24 = t22 + t23", "V = t23"]}
+{"original": {"input": "t26 = A - B; C = t26; D = A - B;", "output": "t26 = A - B; C = t26; D = t26;"}, "ground_truth": ["t26 = A - B", "C = t26", "D = A - B"]}
+{"original": {"input": "t29 = 0 * Q; R = t29 + 5;", "output": "R = 5;"}, "ground_truth": ["t29 = 0 * Q", "R = t29 + 5"]}
+{"original": {"input": "t2 = 5 * 8 / 2;", "output": "t2 = 20;"}, "ground_truth": ["t2 = 40"]}
+{"original": {"input": "t3 = x; y = t3 + 10; z = t3 - 5;", "output": "y = x + 10; z = x - 5;"}, "ground_truth": ["t3 = x", "y = t3 + 10", "z = t3 - 5"]}
+{"original": {"input": "t4 = 100 % 30;", "output": "t4 = 10;"}, "ground_truth": ["t4 = 100"]}
+{"original": {"input": "t5 = a * 2;", "output": "t5 = a + a;"}, "ground_truth": ["t5 = a * 2"]}
+{"original": {"input": "t6 = b * 4; c = t6 + 1;", "output": "t6 = b << 2; c = t6 + 1;"}, "ground_truth": ["t6 = b * 4", "c = t6 + 1"]}
+{"original": {"input": "t8 = val; if t8 > 5 goto L1; result = t8;", "output": "if val > 5 goto L1; result = val;"}, "ground_truth": ["t8 = val", "result = t8"]}
+{"original": {"input": "t9 = d / 8;", "output": "t9 = d >> 3;"}, "ground_truth": ["t9 = d / 8"]}
+{"original": {"input": "t10 = x * 0; t11 = t10 + y;", "output": "t10 = 0; t11 = y;"}, "ground_truth": ["t10 = x * 0", "t11 = t10 + y"]}
+{"original": {"input": "t12 = array_base; t13 = 16; offset = t12 + t13; M[offset] = 1;", "output": "offset = array_base + 16; M[offset] = 1;"}, "ground_truth": ["t12 = array_base", "t13 = 16", "offset = t12 + t13"]}
+{"original": {"input": "t14 = p * 1; t15 = t14 + 5;", "output": "t14 = p; t15 = p + 5;"}, "ground_truth": ["t14 = p * 1", "t15 = t14 + 5"]}
+{"original": {"input": "t16 = 5.5 + 2.5; t17 = t16 * 2.0;", "output": "t16 = 8.0; t17 = 16.0;"}, "ground_truth": ["t16 = 5", "t17 = t16 * 2"]}
+{"original": {"input": "t18 = 40; t19 = t18 / 8; t20 = t19 + 1;", "output": "t18 = 40; t19 = 5; t20 = 6;"}, "ground_truth": ["t18 = 40", "t19 = t18 / 8", "t20 = t19 + 1"]}
+{"original": {"input": "t21 = k * 7;", "output": "t22 = k << 3; t21 = t22 - k;"}, "ground_truth": ["t21 = k * 7"]}
+{"original": {"input": "t23 = w; t24 = t23; z = t24 + 10;", "output": "z = w + 10;"}, "ground_truth": ["t23 = w", "t24 = t23", "z = t24 + 10"]}
+{"original": {"input": "t25 = ptr; M[t25] = 100; t26 = t25 + 4;", "output": "M[ptr] = 100; t26 = ptr + 4;"}, "ground_truth": ["t25 = ptr", "t26 = t25 + 4"]}
+{"original": {"input": "t27 = i / 1; j = t27;", "output": "j = i;"}, "ground_truth": ["t27 = i / 1", "j = t27"]}
+{"original": {"input": "t28 = 20; t29 = t28 * 3; if t29 > x goto L2;", "output": "t28 = 20; t29 = 60; if 60 > x goto L2;"}, "ground_truth": ["t28 = 20", "t29 = t28 * 3"]}
+{"original": {"input": "t30 = m * 16; n = t30 + m;", "output": "t31 = m << 4; n = t31 + m;"}, "ground_truth": ["t30 = m * 16", "n = t30 + m"]}
+{"original": {"input": "t1 = 10 * 5; t2 = t1 + 3; t3 = t2 * 0;", "output": "t1 = 50; t2 = 53; t3 = 0;"}, "ground_truth": ["t1 = 50", "t2 = t1 + 3", "t3 = t2 * 0"]}
+{"original": {"input": "t1 = x * 8; t2 = y * 4; t3 = z * 2;", "output": "t1 = x << 3; t2 = y << 2; t3 = z + z;"}, "ground_truth": ["t1 = x * 8", "t2 = y * 4", "t3 = z * 2"]}
+{"original": {"input": "t1 = a; t2 = t1; t3 = t2 + 5; result = t3;", "output": "t3 = a + 5; result = t3;"}, "ground_truth": ["t1 = a", "t2 = t1", "t3 = t2 + 5", "result = t3"]}
+{"original": {"input": "t1 = 20 / 4; t2 = 100 - t1; t3 = t2 + 10;", "output": "t1 = 5; t2 = 95; t3 = 105;"}, "ground_truth": ["t1 = 5", "t2 = 100 - t1", "t3 = t2 + 10"]}
+{"original": {"input": "t1 = y % 16; t2 = z % 2; t3 = w * 16;", "output": "t1 = y & 15; t2 = z & 1; t3 = w << 4;"}, "ground_truth": ["t1 = y", "t2 = z", "t3 = w * 16"]}
+{"original": {"input": "t1 = temp; t2 = 10; t3 = t1 + t2; if t3 == 10 goto L1;", "output": "t2 = 10; t3 = temp + 10; if t3 == 10 goto L1;"}, "ground_truth": ["t1 = temp", "t2 = 10", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = 1.0 + 2.0; t2 = t1 / 0.5; t3 = t2 * 10.0;", "output": "t1 = 3.0; t2 = 6.0; t3 = 60.0;"}, "ground_truth": ["t1 = 1", "t2 = t1 / 0", "t3 = t2 * 10"]}
+{"original": {"input": "t1 = val / 8; t2 = val / 32; t3 = val / 2;", "output": "t1 = val >> 3; t2 = val >> 5; t3 = val >> 1;"}, "ground_truth": ["t1 = val / 8", "t2 = val / 32", "t3 = val / 2"]}
+{"original": {"input": "t1 = x; t2 = t1; t3 = t2; y = t3 + 1;", "output": "y = x + 1;"}, "ground_truth": ["t1 = x", "t2 = t1", "t3 = t2", "y = t3 + 1"]}
+{"original": {"input": "t1 = 5 > 3; t2 = 10 == 1; t3 = t1 + t2; t4 = 100 / (50 / 2);", "output": "t1 = 1; t2 = 0; t3 = 1; t4 = 4;"}, "ground_truth": ["t1 = 5", "t2 = 10", "t3 = t1 + t2", "t4 = 100 / None"]}
+{"original": {"input": "t1 = base * 3; t2 = base * 5; t3 = base * 10;", "output": "t2 = base << 2; t2 = t2 + base; t1 = base + base + base; t3 = base << 3; t3 = t3 + base + base;"}, "ground_truth": ["t1 = base * 3", "t2 = base * 5", "t3 = base * 10"]}
+{"original": {"input": "t1 = 40; t2 = 2; t3 = t1 + t2; x = t3 / 3;", "output": "t3 = 42; x = 14;"}, "ground_truth": ["t1 = 40", "t2 = 2", "t3 = t1 + t2", "x = t3 / 3"]}
+{"original": {"input": "t1 = (5 + 5) * (10 - 5); t2 = t1 + 100;", "output": "t1 = 50; t2 = 150;"}, "ground_truth": ["t2 = t1 + 100"]}
+{"original": {"input": "t1 = index; t2 = 4; t3 = t1 * t2; addr = array + t3;", "output": "t3 = index << 2; addr = array + t3;"}, "ground_truth": ["t1 = index", "t2 = 4", "t3 = t1 * t2", "addr = array + t3"]}
+{"original": {"input": "t1 = -5 * -10; t2 = -t1; t3 = t2 + t1;", "output": "t1 = 50; t2 = -50; t3 = 0;"}, "ground_truth": ["t3 = t2 + t1"]}
+{"original": {"input": "t1 = 6; t2 = 2; t3 = t1 * t2; result = x * t3;", "output": "t3 = 12; result = x << 3; result = result + x << 2;"}, "ground_truth": ["t1 = 6", "t2 = 2", "t3 = t1 * t2", "result = x * t3"]}
+{"original": {"input": "t1 = p; t2 = 10; t3 = *t1; *t1 = t2; t4 = t3;", "output": "t2 = 10; t3 = *p; *p = t2; t4 = t3;"}, "ground_truth": ["t1 = p", "t2 = 10", "t4 = t3"]}
+{"original": {"input": "t1 = a + 10; t2 = t1; t3 = b * t2; t4 = c * t2;", "output": "t1 = a + 10; t3 = b * t1; t4 = c * t1;"}, "ground_truth": ["t1 = a + 10", "t2 = t1", "t3 = b * t2", "t4 = c * t2"]}
+{"original": {"input": "t1 = 1000 / 10; t2 = 5 * 2; t3 = t1 + t2;", "output": "t1 = 100; t2 = 10; t3 = 110;"}, "ground_truth": ["t1 = 100", "t2 = 10", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = 1; t2 = t1 + 7; t3 = input * t2;", "output": "t2 = 8; t3 = input << 3;"}, "ground_truth": ["t1 = 1", "t2 = t1 + 7", "t3 = input * t2"]}
+{"original": {"input": "t1 = a; b = t1 + 10; c = b - t1;", "output": "b = a + 10; c = b - a;"}, "ground_truth": ["t1 = a", "b = t1 + 10", "c = b - t1"]}
+{"original": {"input": "t1 = x * 4; y = t1 + z;", "output": "t1 = x << 2; y = t1 + z;"}, "ground_truth": ["t1 = x * 4", "y = t1 + z"]}
+{"original": {"input": "t1 = 100 / 4; t2 = 25 - t1;", "output": "t1 = 25; t2 = 0;"}, "ground_truth": ["t1 = 25", "t2 = 25 - t1"]}
+{"original": {"input": "t1 = 3.0 * 2.5; t2 = 1.0; t3 = t1 + t2;", "output": "t1 = 7.5; t3 = 8.5;"}, "ground_truth": ["t1 = 3", "t2 = 1", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = ptr; t2 = *t1; result = t2 * 2;", "output": "result = *ptr * 2;"}, "ground_truth": ["t1 = ptr", "result = t2 * 2"]}
+{"original": {"input": "t1 = i * 2; t2 = t1 + j;", "output": "t1 = i + i; t2 = t1 + j;"}, "ground_truth": ["t1 = i * 2", "t2 = t1 + j"]}
+{"original": {"input": "t1 = 1 > 5; if t1 GOTO L1; t2 = 0;", "output": "if 0 GOTO L1; t2 = 0;"}, "ground_truth": ["t1 = 1", "t2 = 0"]}
+{"original": {"input": "t1 = base + offset; t2 = t1; t3 = t2 * 8;", "output": "t1 = base + offset; t3 = t1 << 3;"}, "ground_truth": ["t1 = base + offset", "t2 = t1", "t3 = t2 * 8"]}
+{"original": {"input": "t1 = 99; t2 = t1; t3 = t2; sum = t3 + 1;", "output": "sum = 100;"}, "ground_truth": ["t1 = 99", "t2 = t1", "t3 = t2", "sum = t3 + 1"]}
+{"original": {"input": "t1 = x * 16; t2 = y * 32;", "output": "t1 = x << 4; t2 = y << 5;"}, "ground_truth": ["t1 = x * 16", "t2 = y * 32"]}
+{"original": {"input": "t1 = - ( - 20 ); t2 = t1 + val;", "output": "t1 = 20; t2 = 20 + val;"}, "ground_truth": ["t2 = t1 + val"]}
+{"original": {"input": "t1 = a; t2 = t1 + b; t3 = t2; c = t3 * 2;", "output": "t2 = a + b; c = t2 * 2;"}, "ground_truth": ["t1 = a", "t2 = t1 + b", "t3 = t2", "c = t3 * 2"]}
+{"original": {"input": "t1 = 10 & 2; t2 = 8 | 1; t3 = t1 + t2;", "output": "t1 = 2; t2 = 9; t3 = 11;"}, "ground_truth": ["t1 = 10", "t2 = 8", "t3 = t1 + t2"]}
+{"original": {"input": "t1 = arr[i * 8]; t2 = t1 * 2;", "output": "t1 = arr[i << 3]; t2 = t1 + t1;"}, "ground_truth": ["t1 = arr", "t2 = t1 * 2"]}
+{"original": {"input": "t1 = x / 4; t2 = x / 8;", "output": "t1 = x >> 2; t2 = x >> 3;"}, "ground_truth": ["t1 = x / 4", "t2 = x / 8"]}
+{"original": {"input": "t1 = a; t2 = t1 * 1; t3 = 0 + t2; t4 = t3;", "output": "t2 = a; t4 = a;"}, "ground_truth": ["t1 = a", "t2 = t1 * 1", "t3 = 0 + t2", "t4 = t3"]}
+{"original": {"input": "t1 = 5; t2 = t1; t3 = t2 + 5; result = t3 * 2;", "output": "t3 = 10; result = 20;"}, "ground_truth": ["t1 = 5", "t2 = t1", "t3 = t2 + 5", "result = t3 * 2"]}
+{"original": {"input": "t1 = 10 % 3; t2 = t1; t3 = 3 * t2;", "output": "t1 = 1; t3 = 3;"}, "ground_truth": ["t1 = 10", "t2 = t1", "t3 = 3 * t2"]}
+{"original": {"input": "t1 = v; t2 = t1 * 10; t3 = t2 * 2;", "output": "t2 = v * 10; t3 = t2 + t2;"}, "ground_truth": ["t1 = v", "t2 = t1 * 10", "t3 = t2 * 2"]}

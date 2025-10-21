@@ -60,7 +60,16 @@ int main(int argc, char **argv) {
     TACInstruction *ir_code = generate_ir(ast_root);
     printf("Initial IR generated.\n");
     // print_ir(ir_code); // Uncomment for debugging
-
+    TACInstruction *tac = generate_tac(ast_root);
+    serialize_tac_to_file(tac, "results/unoptimized_TAC.txt");
+    
+    printf("\n=== TAC Optimization Available ===\n");
+    printf("Run: python3 llm/llm_optimizer.py\n");
+    printf("==================================\n\n");
+    
+           
+    printf("\n=== TAC exported to results/unoptimized_TAC.txt ===\n");
+    printf("Run: python llm/llm_optimizer.py\n");
     // --- Phase 4: Optimization ---
     printf("--- Phase 4: Optimization ---\n");
     optimize_ir(ir_code);
@@ -77,6 +86,8 @@ int main(int argc, char **argv) {
         free(output_filename);
         return 1;
     }
+
+ 
     generate_mips(ir_code, output_file);
     fclose(output_file);
     printf("MIPS assembly generated in: %s\n", output_filename);

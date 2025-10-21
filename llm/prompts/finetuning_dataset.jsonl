@@ -1,0 +1,56 @@
+{"input": "t1 = - (10 - 20); if t1 == 10 goto L1;", "output": "if 10 == 10 goto L1;"}
+{"input": "t1 = 10 + 5; t2 = t1 * 2;", "output": "t1 = 15; t2 = t1 * 2;"}
+{"input": "t1 = index % 8;", "output": "t1 = index & 7;"}
+{"input": "t_mod = x % 8; if t_mod == 0 goto L_END;", "output": "t_mod = x & 7; if t_mod == 0 goto L_END;"}
+{"input": "t1 = 15 + 5; x = t1;", "output": "t1 = 20; x = t1;"}
+{"input": "t2 = 8 * 9; y = t2;", "output": "t2 = 72; y = t2;"}
+{"input": "t18 = N % 8;", "output": "t18 = N & 7;"}
+{"input": "bound = 5 * 20; if i < bound GOTO L1;", "output": "bound = 100; if i < 100 GOTO L1;"}
+{"input": "L1: t_flag = ready; if t_flag GOTO L2; x = y;", "output": "L1: if ready GOTO L2; x = y;"}
+{"input": "t25 = val % 32; t26 = val % 16;", "output": "t25 = val & 31; t26 = val & 15;"}
+{"input": "L1: t1 = i * 4; i = i + 1; goto L1;", "output": "L1: t1 = i << 2; i = i + 1; goto L1;"}
+{"input": "t1 = 15 + 30; t2 = t1 * 2; t3 = t2 - 10;", "output": "t1 = 45; t2 = t1 * 2; t3 = t2 - 10;"}
+{"input": "t1 = N % 4; result = t1;", "output": "t1 = N & 3; result = t1;"}
+{"input": "t1 = 10 + 20; t2 = t1 * 5; t3 = t2 - 5;", "output": "t1 = 30; t2 = t1 * 5; t3 = t2 - 5;"}
+{"input": "t1 = ptr_a; t2 = *t1; t3 = t2 + 5;", "output": "t1 = ptr_a; t2 = *ptr_a; t3 = t2 + 5;"}
+{"input": "t1 = x % 4; t2 = y % 16;", "output": "t1 = x & 3; t2 = y & 15;"}
+{"input": "t1 = 10 + 20; t2 = t1 * 3; t3 = t2 / 5;", "output": "t1 = 30; t2 = t1 * 3; t3 = t2 / 5;"}
+{"input": "t1 = 10 * 10; t2 = t1 + 5; t3 = 0 % 5;", "output": "t1 = 100; t2 = t1 + 5; t3 = 0;"}
+{"input": "t1 = array[i * 4]; t2 = array[j * 8];", "output": "t1 = array[i << 2]; t2 = array[j << 3];"}
+{"input": "t1 = 15 + 22; t2 = t1 * 3; t3 = 100 / 4;", "output": "t1 = 37; t2 = t1 * 3; t3 = 25;"}
+{"input": "if 100 > 50 goto L1; goto L2;", "output": "goto L1;"}
+{"input": "t9 = 4 * 8; x[t9] = 1;", "output": "t9 = 32; x[32] = 1;"}
+{"input": "t1 = 15 + 7; t2 = t1 * 3;", "output": "t1 = 22; t2 = t1 * 3;"}
+{"input": "t3 = 100 / 4; t4 = t3 - 10;", "output": "t3 = 25; t4 = t3 - 10;"}
+{"input": "t7 = - (5 + 1); t8 = y / t7;", "output": "t7 = -6; t8 = y / t7;"}
+{"input": "t11 = 8 * 4; t12 = base + t11;", "output": "t11 = 32; t12 = base + t11;"}
+{"input": "t1 = 10 + 20;", "output": "t1 = 30;"}
+{"input": "t1 = 5 + 12; t2 = t1 * 3; B = t2;", "output": "t1 = 17; t2 = t1 * 3; B = t2;"}
+{"input": "t1 = 4 * 8; x = A[t1];", "output": "t1 = 32; x = A[t1];"}
+{"input": "t10 = 4 * 8; t11 = arr[t10];", "output": "t10 = 32; t11 = arr[32];"}
+{"input": "t22 = e % 4; f = t22 + 1;", "output": "t22 = e & 3; f = t22 + 1;"}
+{"input": "t33 = 400 + 100; t34 = 500 / 10;", "output": "t33 = 500; t34 = 50;"}
+{"input": "t1 = 99 - 99; if t1 goto L1; t2 = a + 1;", "output": "t1 = 0; if 0 goto L1; t2 = a + 1;"}
+{"input": "t1 = b % 8; c = t1 + 1;", "output": "t1 = b & 7; c = t1 + 1;"}
+{"input": "t1 = 10 + 5; t2 = t1 * 2;", "output": "t1 = 15; t2 = t1 * 2;"}
+{"input": "t1 = 10 + 0; t2 = 50 * 1; y = t2;", "output": "t1 = 10; t2 = 50; y = t2;"}
+{"input": "t5 = var % 32; j = t5 * 2;", "output": "t5 = var & 31; j = t5 * 2;"}
+{"input": "if 10 < 5 goto L1; t5 = 0; goto L2; L1: t5 = 1;", "output": "t5 = 0; goto L2; L1: t5 = 1;"}
+{"input": "t11 = -1 * 12 + 5; final = t11;", "output": "t11 = -7; final = t11;"}
+{"input": "t17 = addr % 16; flag = t17;", "output": "t17 = addr & 15; flag = t17;"}
+{"input": "t1 = 15 * 3; t2 = t1 + 5;", "output": "t1 = 45; t2 = t1 + 5;"}
+{"input": "t1 = 100 + 23;", "output": "t1 = 123;"}
+{"input": "t15 = D % 16;", "output": "t15 = D & 15;"}
+{"input": "IF 1 == 0 GOTO L_DEAD; t9 = 10; L_DEAD: t10 = 5;", "output": "t9 = 10; L_DEAD: t10 = 5;"}
+{"input": "t4 = 10; IF x > 5 GOTO L1; L1: w = t4 / 2;", "output": "t4 = 10; IF x > 5 GOTO L1; L1: w = 10 / 2;"}
+{"input": "t1 = 10 + 5; t2 = t1 * 2;", "output": "t1 = 15; t2 = t1 * 2;"}
+{"input": "t10 = 4 * 8; addr = base + t10;", "output": "t10 = 32; addr = base + t10;"}
+{"input": "t1 = 15 + 5; t2 = t1 * 2;", "output": "t1 = 20; t2 = t1 * 2;"}
+{"input": "t1 = 10 * 5; t2 = -t1;", "output": "t1 = 50; t2 = -50;"}
+{"input": "t1 = 4 * 3; t2 = address(A) + t1;", "output": "t1 = 12; t2 = address(A) + 12;"}
+{"input": "t1 = z % 32; t2 = t1 * 2;", "output": "t1 = z & 31; t2 = t1 * 2;"}
+{"input": "t1 = 15 * 3;", "output": "t1 = 45;"}
+{"input": "t27 = 4 * 16; t28 = array[t27];", "output": "t27 = 64; t28 = array[t27];"}
+{"input": "t1 = 15 + 7;", "output": "t1 = 22;"}
+{"input": "t7 = 1 < 10;", "output": "t7 = 1;"}
+{"input": "t1 = 5 * 10; t2 = t1 + 2;", "output": "t1 = 50; t2 = t1 + 2;"}
