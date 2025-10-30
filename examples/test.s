@@ -10,23 +10,25 @@ a: .word 0
 main:
 	li $t0, 10
 	sw $t0, a
-	li $t1, 20
-	li $t3, 5
-	add $t4, $t1, $t3
-	sw $t4, b
-	lw $t6, a
-	beqz $t6, L0
-	lw $t7, b
+	li $t1, 10
+	li $t2, 2
+	mul $t3, $t1, $t2
+	li $t5, 5
+	add $t6, $t3, $t5
+	sw $t6, b
 	lw $t0, a
-	add $t1, $t7, $t0
-	sw $t1, result
+	beqz $t0, L0
+	lw $t1, b
+	lw $t2, a
+	add $t3, $t1, $t2
+	sw $t3, result
 	j L1
 L0:
-	li $t3, 0
-	sw $t3, result
+	li $t5, 0
+	sw $t5, result
 L1:
-	lw $t4, result
-	move $a0, $t4
+	lw $t6, result
+	move $a0, $t6
 	li $v0, 1
 	syscall
 	li $a0, 10

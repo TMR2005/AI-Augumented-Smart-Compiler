@@ -3,8 +3,10 @@
 #include "ast.h"
 #include "semantic.h"
 #include "ir_gen.h"
-#include "optimizer.h"
+#include "optimizer.h"      // The C-based constant folder
 #include "codegen.h"
+#include "tac_serializer.h"
+#include "llm_helper.h"     // <-- Our new HTTP client
 
 // External declarations for Flex/Bison
 extern int yyparse(void);
@@ -59,21 +61,27 @@ int main(int argc, char **argv) {
     printf("--- Phase 3: IR Generation ---\n");
     TACInstruction *ir_code = generate_ir(ast_root);
     printf("Initial IR generated.\n");
-    // print_ir(ir_code); // Uncomment for debugging
-    TACInstruction *tac = generate_tac(ast_root);
-    serialize_tac_to_file(tac, "results/unoptimized_TAC.txt");
+    serialize_tac_to_file(ir_code, "results/unoptimized_TAC.txt");
+
+
+    // === Phase 3.5: LLM Optimization ===
+    printf("--- Phase 3.5: LLM Optimization ---\n");
+    printf("Calling LLM optimizer server...\n");
     
-    printf("\n=== TAC Optimization Available ===\n");
-    printf("Run: python3 llm/llm_optimizer.py\n");
-    printf("==================================\n\n");
+    TACInstruction *final_tac_list = NULL;
+    TACInstruction *optimized_tac_list = llm_optimize_tac(ir_code);
     
-           
-    printf("\n=== TAC exported to results/unoptimized_TAC.txt ===\n");
-    printf("Run: python llm/llm_optimizer.py\n");
-    // --- Phase 4: Optimization ---
-    printf("--- Phase 4: Optimization ---\n");
-    optimize_ir(ir_code);
-    printf("IR optimized.\n");
+    // *** THIS IS THE CORRECTED LOGIC ***
+    // Check if the helper returned NULL (meaning failure or rejection)
+    if (optimized_tac_list == NULL) {
+        printf("[Notice] LLM optimization failed or was rejected. Using original IR.\n");
+        final_tac_list = ir_code; // Fallback to original
+    } else {
+        printf("Successfully using optimized TAC.\n");
+        final_tac_list = optimized_tac_list; // Use the new list
+    }
+    // *** END OF CORRECTED LOGIC ***
+
 
     // --- Phase 5: MIPS Code Generation ---
     printf("--- Phase 5: Code Generation ---\n");
@@ -83,18 +91,29 @@ int main(int argc, char **argv) {
         perror("Could not open output file");
         free_ast(ast_root);
         free_ir(ir_code);
+        if (optimized_tac_list) free_ir(optimized_tac_list);
         free(output_filename);
         return 1;
     }
 
- 
-    generate_mips(ir_code, output_file);
+    // We generate MIPS from the final (potentially optimized) TAC
+    generate_mips(final_tac_list, output_file);
     fclose(output_file);
     printf("MIPS assembly generated in: %s\n", output_filename);
     
     // --- Final Cleanup ---
     free_ast(ast_root);
-    free_ir(ir_code);
+    
+    // If optimization was successful, optimized_tac is a NEW list
+    // and we must free both.
+    if (optimized_tac_list != NULL) {
+        free_ir(ir_code); // Free the original
+        free_ir(optimized_tac_list); // Free the new one
+    } else {
+        // Optimization failed, so we only have the original list to free
+        free_ir(ir_code); 
+    }
+    
     free(output_filename);
     fclose(input_file);
 

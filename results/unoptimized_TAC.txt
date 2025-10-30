@@ -1,0 +1,12 @@
+a = 10
+t0 = 10 * 2
+t1 = t0 + 5
+b = t1
+IFZ a GOTO L0
+t2 = b + a
+result = t2
+GOTO L1
+L0:
+result = 0
+L1:
+PRINT result
