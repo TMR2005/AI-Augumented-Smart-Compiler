@@ -19,7 +19,8 @@ void yyerror(const char* s);
 "print"           { return T_PRINT; }
 "if"              { return T_IF; }
 "else"            { return T_ELSE; }
-
+"while"           { return T_WHILE; }
+"for"             { return T_FOR; }    
 [0-9]+            { yylval.ival = atoi(yytext); return T_NUMBER; }
 [a-zA-Z_][a-zA-Z0-9_]* { yylval.sval = strdup(yytext); return T_ID; }
 
@@ -29,6 +30,9 @@ void yyerror(const char* s);
 "-"               { return T_MINUS; }
 "*"               { return T_MUL; }
 "/"               { return T_DIV; }
+"<"               { return T_LT; }
+">"               { return T_GT; }
+"=="              { return T_EQ; }
 "("               { return T_LPAREN; }
 ")"               { return T_RPAREN; }
 "{"               { return T_LBRACE; }

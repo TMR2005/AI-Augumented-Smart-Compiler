@@ -67,6 +67,9 @@ static Address traverse_and_generate(ASTNode* node) {
                 case '*': op = OP_MUL; break;
                 case '/': op = OP_DIV; break;
                 case '%': op = OP_MOD; break;
+                case '<': op = OP_LT; break;
+                case '>': op = OP_GT; break;
+                case '=':op = OP_EQ; break;
                 default: op = -1;
             }
             emit(op, temp, left, right);
@@ -121,6 +124,65 @@ static Address traverse_and_generate(ASTNode* node) {
                 free(condition.content.name);
             }
             
+            return (Address){ADDR_EMPTY};
+        }
+        case NODE_WHILE: {
+            char* start_label_name = new_label(); 
+            char* end_label_name = new_label();  
+            Address start_label = {ADDR_VAR, .content.name = start_label_name};
+            Address end_label = {ADDR_VAR, .content.name = end_label_name};
+            emit(OP_LABEL, start_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            Address condition = traverse_and_generate(((WhileNode*)node)->condition);
+            emit(OP_IFZ, end_label, condition, (Address){ADDR_EMPTY});
+            generate_from_statements(((WhileNode*)node)->body);
+            emit(OP_GOTO, start_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            emit(OP_LABEL, end_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+
+            if (condition.type == ADDR_VAR && condition.content.name[0] == 't') {
+                free(condition.content.name);
+            }
+            return (Address){ADDR_EMPTY};
+        }
+        case NODE_FOR: {
+            char* cond_label_name = new_label();   
+            char* update_label_name = new_label(); 
+            char* end_label_name = new_label();    
+            Address cond_label = {ADDR_VAR, .content.name = cond_label_name};
+            Address update_label = {ADDR_VAR, .content.name = update_label_name};
+            Address end_label = {ADDR_VAR, .content.name = end_label_name};
+            
+            // 1. Init
+            traverse_and_generate(((ForNode*)node)->initializer);
+            
+            // 2. Condition Label
+            emit(OP_LABEL, cond_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            
+            // 3. Condition Check
+            Address condition = traverse_and_generate(((ForNode*)node)->condition);
+            
+            // 4. Jump to end if false
+            emit(OP_IFZ, end_label, condition, (Address){ADDR_EMPTY});
+
+            /* --- THIS IS THE MISSING LINE --- */
+            // 5. Generate the loop body
+            generate_from_statements(((ForNode*)node)->body);
+            /* --- END OF FIX --- */
+            
+            // 6. Update Label
+            emit(OP_LABEL, update_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            
+            // 7. Update expression
+            traverse_and_generate(((ForNode*)node)->update);
+            
+            // 8. Jump back to condition
+            emit(OP_GOTO, cond_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            
+            // 9. End Label
+            emit(OP_LABEL, end_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
+            
+            if (condition.type == ADDR_VAR && condition.content.name[0] == 't') {
+                free(condition.content.name);
+            }
             return (Address){ADDR_EMPTY};
         }
         default: return (Address){ADDR_EMPTY};

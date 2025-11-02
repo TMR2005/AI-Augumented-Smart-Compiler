@@ -117,6 +117,50 @@ void generate_mips(TACInstruction *head, FILE *output_file) {
                 free(reg1); free(reg2); free(reg3);
                 break;
             }
+            case OP_LT: {
+                // Get registers for the two arguments
+                char* reg1 = get_reg_for_addr(current->arg1, output_file); // e.g., $t0
+                char* reg2 = get_reg_for_addr(current->arg2, output_file); // e.g., $t1
+                // Get a new register for the result
+                char* reg3 = next_reg_str();                                // e.g., $t2
+
+                // Emit the "Set on Less Than" instruction
+                // This puts 1 in reg3 if reg1 < reg2, and 0 otherwise
+                fprintf(output_file, "\tslt %s, %s, %s\n", reg3, reg1, reg2);
+
+                // Store the result (1 or 0) into the destination
+                if (current->result.content.name[0] == 't') {
+                    int temp_num = atoi(current->result.content.name + 1);
+                    if (temp_map[temp_num]) free(temp_map[temp_num]);
+                    temp_map[temp_num] = strdup(reg3);
+                } else {
+                    fprintf(output_file, "\tsw %s, %s\n", reg3, current->result.content.name);
+                }
+                free(reg1); free(reg2); free(reg3);
+                break;
+            }
+            case OP_GT:
+            case OP_EQ: {
+                char* reg1 = get_reg_for_addr(current->arg1, output_file);
+                char* reg2 = get_reg_for_addr(current->arg2, output_file);
+                char* reg3 = next_reg_str();
+                const char* op_str = (current->op == OP_LT) ? "slt" : // MIPS Set-on-Less-Than
+                                     (current->op == OP_GT) ? "sgt" : // MIPS Set-on-Greater-Than
+                                     (current->op == OP_EQ) ? "seq" : "slt"; // MIPS Set-on-Equal
+                
+                fprintf(output_file, "\t%s %s, %s, %s\n", op_str, reg3, reg1, reg2);
+
+                if (current->result.content.name[0] == 't') {
+                    int temp_num = atoi(current->result.content.name + 1);
+                    if (temp_map[temp_num]) free(temp_map[temp_num]);
+                    temp_map[temp_num] = strdup(reg3);
+                } else {
+                    fprintf(output_file, "\tsw %s, %s\n", reg3, current->result.content.name);
+                }
+                free(reg1); free(reg2); free(reg3);
+                break;
+            }
+
             case OP_PRINT: {
                 char* reg1 = get_reg_for_addr(current->arg1, output_file);
                 fprintf(output_file, "\tmove $a0, %s\n", reg1);
