@@ -1,0 +1,21 @@
+a = 1
+b = 2
+c = 3
+d = 4
+e = 5
+f = 6
+g = 7
+h = 8
+i = 9
+j = 10
+t0 = a + b
+t1 = c + d
+t2 = t0 * t1
+t3 = e + f
+t4 = g + h
+t5 = t3 * t4
+t6 = t2 + t5
+t7 = i + j
+t8 = t6 + t7
+result = t8
+PRINT t8

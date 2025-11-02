@@ -1,21 +1,15 @@
-// Comprehensive test for the MiniC compiler
+int a = 5;
+int b = a;     // Opportunity 1: Copy Propagation (b should become 5)
 
-int a = 10;
-
-// This next line should be optimized by constant folding!
-// The initial IR will have '10 * 2', but the optimized IR
-// should just have '20'.
-int b = 10 * 2 + 5; 
-
-int result;
-
-if (a) {
-  // This block should execute because 'a' is non-zero
-  result = b + a;
-} else {
-  // This block should not execute
-  result = 0;
+// Opportunity 2: Dead Code Elimination
+// This 'if' block and its contents should be completely removed
+// because the condition is a constant 0 (false).
+if (0) {
+    b = 100; // This assignment is "dead" and should never run.
 }
 
-// The final output should be 35 (from 25 + 10)
+// Opportunity 3: Constant Folding
+// The optimizer should know 'b' is still 5 and calculate the result.
+int result = b + 10; // Should resolve to: result = 5 + 10 -> 15
+
 print(result);

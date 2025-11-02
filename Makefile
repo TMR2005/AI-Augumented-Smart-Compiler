@@ -19,9 +19,10 @@ BISON_GENERATED_H = $(BUILD_DIR)/y.tab.h
 LEX_GENERATED_C = $(BUILD_DIR)/lex.yy.c
 
 # Object files will also be in the build directory
+# The wildcard C_SOURCES will automatically pick up all .c files in src/
 OBJECTS = $(C_SOURCES:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o) \
-          $(BISON_GENERATED_C:%.c=%.o) \
-          $(LEX_GENERATED_C:%.c=%.o)
+	$(BISON_GENERATED_C:%.c=%.o) \
+	$(LEX_GENERATED_C:%.c=%.o)
 
 # --- Makefile Rules ---
 
@@ -31,7 +32,8 @@ all: $(TARGET)
 # Rule to link all object files into the final executable
 $(TARGET): $(OBJECTS)
 	@echo "Linking..."
-	$(CC) $(CFLAGS) -o $@ $^
+	# Added -lcurl to link the curl library
+	$(CC) $(CFLAGS) -o $@ $^ -lcurl
 
 # Rule to compile a .c file from src/ into a .o file in build/
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c

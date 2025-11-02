@@ -66,6 +66,7 @@ static Address traverse_and_generate(ASTNode* node) {
                 case '-': op = OP_SUB; break;
                 case '*': op = OP_MUL; break;
                 case '/': op = OP_DIV; break;
+                case '%': op = OP_MOD; break;
                 default: op = -1;
             }
             emit(op, temp, left, right);
@@ -101,6 +102,7 @@ static Address traverse_and_generate(ASTNode* node) {
             char* else_label_name = new_label();
             char* end_label_name = new_label();
             
+            // A label's address is just a VAR type with its name
             Address else_label = {ADDR_VAR, .content.name = else_label_name};
             Address end_label = {ADDR_VAR, .content.name = end_label_name};
 
@@ -115,7 +117,6 @@ static Address traverse_and_generate(ASTNode* node) {
             
             emit(OP_LABEL, end_label, (Address){ADDR_EMPTY}, (Address){ADDR_EMPTY});
             
-            // Clean up memory for the temporary name used in the condition
             if (condition.type == ADDR_VAR && condition.content.name[0] == 't') {
                 free(condition.content.name);
             }
@@ -137,9 +138,9 @@ TACInstruction* generate_ir(ASTNode *ast_root) {
 
 // --- Utility Functions (Required for linking) ---
 
-// Safely prints any type of address
 static void print_address(Address addr) {
     if (addr.type == ADDR_EMPTY) return;
+    // *** FIX IS HERE: Removed || addr.type == ADDR_LABEL ***
     if (addr.type == ADDR_VAR) {
         printf("%s", addr.content.name);
     } else if (addr.type == ADDR_CONST) {
@@ -147,7 +148,6 @@ static void print_address(Address addr) {
     }
 }
 
-// Prints the entire IR list to the console
 void print_ir(TACInstruction *head) {
     TACInstruction *current = head;
     while (current) {
@@ -162,10 +162,14 @@ void print_ir(TACInstruction *head) {
             case OP_SUB:
             case OP_MUL:
             case OP_DIV:
+            case OP_MOD:
                 print_address(current->result);
                 printf(" = ");
                 print_address(current->arg1);
-                char op_char = (current->op == OP_ADD) ? '+' : (current->op == OP_SUB) ? '-' : (current->op == OP_MUL) ? '*' : '/';
+                char op_char = (current->op == OP_ADD) ? '+' :
+                             (current->op == OP_SUB) ? '-' :
+                             (current->op == OP_MUL) ? '*' :
+                             (current->op == OP_DIV) ? '/' : '%';
                 printf(" %c ", op_char);
                 print_address(current->arg2);
                 printf("\n");
@@ -176,29 +180,34 @@ void print_ir(TACInstruction *head) {
                 printf("\n");
                 break;
             case OP_LABEL:
-                printf("%s:\n", current->result.content.name);
+                // Note: The address itself is just a var, the opcode tells us it's a label
+                print_address(current->result);
+                printf(":\n");
                 break;
             case OP_IFZ:
                 printf("IFZ ");
                 print_address(current->arg1);
-                printf(" GOTO %s\n", current->result.content.name);
+                printf(" GOTO ");
+                print_address(current->result);
+                printf("\n");
                 break;
             case OP_GOTO:
-                printf("GOTO %s\n", current->result.content.name);
+                printf("GOTO ");
+                print_address(current->result);
+                printf("\n");
                 break;
         }
         current = current->next;
     }
 }
 
-// Frees all memory associated with an address's content if it's a variable name
 static void free_address_content(Address addr) {
+    // *** FIX IS HERE: Removed || addr.type == ADDR_LABEL ***
     if (addr.type == ADDR_VAR && addr.content.name != NULL) {
         free(addr.content.name);
     }
 }
 
-// Frees all memory associated with the IR list
 void free_ir(TACInstruction *head) {
     TACInstruction *current = head;
     while (current) {

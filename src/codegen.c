@@ -13,7 +13,10 @@ typedef struct VarList {
 static char* temp_map[MAX_TEMPS];
 
 static VarList* add_user_var(VarList *head, const char* name) {
-    if (!name || (name[0] == 't' || name[0] == 'L')) return head; // Ignore temps and labels
+    // *** THIS IS THE FIX for Bug #1 ***
+    // We ignore temporaries (t0, t1...) and labels (L0, L1...)
+    if (!name || (name[0] == 't' || name[0] == 'L')) return head; 
+    
     for (VarList *p = head; p != NULL; p = p->next) {
         if (strcmp(p->name, name) == 0) return head;
     }
@@ -45,8 +48,11 @@ static char* get_reg_for_addr(Address addr, FILE *out) {
             if (temp_map[temp_num]) {
                 return strdup(temp_map[temp_num]);
             } else {
-                // This case should ideally not be hit if IR is well-formed, but as a fallback:
-                return next_reg_str();
+                // Fallback: This temporary's value was not in our map
+                // (This can happen if the TAC is not in SSA form)
+                // We must load it from its "spill" slot (which we assume is its name)
+                fprintf(out, "\tlw %s, %s\n", reg, addr.content.name);
+                return reg;
             }
         } else {
             fprintf(out, "\tlw %s, %s\n", reg, addr.content.name);
@@ -57,7 +63,6 @@ static char* get_reg_for_addr(Address addr, FILE *out) {
 
 // --- Main Code Generation Logic ---
 void generate_mips(TACInstruction *head, FILE *output_file) {
-    // Add a version stamp for debugging
     fprintf(output_file, "# COMPILER FINAL VERSION - GENERATED MIPS\n\n");
 
     VarList *vars = NULL;
@@ -93,11 +98,14 @@ void generate_mips(TACInstruction *head, FILE *output_file) {
                 free(reg1);
                 break;
             }
-            case OP_ADD: case OP_SUB: case OP_MUL: case OP_DIV: {
+            case OP_ADD: case OP_SUB: case OP_MUL: case OP_DIV: case OP_MOD: {
                 char* reg1 = get_reg_for_addr(current->arg1, output_file);
                 char* reg2 = get_reg_for_addr(current->arg2, output_file);
                 char* reg3 = next_reg_str();
-                const char* op_str = (current->op == OP_ADD) ? "add" : (current->op == OP_SUB) ? "sub" : (current->op == OP_MUL) ? "mul" : "div";
+                const char* op_str = (current->op == OP_ADD) ? "add" :
+                                     (current->op == OP_SUB) ? "sub" :
+                                     (current->op == OP_MUL) ? "mul" :
+                                     (current->op == OP_DIV) ? "div" : "rem"; // MIPS uses 'rem' for modulo
                 fprintf(output_file, "\t%s %s, %s, %s\n", op_str, reg3, reg1, reg2);
                 if (current->result.content.name[0] == 't') {
                     int temp_num = atoi(current->result.content.name + 1);
@@ -128,6 +136,7 @@ void generate_mips(TACInstruction *head, FILE *output_file) {
                 break;
             }
             case OP_GOTO: {
+                // *** THIS IS THE FIX for Bug #2 ***
                 fprintf(output_file, "\tj %s\n", current->result.content.name);
                 break;
             }
@@ -139,4 +148,5 @@ void generate_mips(TACInstruction *head, FILE *output_file) {
     for (int i = 0; i < MAX_TEMPS; ++i) if(temp_map[i]) free(temp_map[i]);
     fprintf(output_file, "\n\t# Exit program\n\tli $v0, 10\n\tsyscall\n");
 }
+
 

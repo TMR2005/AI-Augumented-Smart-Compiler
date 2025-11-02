@@ -9,6 +9,6 @@
  * It modifies the instruction list in place.
  * * @param head A pointer to the head of the TAC instruction list.
  */
-void optimize_ir(TACInstruction *head);
+void optimize_ir(TACInstruction **head);
 
 #endif // OPTIMIZER_H
