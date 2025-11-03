@@ -60,16 +60,21 @@ extern int yydebug;
     T_PRINT = 261,                 /* T_PRINT  */
     T_IF = 262,                    /* T_IF  */
     T_ELSE = 263,                  /* T_ELSE  */
-    T_ASSIGN = 264,                /* T_ASSIGN  */
-    T_SEMICOLON = 265,             /* T_SEMICOLON  */
-    T_LPAREN = 266,                /* T_LPAREN  */
-    T_RPAREN = 267,                /* T_RPAREN  */
-    T_LBRACE = 268,                /* T_LBRACE  */
-    T_RBRACE = 269,                /* T_RBRACE  */
-    T_PLUS = 270,                  /* T_PLUS  */
-    T_MINUS = 271,                 /* T_MINUS  */
-    T_MUL = 272,                   /* T_MUL  */
-    T_DIV = 273                    /* T_DIV  */
+    T_WHILE = 264,                 /* T_WHILE  */
+    T_FOR = 265,                   /* T_FOR  */
+    T_ASSIGN = 266,                /* T_ASSIGN  */
+    T_SEMICOLON = 267,             /* T_SEMICOLON  */
+    T_LPAREN = 268,                /* T_LPAREN  */
+    T_RPAREN = 269,                /* T_RPAREN  */
+    T_LBRACE = 270,                /* T_LBRACE  */
+    T_RBRACE = 271,                /* T_RBRACE  */
+    T_PLUS = 272,                  /* T_PLUS  */
+    T_MINUS = 273,                 /* T_MINUS  */
+    T_MUL = 274,                   /* T_MUL  */
+    T_DIV = 275,                   /* T_DIV  */
+    T_LT = 276,                    /* T_LT  */
+    T_GT = 277,                    /* T_GT  */
+    T_EQ = 278                     /* T_EQ  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -84,7 +89,7 @@ union YYSTYPE
     int ival;
     char *sval;
 
-#line 88 "build/y.tab.h"
+#line 93 "build/y.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
