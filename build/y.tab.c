@@ -72,6 +72,7 @@
 // --- C Declarations Section ---
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h> // Added for sprintf, strlen
 #include "ast.h"
 
 // External declarations for the lexer function and error reporting
@@ -82,7 +83,7 @@ void yyerror(const char *s);
 // A global pointer to the root of our final AST
 ASTNode *ast_root = NULL;
 
-#line 86 "build/y.tab.c"
+#line 87 "build/y.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -527,9 +528,9 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    43,    43,    51,    52,    56,    57,    58,    59,    60,
-      64,    65,    69,    73,    77,    79,    84,    85,    86,    90,
-      91,    92,    96,    97,    98
+       0,    44,    44,    52,    54,    59,    61,    63,    65,    67,
+      72,    74,    79,    84,    89,    92,    98,   100,   102,   105,
+     107,   109,   112,   114,   116
 };
 #endif
 
@@ -1121,149 +1122,164 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* program: statements  */
-#line 43 "src/minic.y"
+#line 44 "src/minic.y"
                { 
         // --- DEBUGGING LINE ADDED ---
-        printf("DEBUG: 'program' rule matched successfully!\n"); 
+        printf("DEBUG: 'program' rule matched successfully!\n");
         ast_root = (yyvsp[0].node); 
     }
-#line 1131 "build/y.tab.c"
+#line 1132 "build/y.tab.c"
     break;
 
   case 3: /* statements: statement  */
-#line 51 "src/minic.y"
-                            { (yyval.node) = (ASTNode*)create_statements_node(); add_statement((StatementsNode*)(yyval.node) , (yyvsp[0].node)); }
-#line 1137 "build/y.tab.c"
+#line 52 "src/minic.y"
+                            { (yyval.node) = (ASTNode*)create_statements_node();
+                              add_statement((StatementsNode*)(yyval.node) , (yyvsp[0].node)); }
+#line 1139 "build/y.tab.c"
     break;
 
   case 4: /* statements: statements statement  */
-#line 52 "src/minic.y"
-                            { add_statement((StatementsNode*)(yyvsp[-1].node), (yyvsp[0].node)); (yyval.node) = (yyvsp[-1].node); }
-#line 1143 "build/y.tab.c"
+#line 54 "src/minic.y"
+                            { add_statement((StatementsNode*)(yyvsp[-1].node), (yyvsp[0].node)); (yyval.node) = (yyvsp[-1].node);
+                            }
+#line 1146 "build/y.tab.c"
     break;
 
   case 5: /* statement: declaration T_SEMICOLON  */
-#line 56 "src/minic.y"
-                                { (yyval.node) = (yyvsp[-1].node); }
-#line 1149 "build/y.tab.c"
+#line 59 "src/minic.y"
+                                { (yyval.node) = (yyvsp[-1].node);
+                            }
+#line 1153 "build/y.tab.c"
     break;
 
   case 6: /* statement: assignment T_SEMICOLON  */
-#line 57 "src/minic.y"
+#line 61 "src/minic.y"
                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 1155 "build/y.tab.c"
+#line 1159 "build/y.tab.c"
     break;
 
   case 7: /* statement: print_statement T_SEMICOLON  */
-#line 58 "src/minic.y"
+#line 63 "src/minic.y"
                                   { (yyval.node) = (yyvsp[-1].node); }
-#line 1161 "build/y.tab.c"
+#line 1165 "build/y.tab.c"
     break;
 
   case 8: /* statement: if_statement  */
-#line 59 "src/minic.y"
-                                { (yyval.node) = (yyvsp[0].node); }
-#line 1167 "build/y.tab.c"
+#line 65 "src/minic.y"
+                                { (yyval.node) = (yyvsp[0].node);
+                            }
+#line 1172 "build/y.tab.c"
     break;
 
   case 9: /* statement: T_SEMICOLON  */
-#line 60 "src/minic.y"
-                                { (yyval.node) = NULL; /* Empty statement */ }
-#line 1173 "build/y.tab.c"
-    break;
-
-  case 10: /* declaration: T_INT T_ID  */
-#line 64 "src/minic.y"
-                                      { (yyval.node) = create_declaration_node((yyvsp[0].sval), NULL); }
+#line 67 "src/minic.y"
+                                { (yyval.node) = NULL;
+                            /* Empty statement */ }
 #line 1179 "build/y.tab.c"
     break;
 
+  case 10: /* declaration: T_INT T_ID  */
+#line 72 "src/minic.y"
+                                      { (yyval.node) = create_declaration_node((yyvsp[0].sval), NULL);
+                            }
+#line 1186 "build/y.tab.c"
+    break;
+
   case 11: /* declaration: T_INT T_ID T_ASSIGN expr  */
-#line 65 "src/minic.y"
-                                      { (yyval.node) = create_declaration_node((yyvsp[-2].sval), (yyvsp[0].node)); }
-#line 1185 "build/y.tab.c"
+#line 74 "src/minic.y"
+                                      { (yyval.node) = create_declaration_node((yyvsp[-2].sval), (yyvsp[0].node));
+                            }
+#line 1193 "build/y.tab.c"
     break;
 
   case 12: /* assignment: T_ID T_ASSIGN expr  */
-#line 69 "src/minic.y"
-                       { (yyval.node) = create_assign_node((yyvsp[-2].sval), (yyvsp[0].node)); }
-#line 1191 "build/y.tab.c"
+#line 79 "src/minic.y"
+                       { (yyval.node) = create_assign_node((yyvsp[-2].sval), (yyvsp[0].node));
+                       }
+#line 1200 "build/y.tab.c"
     break;
 
   case 13: /* print_statement: T_PRINT T_LPAREN expr T_RPAREN  */
-#line 73 "src/minic.y"
-                                   { (yyval.node) = create_print_node((yyvsp[-1].node)); }
-#line 1197 "build/y.tab.c"
+#line 84 "src/minic.y"
+                                   { (yyval.node) = create_print_node((yyvsp[-1].node));
+                                 }
+#line 1207 "build/y.tab.c"
     break;
 
   case 14: /* if_statement: T_IF T_LPAREN expr T_RPAREN T_LBRACE statements T_RBRACE  */
-#line 78 "src/minic.y"
-      { (yyval.node) = create_if_node((yyvsp[-4].node), (StatementsNode*)(yyvsp[-1].node), NULL); }
-#line 1203 "build/y.tab.c"
+#line 90 "src/minic.y"
+      { (yyval.node) = create_if_node((yyvsp[-4].node), (StatementsNode*)(yyvsp[-1].node), NULL);
+      }
+#line 1214 "build/y.tab.c"
     break;
 
   case 15: /* if_statement: T_IF T_LPAREN expr T_RPAREN T_LBRACE statements T_RBRACE T_ELSE T_LBRACE statements T_RBRACE  */
-#line 80 "src/minic.y"
-      { (yyval.node) = create_if_node((yyvsp[-8].node), (StatementsNode*)(yyvsp[-5].node), (StatementsNode*)(yyvsp[-1].node)); }
-#line 1209 "build/y.tab.c"
-    break;
-
-  case 16: /* expr: term  */
-#line 84 "src/minic.y"
-                        { (yyval.node) = (yyvsp[0].node); }
-#line 1215 "build/y.tab.c"
-    break;
-
-  case 17: /* expr: expr T_PLUS term  */
-#line 85 "src/minic.y"
-                        { (yyval.node) = create_binop_node('+', (yyvsp[-2].node), (yyvsp[0].node)); }
+#line 93 "src/minic.y"
+      { (yyval.node) = create_if_node((yyvsp[-8].node), (StatementsNode*)(yyvsp[-5].node), (StatementsNode*)(yyvsp[-1].node));
+      }
 #line 1221 "build/y.tab.c"
     break;
 
+  case 16: /* expr: term  */
+#line 98 "src/minic.y"
+                        { (yyval.node) = (yyvsp[0].node);
+                        }
+#line 1228 "build/y.tab.c"
+    break;
+
+  case 17: /* expr: expr T_PLUS term  */
+#line 100 "src/minic.y"
+                        { (yyval.node) = create_binop_node('+', (yyvsp[-2].node), (yyvsp[0].node)); }
+#line 1234 "build/y.tab.c"
+    break;
+
   case 18: /* expr: expr T_MINUS term  */
-#line 86 "src/minic.y"
+#line 102 "src/minic.y"
                         { (yyval.node) = create_binop_node('-', (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 1227 "build/y.tab.c"
+#line 1240 "build/y.tab.c"
     break;
 
   case 19: /* term: factor  */
-#line 90 "src/minic.y"
-                        { (yyval.node) = (yyvsp[0].node); }
-#line 1233 "build/y.tab.c"
+#line 105 "src/minic.y"
+                        { (yyval.node) = (yyvsp[0].node);
+                        }
+#line 1247 "build/y.tab.c"
     break;
 
   case 20: /* term: term T_MUL factor  */
-#line 91 "src/minic.y"
+#line 107 "src/minic.y"
                         { (yyval.node) = create_binop_node('*', (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 1239 "build/y.tab.c"
+#line 1253 "build/y.tab.c"
     break;
 
   case 21: /* term: term T_DIV factor  */
-#line 92 "src/minic.y"
+#line 109 "src/minic.y"
                         { (yyval.node) = create_binop_node('/', (yyvsp[-2].node), (yyvsp[0].node)); }
-#line 1245 "build/y.tab.c"
+#line 1259 "build/y.tab.c"
     break;
 
   case 22: /* factor: T_NUMBER  */
-#line 96 "src/minic.y"
-                            { (yyval.node) = create_number_node((yyvsp[0].ival)); }
-#line 1251 "build/y.tab.c"
+#line 112 "src/minic.y"
+                            { (yyval.node) = create_number_node((yyvsp[0].ival));
+                            }
+#line 1266 "build/y.tab.c"
     break;
 
   case 23: /* factor: T_ID  */
-#line 97 "src/minic.y"
-                            { (yyval.node) = create_variable_node((yyvsp[0].sval)); }
-#line 1257 "build/y.tab.c"
+#line 114 "src/minic.y"
+                            { (yyval.node) = create_variable_node((yyvsp[0].sval));
+                            }
+#line 1273 "build/y.tab.c"
     break;
 
   case 24: /* factor: T_LPAREN expr T_RPAREN  */
-#line 98 "src/minic.y"
+#line 116 "src/minic.y"
                              { (yyval.node) = (yyvsp[-1].node); }
-#line 1263 "build/y.tab.c"
+#line 1279 "build/y.tab.c"
     break;
 
 
-#line 1267 "build/y.tab.c"
+#line 1283 "build/y.tab.c"
 
       default: break;
     }
@@ -1456,11 +1472,40 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 101 "src/minic.y"
+#line 118 "src/minic.y"
 
 // --- C Code Section ---
 
-void yyerror(const char *s) {
-    fprintf(stderr, "Error at line %d: %s\n", yylineno, s);
-}
+// This variable is defined by Flex and holds the text of the last token read
+extern char *yytext; 
 
+void yyerror(const char *s) {
+    // 1. Print the original, simple error message (now with the token)
+    fprintf(stderr, "Error at line %d: %s (near '%s')\n", yylineno, s, yytext);
+
+    // 2. Prepare to call the AI error analyzer
+    char command[1024];
+    char explanation_buffer[2048] = {0}; // Buffer for the AI's response
+
+    // Construct the command to call the Python script
+    // We now pass yytext as the third argument
+    sprintf(command, "python3 llm_error_analyzer.py %d \"%s\" \"%s\"", yylineno, s, yytext);
+
+    // 3. Execute the command and open a pipe to read its output
+    FILE* pipe = popen(command, "r");
+    if (!pipe) {
+        perror("popen failed to run AI analyzer");
+        return;
+    }
+
+    // 4. Read the entire explanation from the Python script
+    fread(explanation_buffer, sizeof(char), sizeof(explanation_buffer) - 1, pipe);
+    pclose(pipe);
+
+    // 5. Print the human-friendly explanation from the AI
+    if (strlen(explanation_buffer) > 0) {
+        printf("\n--- AI Explanation ---\n");
+        printf("%s\n", explanation_buffer);
+        printf("----------------------\n");
+    }
+}
