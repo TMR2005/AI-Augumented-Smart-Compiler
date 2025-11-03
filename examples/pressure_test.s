@@ -36,27 +36,10 @@ main:
 	sw $t0, i
 	li $t1, 10
 	sw $t1, j
-	lw $t2, a
-	lw $t3, b
-	add $t4, $t2, $t3
-	lw $t5, c
-	lw $t6, d
-	add $t7, $t5, $t6
-	mul $t2, $t4, $t7
-	lw $t3, e
-	lw $t4, f
-	add $t5, $t3, $t4
-	lw $t6, g
-	lw $t7, h
-	add $t0, $t6, $t7
-	mul $t3, $t5, $t0
-	add $t6, $t2, $t3
-	lw $t7, i
-	lw $t0, j
-	add $t1, $t7, $t0
-	add $t4, $t6, $t1
-	sw $t4, result
-	move $a0, $t4
+	li $t2, 205
+	sw $t2, result
+	li $t3, 205
+	move $a0, $t3
 	li $v0, 1
 	syscall
 	li $a0, 10

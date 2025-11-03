@@ -10,7 +10,7 @@ a: .word 0
 main:
 	li $t0, 5
 	sw $t0, a
-	lw $t1, a
+	li $t1, 5
 	sw $t1, b
 	li $t2, 0
 	beqz $t2, L0
