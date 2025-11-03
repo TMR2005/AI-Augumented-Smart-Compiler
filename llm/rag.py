@@ -39,7 +39,20 @@ Rules:
 - Output ONLY the optimized TAC, line by line.
 - Do not include explanations, commentary, or markdown.
 """
-
+ERROR_ANALYZER_PROMPT = """
+You are an expert, friendly C compiler assistant for a language called 'Mini C'.
+Your task is to provide a short, direct, and human-readable explanation of an error.
+**About 'Mini C' Language:**
+- All statements MUST end with a semicolon (`;`).
+- It supports `int` variables, `if/else` blocks, and a `print()` function.
+**Your Task:**
+1.  You will receive a line number, a generic error (like "syntax error"), and the token the parser failed on.
+2.  Analyze this information to determine the *exact* problem.
+3.  State the problem directly and confidently. Do NOT say "it's likely".
+4.  Keep the explanation to 1-2 sentences.
+**Example Input:** {"line": 5, "error": "syntax error", "token": "}"}
+**Your Output:** "Error on line 5: You missed a semicolon (;) on the line just before the closing brace '}'."
+"""
 # --- 2. Load Gemini Model (Global) ---
 print("Initializing Gemini model...")
 generation_config = {
@@ -60,7 +73,13 @@ gemini_model = genai.GenerativeModel(
     system_instruction=SYSTEM_PROMPT, # Set the new system prompt
     safety_settings=safety_settings
 )
-print("✅ Gemini model initialized.")
+
+error_model = genai.GenerativeModel(
+    model_name="models/gemini-1.5-flash-preview-09-2025",
+    generation_config={"temperature": 0.1, "max_output_tokens": 200},
+    system_instruction=ERROR_ANALYZER_PROMPT
+)
+print("✅ Gemini model and error analyzer initialized.")
 
 # --- 3. The Verifier (Your Safety Net) ---
 # This code is unchanged and is your most important component.
@@ -239,6 +258,38 @@ def optimize():
     else:
         print("[Fallback] LLM optimization failed verification. Returning original code.")
         return jsonify({"optimized_tac": unoptimized_tac, "verified": False})
+@app.route("/analyze_error", methods=["POST"])
+def analyze_error():
+    data = request.json
+    line = data.get("line")
+    error = data.get("error")
+    token = data.get("token")
+
+    if not all([line, error, token]):
+        return jsonify({"error": "Missing required fields"}), 400
+    
+    prompt = f"Error on line {line}: {error} on token {token}"
+    response = error_model.generate_content(prompt)
+    return jsonify({"analysis": response.text})
+
+    try:
+        response = error_model.generate_content(prompt)
+
+        if not response.candidates or response.candidates[0].finish_reason.name != "STOP":
+             finish_reason = response.candidates[0].finish_reason.name if response.candidates else "UNKNOWN"
+            print(f"🚨 ERROR: Gemini API call failed. Finish Reason: {finish_reason}")
+            return jsonify({"explanation": "AI analysis failed. Please check the server logs."})
+
+        explanation = response.text.strip()
+        print(f"--- AI Explanation ---\n{explanation}\n------------------------")
+        return jsonify({"explanation": explanation})
+
+    except Exception as e:
+        print(f"🚨 ERROR calling Gemini API: {e}")
+        return jsonify({"explanation": f"AI analysis failed: {e}"})
+
+
+
 
 if __name__ == "__main__":
     if not API_KEY:
