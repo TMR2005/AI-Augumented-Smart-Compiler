@@ -1,22 +1,25 @@
+// llm_helper.h
 #ifndef LLM_HELPER_H
 #define LLM_HELPER_H
 
-#include "ir_gen.h" // We need the TACInstruction struct
+// This include is needed because llm_optimize_tac returns a TACInstruction
+#include "tac_serializer.h"
 
 /**
- * @brief Optimizes a TAC list by sending it to the persistent Python server.
- *
- * This function serializes the TAC, sends it via HTTP to http://127.0.0.1:5000/optimize,
- * and deserializes the optimized TAC response.
- *
- * @param head The head of the unoptimized TAC instruction list.
- * @return A new head for the optimized TAC list.
- * If optimization fails, it prints an error and returns the *original* unoptimized list.
- *
- * @note The caller is responsible for freeing the original list (if the
- * optimization is successful) and the new list.
+ * @brief Calls the Python server to optimize TAC for register pressure.
+ * @param head The head of the unoptimized TAC list.
+ * @return A new TACInstruction list if successful and verified, otherwise NULL.
  */
 TACInstruction* llm_optimize_tac(TACInstruction *head);
 
-#endif // LLM_HELPER_H
+/**
+ * @brief Calls the Python server to get a human-readable analysis of a syntax error.
+ * @param line The line number of the error.
+ * @param error The generic error message (e.g., "syntax error").
+ * @param token The token the parser failed on.
+ * @return A dynamically allocated string with the AI's explanation, or NULL on failure.
+ *         The caller is responsible for freeing this string.
+ */
+char* llm_analyze_error(int line, const char* error, const char* token);
 
+#endif // LLM_HELPER_H

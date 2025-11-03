@@ -23,6 +23,9 @@ typedef enum {
     OP_ASSIGN,
     OP_ADD, OP_SUB, OP_MUL, OP_DIV,
     OP_MOD,
+    OP_LT,
+    OP_GT,
+    OP_EQ,
     OP_PRINT,
     // --- CONTROL FLOW OPCODES ---
     OP_LABEL, // Represents a label in the code (e.g., L1:)
@@ -44,4 +47,3 @@ void print_ir(TACInstruction *head);
 void free_ir(TACInstruction *head);
 
 #endif // IR_GEN_H
-

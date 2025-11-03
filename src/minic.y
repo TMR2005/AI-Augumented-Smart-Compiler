@@ -25,14 +25,20 @@ ASTNode *ast_root = NULL;
 // Define tokens from the lexer and their data types
 %token <ival> T_NUMBER
 %token <sval> T_ID
-%token T_INT T_PRINT T_IF T_ELSE
+
+// *** FIX 1: Consolidated all tokens, removed duplicates ***
+%token T_INT T_PRINT T_IF T_ELSE T_WHILE T_FOR
 %token T_ASSIGN T_SEMICOLON T_LPAREN T_RPAREN T_LBRACE T_RBRACE
 %token T_PLUS T_MINUS T_MUL T_DIV
+%token T_LT T_GT T_EQ
 
 // Define the data types of our grammar rules (non-terminals)
 %type <node> program statements statement declaration assignment print_statement if_statement expr term factor
+%type <node> while_statement for_statement
+%type <node> for_initializer  // *** FIX 2: Added type for the new rule ***
 
 // Define operator precedence and associativity for expressions
+%left T_LT T_GT T_EQ
 %left T_PLUS T_MINUS
 %left T_MUL T_DIV
 
@@ -57,7 +63,15 @@ statement:
     | assignment T_SEMICOLON    { $$ = $1; }
     | print_statement T_SEMICOLON { $$ = $1; }
     | if_statement              { $$ = $1; }
+    | while_statement           { $$ = $1; }
+    | for_statement             { $$ = $1; }
     | T_SEMICOLON               { $$ = NULL; /* Empty statement */ }
+    ;
+
+// *** FIX 2: Added the for_initializer rule ***
+for_initializer:
+      declaration   { $$ = $1; }
+    | assignment    { $$ = $1; }
     ;
 
 declaration:
@@ -80,10 +94,28 @@ if_statement:
       { $$ = create_if_node($3, (StatementsNode*)$6, (StatementsNode*)$10); }
     ;
 
+while_statement:
+    T_WHILE T_LPAREN expr T_RPAREN T_LBRACE statements T_RBRACE
+    {
+        $$ = create_while_node($3, (StatementsNode*)$6);
+    }
+    ;
+
+// *** FIX 2: Updated for_statement to use for_initializer ***
+for_statement:
+    T_FOR T_LPAREN for_initializer T_SEMICOLON expr T_SEMICOLON assignment T_RPAREN T_LBRACE statements T_RBRACE
+    {
+        $$ = create_for_node($3, $5, $7, (StatementsNode*)$10);
+    }
+    ;
+
 expr:
       term              { $$ = $1; }
     | expr T_PLUS term  { $$ = create_binop_node('+', $1, $3); }
     | expr T_MINUS term { $$ = create_binop_node('-', $1, $3); }
+    | expr T_LT term    { $$ = create_binop_node('<', $1, $3); }
+    | expr T_GT term    { $$ = create_binop_node('>', $1, $3); }
+    | expr T_EQ term    { $$ = create_binop_node('=', $1, $3); }
     ;
 
 term:
@@ -104,4 +136,3 @@ factor:
 void yyerror(const char *s) {
     fprintf(stderr, "Error at line %d: %s\n", yylineno, s);
 }
-

@@ -9,7 +9,12 @@ static void sprint_address(char* buf, size_t size, Address addr) {
     if (addr.type == ADDR_EMPTY) {
         buf[0] = '\0';
     } else if (addr.type == ADDR_VAR) {
-        snprintf(buf, size, "%s", addr.content.name);
+        // Ensure name is not NULL before using it
+        if (addr.content.name) {
+            snprintf(buf, size, "%s", addr.content.name);
+        } else {
+            buf[0] = '\0'; // Handle NULL name gracefully
+        }
     } else if (addr.type == ADDR_CONST) {
         snprintf(buf, size, "%d", addr.content.value);
     }
@@ -37,6 +42,19 @@ void tac_instruction_to_string(TACInstruction *instr, char *buffer, size_t bufsi
         case OP_MOD:
             snprintf(buffer, bufsize, "%s = %s %% %s", res_str, arg1_str, arg2_str);
             break;
+        
+        // --- THIS IS THE FIX (PART 1) ---
+        case OP_LT:
+            snprintf(buffer, bufsize, "%s = %s < %s", res_str, arg1_str, arg2_str);
+            break;
+        case OP_GT:
+            snprintf(buffer, bufsize, "%s = %s > %s", res_str, arg1_str, arg2_str);
+            break;
+        case OP_EQ:
+            snprintf(buffer, bufsize, "%s = %s = %s", res_str, arg1_str, arg2_str);
+            break;
+        // --- END FIX ---
+
         case OP_ASSIGN:
             snprintf(buffer, bufsize, "%s = %s", res_str, arg1_str);
             break;
@@ -46,14 +64,12 @@ void tac_instruction_to_string(TACInstruction *instr, char *buffer, size_t bufsi
         case OP_GOTO:
             snprintf(buffer, bufsize, "GOTO %s", res_str);
             break;
-        // --- THIS IS THE FIX (PART 1) ---
         case OP_IFZ:
             snprintf(buffer, bufsize, "IFZ %s GOTO %s", arg1_str, res_str);
             break;
         case OP_PRINT:
             snprintf(buffer, bufsize, "PRINT %s", arg1_str);
             break;
-        // --- END FIX ---
         default:
             snprintf(buffer, bufsize, "; unknown instruction (opcode: %d)", instr->op);
     }
@@ -83,7 +99,7 @@ int serialize_tac_to_file(TACInstruction *tac_list, const char *filename) {
 
 // Helper to create an address from a string (e.g., "10" -> CONST, "x" -> VAR)
 static void create_address_from_string(Address *addr, const char* str) {
-    if (strlen(str) == 0) {
+    if (str == NULL || strlen(str) == 0) {
         addr->type = ADDR_EMPTY;
     } else if (isdigit(str[0]) || (str[0] == '-' && isdigit(str[1]))) {
         addr->type = ADDR_CONST;
@@ -114,47 +130,42 @@ TACInstruction* deserialize_tac_from_file(const char *filename) {
 
         TACInstruction *inst = calloc(1, sizeof(TACInstruction));
         char res_str[64]={0}, s1[64]={0}, s2[64]={0};
-        int matched = 0;
 
         // --- THIS IS THE FIX (PART 2) ---
         // Note: sscanf is brittle, but we are making it complete.
+        // We also clean up the 'matched' variable which was unused.
         if (sscanf(buf, "IFZ %63[^ ] GOTO %63s", s1, res_str) == 2) {
             inst->op = OP_IFZ;
-            matched = 1;
         } else if (sscanf(buf, "PRINT %63s", s1) == 1) {
             inst->op = OP_PRINT;
-            matched = 1;
-        }
-        // --- END FIX ---
-        else if (sscanf(buf, "%63[^= ] = %63[^ ] + %63s", res_str, s1, s2) == 3) {
+        } else if (sscanf(buf, "%63[^= ] = %63[^ ] + %63s", res_str, s1, s2) == 3) {
             inst->op = OP_ADD;
-            matched = 1;
         } else if (sscanf(buf, "%63[^= ] = %63[^ ] - %63s", res_str, s1, s2) == 3) {
             inst->op = OP_SUB;
-            matched = 1;
         } else if (sscanf(buf, "%63[^= ] = %63[^ ] * %63s", res_str, s1, s2) == 3) {
             inst->op = OP_MUL;
-            matched = 1;
         } else if (sscanf(buf, "%63[^= ] = %63[^ ] / %63s", res_str, s1, s2) == 3) {
             inst->op = OP_DIV;
-            matched = 1;
         } else if (sscanf(buf, "%63[^= ] = %63[^ ] %% %63s", res_str, s1, s2) == 3) {
             inst->op = OP_MOD;
-            matched = 1;
+        } else if (sscanf(buf, "%63[^= ] = %63[^ ] < %63s", res_str, s1, s2) == 3) {
+            inst->op = OP_LT;
+        } else if (sscanf(buf, "%63[^= ] = %63[^ ] > %63s", res_str, s1, s2) == 3) {
+            inst->op = OP_GT;
+        } else if (sscanf(buf, "%63[^= ] = %63[^ ] = %63s", res_str, s1, s2) == 3) {
+            inst->op = OP_EQ;
         } else if (sscanf(buf, "%63[^= ] = %63s", res_str, s1) == 2) {
             inst->op = OP_ASSIGN;
-            matched = 1;
         } else if (sscanf(buf, "%63[^:]:", res_str) == 1) {
             inst->op = OP_LABEL;
-            matched = 1;
         } else if (sscanf(buf, "GOTO %63s", res_str) == 1) {
             inst->op = OP_GOTO;
-            matched = 1;
         } else {
             fprintf(stderr, "Warning: Skipping unknown optimized TAC instruction: %s\n", buf);
             free(inst);
             continue; // skip line
         }
+        // --- END FIX ---
 
         // Populate fields
         create_address_from_string(&inst->result, res_str);

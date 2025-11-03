@@ -7,7 +7,7 @@
 
 // A single entry in the symbol table
 typedef struct Symbol {
-    char *name;          // Variable name
+    char *name;         // Variable name
     // We would add type information here in a more complex language
     struct Symbol *next; // Pointer to the next symbol in the list
 } Symbol;

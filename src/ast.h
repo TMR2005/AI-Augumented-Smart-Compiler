@@ -12,6 +12,8 @@ typedef enum {
     NODE_ASSIGN,
     NODE_PRINT,
     NODE_IF,
+    NODE_WHILE,
+    NODE_FOR,
     NODE_BINOP,
     NODE_VARIABLE,
     NODE_NUMBER
@@ -61,6 +63,22 @@ typedef struct IfNode {
     StatementsNode *else_block; // Can be NULL
 } IfNode;
 
+//Node for while loop statement
+typedef struct WhileNode {
+    ASTNode node;
+    ASTNode *condition;
+    StatementsNode *body;
+}WhileNode;
+
+//Node for "for" loop statement
+typedef struct ForNode {
+    ASTNode node;
+    ASTNode *initializer;
+    ASTNode *condition;
+    ASTNode *update;
+    StatementsNode *body;
+}ForNode;
+
 // Node for a binary operation
 typedef struct BinOpNode {
     ASTNode node;
@@ -92,10 +110,11 @@ ASTNode* create_declaration_node(char *name, ASTNode *init_expr);
 ASTNode* create_assign_node(char *name, ASTNode *expr);
 ASTNode* create_print_node(ASTNode *expr);
 ASTNode* create_if_node(ASTNode *condition, StatementsNode *if_block, StatementsNode *else_block);
+ASTNode* create_while_node(ASTNode *condition, StatementsNode *body);
+ASTNode* create_for_node(ASTNode *initializer, ASTNode *condition, ASTNode *update, StatementsNode *body);
 StatementsNode* create_statements_node();
 void add_statement(StatementsNode *statements, ASTNode *statement);
 void free_ast(ASTNode *node);
 void print_ast(ASTNode *node, int indent);
 
 #endif // AST_H
-

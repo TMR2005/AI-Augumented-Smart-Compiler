@@ -59,6 +59,25 @@ ASTNode* create_if_node(ASTNode *condition, StatementsNode *if_block, Statements
     return (ASTNode*)node;
 }
 
+ASTNode* create_while_node(ASTNode *condition, StatementsNode *body)
+{
+    WhileNode *node = (WhileNode*) malloc(sizeof(WhileNode));
+    node->node.type = NODE_WHILE;
+    node->condition = condition;
+    node->body = body;
+    return (ASTNode *) node;
+}
+
+ASTNode* create_for_node(ASTNode *initializer, ASTNode *condition, ASTNode *update, StatementsNode *body) {
+    ForNode *node = (ForNode*) malloc(sizeof(ForNode));
+    node->node.type = NODE_FOR;
+    node->initializer = initializer;
+    node->condition = condition;
+    node->update = update;
+    node->body = body;
+    return (ASTNode*)node;
+}
+
 StatementsNode* create_statements_node() {
     StatementsNode *node = (StatementsNode*) malloc(sizeof(StatementsNode));
     node->node.type = NODE_STATEMENTS;
@@ -117,6 +136,19 @@ void free_ast(ASTNode *node) {
                 free_ast((ASTNode*)((IfNode*)node)->else_block);
             }
             break;
+        
+        case NODE_WHILE:
+            free_ast(((WhileNode*)node)->condition);
+            free_ast((ASTNode*)((WhileNode*)node)->body);
+            break;
+        
+        case NODE_FOR:
+            free_ast(((ForNode*)node)->initializer);
+            free_ast(((ForNode*)node)->condition);
+            free_ast(((ForNode*)node)->update);
+            free_ast((ASTNode*)((ForNode*)node)->body);
+            break;
+        
         case NODE_BINOP:
             free_ast(((BinOpNode*)node)->left);
             free_ast(((BinOpNode*)node)->right);
@@ -191,6 +223,24 @@ void print_ast(ASTNode *node, int indent) {
                 print_ast((ASTNode*)((IfNode*)node)->else_block, indent + 2);
             }
             break;
+        case NODE_WHILE:
+            printf("WHILE\n");
+            print_indent(indent + 1); printf("CONDITION:\n");
+            print_ast(((WhileNode*)node)->condition, indent + 2);
+            print_indent(indent + 1); printf("BODY:\n");
+            print_ast((ASTNode*)((WhileNode*)node)->body, indent + 2);
+            break;
+        case NODE_FOR:
+            printf("FOR\n");
+            print_indent(indent + 1); printf("INIT:\n");
+            print_ast(((ForNode*)node)->initializer, indent + 2);
+            print_indent(indent + 1); printf("CONDITION:\n");
+            print_ast(((ForNode*)node)->condition, indent + 2);
+            print_indent(indent + 1); printf("UPDATE:\n");
+            print_ast(((ForNode*)node)->update, indent + 2);
+            print_indent(indent + 1); printf("BODY:\n");
+            print_ast((ASTNode*)((ForNode*)node)->body, indent + 2);
+            break;
         case NODE_BINOP:
             printf("BINOP: %c\n", ((BinOpNode*)node)->op);
             print_ast(((BinOpNode*)node)->left, indent + 1);
@@ -207,4 +257,3 @@ void print_ast(ASTNode *node, int indent) {
             break;
     }
 }
-

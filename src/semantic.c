@@ -2,9 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include "semantic.h"
+#include "ast.h" 
 
 // --- Private Helper Function for Traversal ---
-// We declare it here because it's only used within this file.
 static int traverse_and_analyze(ASTNode *node, SymbolTable *table);
 
 
@@ -33,6 +33,12 @@ void free_symbol_table(SymbolTable *table) {
 }
 
 int add_symbol(SymbolTable *table, const char *name) {
+    // Add a check to prevent empty strings from being added or looked up
+    if (name == NULL || name[0] == '\0') {
+         fprintf(stderr, "Semantic Error: Parser created a node with an empty name.\n");
+         return 1; // This is a failure
+    }
+
     // Check for redeclaration first
     if (lookup_symbol(table, name) != NULL) {
         fprintf(stderr, "Semantic Error: Variable '%s' has already been declared.\n", name);
@@ -55,6 +61,10 @@ int add_symbol(SymbolTable *table, const char *name) {
 }
 
 Symbol* lookup_symbol(SymbolTable *table, const char *name) {
+    if (name == NULL || name[0] == '\0') {
+        return NULL; // Don't try to look up an empty string
+    }
+    
     Symbol *current = table->head;
     while (current != NULL) {
         if (strcmp(current->name, name) == 0) {
@@ -108,7 +118,6 @@ static int traverse_and_analyze(ASTNode *node, SymbolTable *table) {
         case NODE_DECLARATION: {
             DeclarationNode *decl = (DeclarationNode*) node;
             errors += add_symbol(table, decl->name);
-            // Also analyze the initializer expression, if it exists
             if (decl->init_expr) {
                 errors += traverse_and_analyze(decl->init_expr, table);
             }
@@ -126,12 +135,10 @@ static int traverse_and_analyze(ASTNode *node, SymbolTable *table) {
         // --- Rules that just traverse deeper into the tree ---
         case NODE_ASSIGN: {
             AssignNode *assign = (AssignNode*) node;
-            // First, check if the variable being assigned to exists
             if (lookup_symbol(table, assign->name) == NULL) {
                  fprintf(stderr, "Semantic Error: Variable '%s' is not declared.\n", assign->name);
                  errors++;
             }
-            // Then, analyze the expression on the right-hand side
             errors += traverse_and_analyze(assign->expr, table);
             break;
         }
@@ -156,6 +163,32 @@ static int traverse_and_analyze(ASTNode *node, SymbolTable *table) {
             break;
         }
 
+        // *** THIS IS THE FIX for the -Wswitch warning ***
+        case NODE_WHILE: {
+            WhileNode *while_node = (WhileNode*) node;
+            errors += traverse_and_analyze(while_node->condition, table);
+            errors += traverse_and_analyze((ASTNode*)while_node->body, table);
+            break;
+        }
+        case NODE_FOR: {
+            ForNode *for_node = (ForNode*) node;
+            
+            if (for_node->initializer) {
+                errors += traverse_and_analyze(for_node->initializer, table);
+            }
+            if (for_node->condition) {
+                errors += traverse_and_analyze(for_node->condition, table);
+            }
+            if (for_node->update) {
+                errors += traverse_and_analyze(for_node->update, table);
+            }
+            if (for_node->body) {
+                errors += traverse_and_analyze((ASTNode*)for_node->body, table);
+            }
+            break;
+        }
+        // *** END OF FIX ***
+        
         // Simple nodes with no children to traverse
         case NODE_NUMBER:
             break;
