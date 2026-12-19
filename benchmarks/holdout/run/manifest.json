@@ -1,0 +1,237 @@
+{
+  "hashes": {
+    "benchmarks/holdout/PLAN.md": "26602d868060b57e92f95b3861e4baac85c67c976da64edda1fbf8fe4f06fe45",
+    "benchmarks/holdout/programs/delay_line.mc": "7405f75f7a03f948ad8e11cdd0c3d9eceb4c0ddf81e6d1d751881cb0aeb028f6",
+    "benchmarks/holdout/programs/digits.mc": "a9121030b13f61ee2a49677a295c6f819921d75c49d04bd9284bb55ba1c9fe7b",
+    "benchmarks/holdout/programs/distances.mc": "01a40d0d5477b09773f876fdf14777b0aadff49ab1678777d7739cb9697d8ae5",
+    "benchmarks/holdout/programs/euclid.mc": "030e6c1703a6dc3767f095a05755b7a0b5b26878f715de0926dd379472215cc7",
+    "benchmarks/holdout/programs/interpolation.mc": "5b413f5c05072627bc6018da9534ce40e9b74ebc603d0b975e0cb9a8acf0eec3",
+    "benchmarks/holdout/programs/inventory.mc": "4bba58fe9f2007747fcabaeb27ee65e8865c1d339fa7b19cdbbb75721ca17009",
+    "benchmarks/holdout/programs/matrix.mc": "ee5253e82c6e19ca57ee8611d4927f368616e2e1f28dfd08160b304042369987",
+    "benchmarks/holdout/programs/moments.mc": "3e6338c0b5ffe1f2a4de8e84bfccc4d1803e89318fbc5aa0ab6c7df2f8f8137d",
+    "benchmarks/holdout/programs/polynomial.mc": "2e7f9a627d275d50917915c9d659a7dfed5ef8ec625e6ddb2c126e41ec6564d5",
+    "benchmarks/holdout/programs/stencil.mc": "7283f90dc39a5ea2ed5aff523574ade2ed2c17c920c7a5252b34ddbc7d886f40",
+    "benchmarks/holdout/programs/thermostat.mc": "99c6dd99ca9be835cbdee80071a605dced5cafb28f251c1f5514c3ff58429524",
+    "benchmarks/holdout/programs/triangle.mc": "554dbc94295496c643264408b94036f77b3aceb22d4bbca043d6719b9a14fc4f",
+    "benchmarks/holdout/study.py": "d0f79c7281572385cc8ab7904d3a7c2afc528d1fcba123a281a9f126e1fe9cdb",
+    "benchmarks/run.py": "406a814750e1504db6b295668e5c8839027a0a8d7ef65ea78431b1564cd560e8",
+    "examples/Mars4_5.jar": "ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096",
+    "llm/gemini_prompt.py": "0e3b5880d9d9c68df5e54d5360256bb5b08571e3550490720205c1c2a84b98ca",
+    "llm/verifier.py": "9af5ce0bed08f67e80aa1387117c4becf2cf82c8b3f2bc8342fc1d6f83921c57",
+    "src/ast.c": "71629a5f0c12232649ac275c41b393e4bb4c87284eb948a26a852e4ec0202a5e",
+    "src/ast.h": "2027eafe84ecae282c9933fbfe095133a3f8661056f0371eb3057632e6fe1102",
+    "src/codegen.c": "66f725ffc57f305a00b8e2f09c045bd98dec7178c37b0a60cded01865272096b",
+    "src/codegen.h": "041bf3236bf87e40b4e532db257b885fe2e1badf4cc7d944dc390d0c654f4a39",
+    "src/ir_gen.c": "8126a7ed379c1ba19999a7d1c25db2a6757f2161e06906902b95ce0e3ae852bb",
+    "src/ir_gen.h": "cb44cc81618d1da0c2159be879251b3d0e252e5a33553d45fa6acbb717eaa004",
+    "src/llm_helper.c": "9f15f33214fee0469849f5ba6edbfbf6af7888673e136623660162f91ff63159",
+    "src/llm_helper.h": "e4463da85b2d07b3ca8d286f7ecccfda0716e1a1b34e7c9a1b7a36a4b054179a",
+    "src/main.c": "2d6b529a84c655b0ce3c9a8e552c8beec75fc3ce7e8547222344bde3daf8ce06",
+    "src/minic.l": "abe5854ea5ea3231f00551a5428998cf77d9bcd537e2d23ba478b7698203028c",
+    "src/minic.y": "336956ee2a2d52ac5cc9c35678ad712f2453b28586827f9e354598bebeb22480",
+    "src/optimizer.c": "e3f70c2179448c4a2ddeb7ba19bf49bb4e18e9b613a1b0d7da0752f0bb57f8d4",
+    "src/optimizer.h": "9e06118cf9632b113b2313772d9d81ed584d7762d7470a4028d376481b957c2c",
+    "src/pressure_analyzer.c": "72ccb2fa084e02114d1b15300b18ddd33cd39d2fc08f07ff9e21db58325f5d1a",
+    "src/pressure_analyzer.h": "9eac9b14bda92ce8d80afd469d8412df83502b75d163e13113dbbe810c627d72",
+    "src/semantic.c": "3a567c7d3ba2a1df2eca2a842eaf1dbe761a03453fc2fe58fa92c5e73ba2a9f7",
+    "src/semantic.h": "e3e2d02f8d2dc986c6820158564115aa2ce5e3f70823f4b68c04af8cad6ea3bd",
+    "src/tac_serializer.c": "d1e252d6381aa022e40f3f8eac181a28e41a2ba590f0196b848785a698df8561",
+    "src/tac_serializer.h": "4fac5e7a6ebb52d53d0321053c3dd1ad1f1509a7daf952ac8f6d6ed426a4630c",
+    "tests/backend.c": "e420240661092af565f33f73ff9497212a3da6bf244df4313532e68fb3c59fb4"
+  },
+  "references": {
+    "delay_line": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 554,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "160 728",
+        "peak": 11,
+        "program": "delay_line",
+        "reloads": 6,
+        "slots": 3,
+        "static_mips": 78,
+        "stores": 6
+      },
+      "tac": "a = 0\nb = 0\nc = 0\nd = 0\ne = 0\nf = 0\ng = 0\nh = 0\ni = 0\nn = 0\nL0:\nt0 = n < 15\nIFZ t0 GOTO L1\ni = h\nh = g\ng = f\nf = e\ne = d\nd = c\nc = b\nb = a\nt1 = n * n\na = t1\nt2 = n + 1\nn = t2\nGOTO L0\nL1:\nt3 = a - i\nPRINT t3\nt4 = b + c\nt5 = t4 + d\nt6 = t5 + e\nt7 = t6 + f\nt8 = t7 + g\nt9 = t8 + h\nPRINT t9\n"
+    },
+    "digits": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 129,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "93807 27",
+        "peak": 5,
+        "program": "digits",
+        "reloads": 0,
+        "slots": 0,
+        "static_mips": 40,
+        "stores": 0
+      },
+      "tac": "value = 70839\nreverse = 0\nchecksum = 0\nL0:\nt0 = value > 0\nIFZ t0 GOTO L1\nt1 = value / 10\nrest = t1\nt2 = t1 * 10\nt3 = value - t2\ndigit = t3\nt4 = reverse * 10\nt5 = t4 + t3\nreverse = t5\nt6 = checksum + t3\nchecksum = t6\nvalue = t1\nGOTO L0\nL1:\nPRINT reverse\nPRINT checksum\n"
+    },
+    "distances": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 717,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "1",
+        "peak": 10,
+        "program": "distances",
+        "reloads": 12,
+        "slots": 3,
+        "static_mips": 120,
+        "stores": 8
+      },
+      "tac": "row = 1\nbest = 9999\nL0:\nt0 = row < 8\nIFZ t0 GOTO L1\nt1 = row * 3\nx = t1\nt2 = 20 - row\ny = t2\nt3 = t1 - 5\nax = t3\nt4 = t2 - 8\nay = t4\nt5 = t1 - 10\nbx = t5\nt6 = t2 - 17\nby = t6\nt7 = t1 - 15\ncx = t7\nt8 = t2 - 13\ncy = t8\nt9 = t1 - 20\ndx = t9\nt10 = t2 - 9\ndy = t10\nt11 = t3 * t3\nt12 = t4 * t4\nt13 = t11 + t12\na = t13\nt14 = t5 * t5\nt15 = t6 * t6\nt16 = t14 + t15\nb = t16\nt17 = t7 * t7\nt18 = t8 * t8\nt19 = t17 + t18\nc = t19\nt20 = t9 * t9\nt21 = t10 * t10\nt22 = t20 + t21\nd = t22\nt23 = t13 < best\nIFZ t23 GOTO L2\nbest = t13\nGOTO L3\nL2:\nL3:\nt24 = b < best\nIFZ t24 GOTO L4\nbest = b\nGOTO L5\nL4:\nL5:\nt25 = c < best\nIFZ t25 GOTO L6\nbest = c\nGOTO L7\nL6:\nL7:\nt26 = d < best\nIFZ t26 GOTO L8\nbest = d\nGOTO L9\nL8:\nL9:\nt27 = row + 1\nrow = t27\nGOTO L0\nL1:\nPRINT best\n"
+    },
+    "euclid": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 85,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "21",
+        "peak": 3,
+        "program": "euclid",
+        "reloads": 0,
+        "slots": 0,
+        "static_mips": 34,
+        "stores": 0
+      },
+      "tac": "a = 252\nb = 105\nL0:\nt0 = a > 0\nIFZ t0 GOTO L1\nt1 = a > b\nIFZ t1 GOTO L2\nt2 = a - b\na = t2\nGOTO L3\nL2:\nt3 = b > a\nIFZ t3 GOTO L4\nt4 = b - a\nb = t4\nGOTO L5\nL4:\na = 0\nL5:\nL3:\nGOTO L0\nL1:\nPRINT b\n"
+    },
+    "interpolation": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 925,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "9532",
+        "peak": 10,
+        "program": "interpolation",
+        "reloads": 11,
+        "slots": 3,
+        "static_mips": 96,
+        "stores": 5
+      },
+      "tac": "step = 0\ntotal = 0\nL0:\nt0 = step < 9\nIFZ t0 GOTO L1\nt1 = 8 - step\nleft = t1\nt2 = t1 * 12\na = t2\nt3 = step * 20\nb = t3\nt4 = t1 * 33\nc = t4\nt5 = step * 10\nd = t5\nt6 = t1 * 42\ne = t6\nt7 = step * 26\nf = t7\nt8 = t1 * 4\ng = t8\nt9 = step * 28\nh = t9\nt10 = t2 + t3\nt11 = t10 / 8\nred = t11\nt12 = t4 + t5\nt13 = t12 / 8\ngreen = t13\nt14 = t6 + t7\nt15 = t14 / 8\nblue = t15\nt16 = t8 + t9\nt17 = t16 / 8\nalpha = t17\nt18 = t11 + t13\nt19 = t18 + t15\nt20 = t19 * t17\nt21 = total + t20\ntotal = t21\nt22 = step + 1\nstep = t22\nGOTO L0\nL1:\nPRINT total\n"
+    },
+    "inventory": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 892,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "1807 14 35 6",
+        "peak": 12,
+        "program": "inventory",
+        "reloads": 13,
+        "slots": 4,
+        "static_mips": 131,
+        "stores": 9
+      },
+      "tac": "stock = 35\nday = 0\nlost = 0\nsold = 0\nshipped = 0\ncost = 0\nrevenue = 0\norders = 0\nL0:\nt0 = day < 12\nIFZ t0 GOTO L1\nt1 = 2 * day\nt2 = t1 + 1\ndemand = t2\nt3 = 30 - day\nprice = t3\nt4 = stock < t2\nIFZ t4 GOTO L2\nt5 = lost + t2\nt6 = t5 - stock\nlost = t6\ndemand = stock\nGOTO L3\nL2:\nL3:\nt7 = sold + demand\nsold = t7\nt8 = demand * price\nt9 = revenue + t8\nrevenue = t9\nt10 = stock - demand\nstock = t10\nt11 = t10 < 8\nIFZ t11 GOTO L4\nt12 = t10 + 19\nstock = t12\nt13 = shipped + 19\nshipped = t13\nt14 = cost + 190\ncost = t14\nt15 = orders + 1\norders = t15\nGOTO L5\nL4:\nL5:\nt16 = day + 1\nday = t16\nGOTO L0\nL1:\nt17 = revenue - cost\nPRINT t17\nPRINT lost\nt18 = stock + sold\nt19 = t18 - shipped\nPRINT t19\nPRINT orders\n"
+    },
+    "matrix": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 131,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "668 644 489 477",
+        "peak": 10,
+        "program": "matrix",
+        "reloads": 8,
+        "slots": 3,
+        "static_mips": 100,
+        "stores": 3
+      },
+      "tac": "s = 2\nL0:\nt0 = s < 9\nIFZ t0 GOTO L1\nt1 = s * 2\ns = t1\nGOTO L0\nL1:\nt2 = s - 5\na = t2\nt3 = s + 4\nb = t3\nt4 = s / 2\nc = t4\nt5 = s - 1\nd = t5\nt6 = s * 3\ne = t6\nt7 = s + 8\nf = t7\nt8 = s - 9\ng = t8\nt9 = s + 3\nh = t9\nt10 = t2 * t6\np = t10\nt11 = t3 * t8\nq = t11\nt12 = t2 * t7\nr = t12\nt13 = t3 * t9\nu = t13\nt14 = t4 * t6\nv = t14\nt15 = t5 * t8\nw = t15\nt16 = t4 * t7\nx = t16\nt17 = t5 * t9\ny = t17\nt18 = t10 + t11\nPRINT t18\nt19 = t12 + t13\nPRINT t19\nt20 = t14 + t15\nPRINT t20\nt21 = t16 + t17\nPRINT t21\n"
+    },
+    "moments": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 875,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "29040 979 37037 38016",
+        "peak": 12,
+        "program": "moments",
+        "reloads": 13,
+        "slots": 5,
+        "static_mips": 117,
+        "stores": 10
+      },
+      "tac": "n = 1\nsx = 0\nsy = 0\nxx = 0\nyy = 0\nxy = 0\ntotal = 0\nL0:\nt0 = n < 12\nIFZ t0 GOTO L1\nt1 = n * 2\nt2 = t1 - 5\nx = t2\nt3 = n * n\nt4 = t3 - 3\ny = t4\nt5 = t2 * t2\ndx = t5\nt6 = t4 * t4\ndy = t6\nt7 = t2 * t4\ncross = t7\nt8 = sx + t2\nsx = t8\nt9 = sy + t4\nsy = t9\nt10 = xx + t5\nxx = t10\nt11 = yy + t6\nyy = t11\nt12 = xy + t7\nxy = t12\nt13 = total + t5\nt14 = t13 + t6\ntotal = t14\nt15 = n + 1\nn = t15\nGOTO L0\nL1:\nt16 = 11 * xy\nt17 = sx * sy\nt18 = t16 - t17\nPRINT t18\nPRINT xx\nPRINT yy\nPRINT total\n"
+    },
+    "polynomial": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 340,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "0 -410 -35430 -740172",
+        "peak": 10,
+        "program": "polynomial",
+        "reloads": 12,
+        "slots": 2,
+        "static_mips": 74,
+        "stores": 3
+      },
+      "tac": "x = 1\nL0:\nt0 = x < 5\nIFZ t0 GOTO L1\nt1 = x * x\nsquare = t1\nt2 = x * t1\ncube = t2\nt3 = t1 * t1\nfourth = t3\nt4 = t2 * t1\nfifth = t4\nt5 = t2 * t2\nsixth = t5\nt6 = t3 * t2\nseventh = t6\nt7 = t3 * t3\neighth = t7\nt8 = t4 * t3\nninth = t8\nt9 = t4 * t4\nt10 = x - t2\nt11 = t10 + t4\nt12 = t11 - t6\nt13 = t12 + t8\nodd = t13\nt14 = t1 - t3\nt15 = t14 + t5\nt16 = t15 - t7\nt17 = t16 + t9\neven = t17\nt18 = t13 - t17\nPRINT t18\nt19 = x + 1\nx = t19\nGOTO L0\nL1:\n"
+    },
+    "stencil": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 456,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "3 4 3",
+        "peak": 10,
+        "program": "stencil",
+        "reloads": 7,
+        "slots": 3,
+        "static_mips": 99,
+        "stores": 5
+      },
+      "tac": "a = 3\nb = 7\nc = 5\nd = 1\ne = 4\nf = 8\ng = 2\nh = 6\nn = 0\nL0:\nt0 = n < 5\nIFZ t0 GOTO L1\nt1 = a + b\nab = t1\nt2 = b + c\nbc = t2\nt3 = c + d\ncd = t3\nt4 = d + e\nde = t4\nt5 = e + f\nef = t5\nt6 = f + g\nfg = t6\nt7 = g + h\ngh = t7\nt8 = h + a\nha = t8\nt9 = t1 / 2\na = t9\nt10 = t2 / 2\nb = t10\nt11 = t3 / 2\nc = t11\nt12 = t4 / 2\nd = t12\nt13 = t5 / 2\ne = t13\nt14 = t6 / 2\nf = t14\nt15 = t7 / 2\ng = t15\nt16 = t8 / 2\nh = t16\nt17 = n + 1\nn = t17\nGOTO L0\nL1:\nPRINT a\nPRINT d\nPRINT h\n"
+    },
+    "thermostat": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 303,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "20 0",
+        "peak": 4,
+        "program": "thermostat",
+        "reloads": 0,
+        "slots": 0,
+        "static_mips": 55,
+        "stores": 0
+      },
+      "tac": "heat = 18\non = 1\ncycles = 0\nL0:\nt0 = cycles < 14\nIFZ t0 GOTO L1\nt1 = heat > 25\nIFZ t1 GOTO L2\non = 0\nGOTO L3\nL2:\nL3:\nt2 = heat < 19\nIFZ t2 GOTO L4\non = 1\nGOTO L5\nL4:\nL5:\nIFZ on GOTO L6\nt3 = heat + 3\nheat = t3\nGOTO L7\nL6:\nt4 = heat - 2\nheat = t4\nL7:\nt5 = cycles + 1\ncycles = t5\nGOTO L0\nL1:\nPRINT heat\nPRINT on\n"
+    },
+    "triangle": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 327,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "0 2 11 35 85 175",
+        "peak": 4,
+        "program": "triangle",
+        "reloads": 0,
+        "slots": 0,
+        "static_mips": 34,
+        "stores": 0
+      },
+      "tac": "row = 1\ncount = 0\nL0:\nt0 = row < 7\nIFZ t0 GOTO L1\ncol = 0\nL2:\nt1 = col < row\nIFZ t1 GOTO L3\nt2 = row * col\nt3 = count + t2\ncount = t3\nt4 = col + 1\ncol = t4\nGOTO L2\nL3:\nPRINT count\nt5 = row + 1\nrow = t5\nGOTO L0\nL1:\n"
+    }
+  },
+  "repeats": 3
+}

@@ -8,3 +8,6 @@ sentencepiece>=0.1.99
 protobuf>=3.20.0
 tqdm>=4.65.0
 numpy>=1.24.0
+z3-solver>=4.13,<5
+pycparser==3.00
+Flask>=3,<4

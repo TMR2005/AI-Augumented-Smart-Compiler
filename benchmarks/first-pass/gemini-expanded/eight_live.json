@@ -1,0 +1,4 @@
+{
+  "baseline": "x = 0\nL0:\nt0 = x < 2\nIFZ t0 GOTO L1\nt1 = x + 1\nx = t1\nGOTO L0\nL1:\nt2 = x + 1\na = t2\nt3 = x + 2\nb = t3\nt4 = x + 3\nc = t4\nt5 = x + 4\nd = t5\nt6 = x + 5\ne = t6\nt7 = x + 6\nf = t7\nt8 = x + 7\ng = t8\nt9 = x + 8\nh = t9\nt10 = t2 + t3\nt11 = t4 + t5\nt12 = t10 * t11\nt13 = t6 + t7\nt14 = t8 + t9\nt15 = t13 * t14\nt16 = t12 + t15\nPRINT t16\n",
+  "candidate": "x = 0\nL0:\nt0 = x < 2\nIFZ t0 GOTO L1\nt1 = x + 1\nx = t1\nGOTO L0\nL1:\nt2 = x + 1\na = t2\nt3 = x + 2\nb = t3\nt4 = x + 3\nc = t4\nt5 = x + 4\nd = t5\nt6 = x + 5\ne = t6\nt7 = x + 6\nf = t7\nt8 = x + 7\ng = t8\nt9 = x + 8\nh = t9\nt10 = t2 + t3\nt11 = t4 + t5\nt12 = t10 * t11\nt13 = t6 + t7\nt14 = t8 + t9\nt15 = t13 * t14\nt16 = t12 + t15\nPRINT t16"
+}

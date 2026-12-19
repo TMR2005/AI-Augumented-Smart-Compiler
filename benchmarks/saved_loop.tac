@@ -1,0 +1,63 @@
+v1 = 1
+v2 = 2
+v3 = 3
+v4 = 4
+v5 = 5
+v6 = 6
+v7 = 7
+v8 = 8
+v9 = 9
+y = 0
+L0:
+t0 = y < 2
+IFZ t0 GOTO L1
+t1 = v1 + 1
+v1 = t1
+t1 = v2 + v1
+v2 = t1
+t1 = v3 + v2
+v3 = t1
+t1 = v4 + v3
+v4 = t1
+t1 = v5 + v4
+v5 = t1
+t1 = v6 + v5
+v6 = t1
+t1 = v7 + v6
+v7 = t1
+t1 = v8 + v7
+v8 = t1
+t1 = v9 + v8
+v9 = t1
+t1 = y + 1
+y = t1
+GOTO L0
+L1:
+t1 = v1 + v2
+r1 = t1
+t2 = v3 + v4
+r2 = t2
+t1 = t1 + t2
+t2 = v5 + v6
+r3 = t2
+t1 = t1 + t2
+t2 = v7 + v8
+r4 = t2
+t1 = t1 + t2
+t2 = v9 + v1
+r5 = t2
+t1 = t1 + t2
+t2 = v2 + v3
+r6 = t2
+t1 = t1 + t2
+t2 = v4 + v5
+r7 = t2
+t1 = t1 + t2
+t2 = v6 + v7
+r8 = t2
+t1 = t1 + t2
+t2 = v8 + v9
+r9 = t2
+t1 = t1 + t2
+final_sum = t1
+PRINT t1

@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "ARUma7LHFIuLqfkP3Nf0qQ8",
+  "finish": "STOP",
+  "candidate": "heat = 18\non = 1\ncycles = 0\nL0:\nt0 = cycles < 14\nIFZ t0 GOTO L1\nt1 = heat > 25\nIFZ t1 GOTO L2\non = 0\nGOTO L3\nL2:\nL3:\nt2 = heat < 19\nIFZ t2 GOTO L4\non = 1\nGOTO L5\nL4:\nL5:\nIFZ on GOTO L6\nheat = heat + 3\nGOTO L7\nL6:\nheat = heat - 2\nL7:\ncycles = cycles + 1\nGOTO L0\nL1:\nPRINT heat\nPRINT on"
+}

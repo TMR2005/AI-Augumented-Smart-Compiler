@@ -1,0 +1,865 @@
+program,repeat,registers,arm,selected,gate,verified,verification,peak,slots,stores,reloads,static_mips,output,executed_mips
+delay_line,1,4,traditional,traditional,baseline,False,unsupported TAC,11,7,14,14,102,160 728,874
+delay_line,1,4,schedule,traditional,tie,False,unsupported TAC,11,7,14,14,102,160 728,874
+delay_line,1,4,verified_only,traditional,verification_failed,False,unsupported TAC,11,7,14,14,102,160 728,874
+delay_line,1,4,ai,traditional,verification_failed,False,unsupported TAC,11,7,14,14,102,160 728,874
+delay_line,1,4,compare,traditional,verification_failed,False,unsupported TAC,11,7,14,14,102,160 728,874
+delay_line,1,4,hybrid,traditional,verification_failed,False,unsupported TAC,11,7,14,14,102,160 728,874
+delay_line,1,8,traditional,traditional,baseline,False,unsupported TAC,11,3,6,6,78,160 728,554
+delay_line,1,8,schedule,traditional,tie,False,unsupported TAC,11,3,6,6,78,160 728,554
+delay_line,1,8,verified_only,traditional,verification_failed,False,unsupported TAC,11,3,6,6,78,160 728,554
+delay_line,1,8,ai,traditional,verification_failed,False,unsupported TAC,11,3,6,6,78,160 728,554
+delay_line,1,8,compare,traditional,verification_failed,False,unsupported TAC,11,3,6,6,78,160 728,554
+delay_line,1,8,hybrid,traditional,verification_failed,False,unsupported TAC,11,3,6,6,78,160 728,554
+delay_line,1,12,traditional,traditional,baseline,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,12,schedule,traditional,tie,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,12,verified_only,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,12,ai,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,12,compare,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,12,hybrid,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,16,traditional,traditional,baseline,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,16,schedule,traditional,tie,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,16,verified_only,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,16,ai,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,16,compare,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,1,16,hybrid,traditional,verification_failed,False,unsupported TAC,11,0,0,0,60,160 728,314
+delay_line,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,2,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,7,14,14,100,160 728,844
+delay_line,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),11,7,14,14,100,160 728,844
+delay_line,2,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),11,7,14,14,100,160 728,844
+delay_line,2,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),11,7,14,14,100,160 728,844
+delay_line,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,2,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,3,6,6,76,160 728,524
+delay_line,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),11,3,6,6,76,160 728,524
+delay_line,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),11,3,6,6,76,160 728,524
+delay_line,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),11,3,6,6,76,160 728,524
+delay_line,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,2,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,2,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,2,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,2,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,2,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,2,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,58,160 728,284
+delay_line,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,3,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,3,4,ai,traditional,tie,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,3,4,compare,traditional,tie,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,3,4,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),11,7,14,14,102,160 728,874
+delay_line,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,3,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,3,8,ai,traditional,tie,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,3,8,compare,traditional,tie,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,3,8,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),11,3,6,6,78,160 728,554
+delay_line,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,12,ai,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,12,compare,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,12,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,16,ai,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,16,compare,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+delay_line,3,16,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),11,0,0,0,60,160 728,314
+digits,1,4,traditional,traditional,baseline,False,unsupported TAC,5,1,2,2,46,93807 27,159
+digits,1,4,schedule,traditional,tie,False,unsupported TAC,5,1,2,2,46,93807 27,159
+digits,1,4,verified_only,traditional,verification_failed,False,unsupported TAC,5,1,2,2,46,93807 27,159
+digits,1,4,ai,traditional,verification_failed,False,unsupported TAC,5,1,2,2,46,93807 27,159
+digits,1,4,compare,traditional,verification_failed,False,unsupported TAC,5,1,2,2,46,93807 27,159
+digits,1,4,hybrid,traditional,verification_failed,False,unsupported TAC,5,1,2,2,46,93807 27,159
+digits,1,8,traditional,traditional,baseline,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,8,schedule,scheduler,accept,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,8,verified_only,traditional,verification_failed,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,8,ai,traditional,verification_failed,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,8,compare,scheduler,verification_failed,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,8,hybrid,scheduler,verification_failed,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,12,traditional,traditional,baseline,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,12,schedule,scheduler,accept,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,12,verified_only,traditional,verification_failed,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,12,ai,traditional,verification_failed,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,12,compare,scheduler,verification_failed,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,12,hybrid,scheduler,verification_failed,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,16,traditional,traditional,baseline,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,16,schedule,scheduler,accept,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,16,verified_only,traditional,verification_failed,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,16,ai,traditional,verification_failed,False,unsupported TAC,5,0,0,0,40,93807 27,129
+digits,1,16,compare,scheduler,verification_failed,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,1,16,hybrid,scheduler,verification_failed,False,unsupported TAC,5,0,0,0,39,93807 27,124
+digits,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,2,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,1,2,3,44,93807 27,169
+digits,2,4,ai,traditional,reloads,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,2,4,compare,traditional,reloads,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,2,4,hybrid,traditional,reloads,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,0,0,0,40,93807 27,129
+digits,2,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,39,93807 27,124
+digits,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,0,0,0,40,93807 27,129
+digits,2,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,39,93807 27,124
+digits,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,0,0,0,40,93807 27,129
+digits,2,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,39,93807 27,124
+digits,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,2,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,3,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,1,2,3,44,93807 27,169
+digits,3,4,ai,traditional,reloads,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,3,4,compare,traditional,reloads,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,3,4,hybrid,traditional,reloads,True,CFG and bounded execution (1 input cases),5,1,2,2,46,93807 27,159
+digits,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,0,0,0,40,93807 27,129
+digits,3,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,39,93807 27,124
+digits,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,0,0,0,40,93807 27,129
+digits,3,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,39,93807 27,124
+digits,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),5,0,0,0,40,93807 27,129
+digits,3,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,39,93807 27,124
+digits,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+digits,3,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),5,0,0,0,36,93807 27,109
+distances,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,1,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,1,4,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,1,4,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,1,4,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,1,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,1,8,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,1,8,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,1,8,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,1,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,1,12,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,1,12,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,1,12,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,1,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,1,16,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,1,16,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,1,16,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,2,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,2,4,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,2,4,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,2,4,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,2,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,2,8,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,2,8,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,2,8,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,2,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,2,12,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,2,12,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,2,12,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,2,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,2,16,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,2,16,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,2,16,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,3,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,3,4,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,9,14,32,168,1,1217
+distances,3,4,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,3,4,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,5,10,18,137,1,874
+distances,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,3,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,3,8,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,3,8,12,120,1,717
+distances,3,8,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,3,8,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,1,2,4,99,1,550
+distances,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,3,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,3,12,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,3,12,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,3,12,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,3,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,3,16,ai,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,91,1,461
+distances,3,16,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+distances,3,16,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),8,0,0,0,89,1,447
+euclid,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,1,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,2,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,34,21,85
+euclid,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+euclid,3,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),3,0,0,0,32,21,80
+interpolation,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,8,10,21,121,9532,1285
+interpolation,1,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,7,9,19,116,9532,1213
+interpolation,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,6,8,13,89,9532,907
+interpolation,1,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,6,8,13,89,9532,907
+interpolation,1,4,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),9,7,9,19,116,9532,1213
+interpolation,1,4,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),9,5,7,12,86,9532,862
+interpolation,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,5,11,96,9532,925
+interpolation,1,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,2,4,9,91,9532,853
+interpolation,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,2,4,9,77,9532,727
+interpolation,1,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,4,9,77,9532,727
+interpolation,1,8,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),9,2,4,9,91,9532,853
+interpolation,1,8,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),9,1,2,7,71,9532,677
+interpolation,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,69,9532,591
+interpolation,1,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,55,9532,465
+interpolation,1,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,55,9532,465
+interpolation,1,12,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,1,12,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,55,9532,465
+interpolation,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,69,9532,591
+interpolation,1,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,55,9532,465
+interpolation,1,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,55,9532,465
+interpolation,1,16,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,1,16,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,55,9532,465
+interpolation,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,8,10,21,121,9532,1285
+interpolation,2,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,7,9,19,116,9532,1213
+interpolation,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,3,5,10,81,9532,781
+interpolation,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,3,5,10,81,9532,781
+interpolation,2,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,3,5,10,81,9532,781
+interpolation,2,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,3,5,10,81,9532,781
+interpolation,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,5,11,96,9532,925
+interpolation,2,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,2,4,9,91,9532,853
+interpolation,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,69,9532,591
+interpolation,2,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,69,9532,591
+interpolation,2,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,2,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,0,0,0,56,9532,474
+interpolation,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,8,10,21,121,9532,1285
+interpolation,3,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,7,9,19,116,9532,1213
+interpolation,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,3,5,10,80,9532,772
+interpolation,3,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,3,5,10,80,9532,772
+interpolation,3,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,3,5,10,80,9532,772
+interpolation,3,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,3,5,10,80,9532,772
+interpolation,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,5,11,96,9532,925
+interpolation,3,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,2,4,9,91,9532,853
+interpolation,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,69,9532,591
+interpolation,3,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,69,9532,591
+interpolation,3,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),9,0,0,0,69,9532,591
+interpolation,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+interpolation,3,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),7,0,0,0,55,9532,465
+inventory,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,1,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,1,4,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,1,4,compare,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,1,4,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,1,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,1,8,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,1,8,compare,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,1,8,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,1,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,1,12,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,1,12,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,1,12,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,1,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,1,16,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,1,16,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,1,16,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,2,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,2,4,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,2,4,compare,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,2,4,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,2,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,2,8,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,2,8,compare,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,2,8,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,2,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,2,12,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,2,12,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,2,12,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,2,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,2,16,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,2,16,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,2,16,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,3,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,3,4,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,3,4,compare,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,3,4,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),12,8,17,21,155,1807 14 35 6,1062
+inventory,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,3,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,3,8,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,3,8,compare,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,3,8,hybrid,traditional,tie,True,CFG and bounded execution (1 input cases),12,4,9,13,131,1807 14 35 6,892
+inventory,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,3,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,3,12,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,3,12,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,3,12,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,3,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,3,16,ai,traditional,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,96,1807 14 35 6,492
+inventory,3,16,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+inventory,3,16,hybrid,scheduler,tie,True,CFG and bounded execution (1 input cases),12,0,0,0,95,1807 14 35 6,480
+matrix,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,11,12,35,163,668 644 489 477,249
+matrix,1,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,7,8,28,145,668 644 489 477,220
+matrix,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,3,8,100,668 644 489 477,131
+matrix,1,8,schedule,traditional,reloads,True,CFG and bounded execution (1 input cases),10,3,3,8,100,668 644 489 477,131
+matrix,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,1,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,12,ai,traditional,static_mips,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,1,12,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,1,12,hybrid,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,1,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,1,16,ai,traditional,static_mips,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,1,16,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,1,16,hybrid,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,11,12,35,163,668 644 489 477,249
+matrix,2,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,7,8,28,145,668 644 489 477,220
+matrix,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,3,8,100,668 644 489 477,131
+matrix,2,8,schedule,traditional,reloads,True,CFG and bounded execution (1 input cases),10,3,3,8,100,668 644 489 477,131
+matrix,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,2,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,12,ai,traditional,static_mips,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,2,12,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,2,12,hybrid,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,2,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,2,16,ai,traditional,static_mips,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,2,16,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,2,16,hybrid,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,11,12,35,163,668 644 489 477,249
+matrix,3,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,7,8,28,145,668 644 489 477,220
+matrix,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,3,8,100,668 644 489 477,131
+matrix,3,8,schedule,traditional,reloads,True,CFG and bounded execution (1 input cases),10,3,3,8,100,668 644 489 477,131
+matrix,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,3,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,12,ai,traditional,static_mips,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,3,12,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,3,12,hybrid,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,3,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,89,668 644 489 477,111
+matrix,3,16,ai,traditional,static_mips,True,CFG and bounded execution (1 input cases),10,0,0,0,81,668 644 489 477,101
+matrix,3,16,compare,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+matrix,3,16,hybrid,scheduler,static_mips,True,CFG and bounded execution (1 input cases),8,0,0,0,81,668 644 489 477,101
+moments,1,4,traditional,traditional,baseline,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,1,4,schedule,traditional,slots,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,1,4,verified_only,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,1,4,ai,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,1,4,compare,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,1,4,hybrid,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,1,8,traditional,traditional,baseline,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,1,8,schedule,scheduler,accept,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,1,8,verified_only,traditional,verification_failed,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,1,8,ai,traditional,verification_failed,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,1,8,compare,scheduler,verification_failed,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,1,8,hybrid,scheduler,verification_failed,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,1,12,traditional,traditional,baseline,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,1,12,schedule,scheduler,accept,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,1,12,verified_only,traditional,verification_failed,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,1,12,ai,traditional,verification_failed,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,1,12,compare,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,1,12,hybrid,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,1,16,traditional,traditional,baseline,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,1,16,schedule,scheduler,accept,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,1,16,verified_only,traditional,verification_failed,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,1,16,ai,traditional,verification_failed,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,1,16,compare,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,1,16,hybrid,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,2,4,traditional,traditional,baseline,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,2,4,schedule,traditional,slots,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,2,4,verified_only,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,2,4,ai,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,2,4,compare,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,2,4,hybrid,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,2,8,traditional,traditional,baseline,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,2,8,schedule,scheduler,accept,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,2,8,verified_only,traditional,verification_failed,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,2,8,ai,traditional,verification_failed,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,2,8,compare,scheduler,verification_failed,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,2,8,hybrid,scheduler,verification_failed,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,2,12,traditional,traditional,baseline,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,2,12,schedule,scheduler,accept,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,2,12,verified_only,traditional,verification_failed,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,2,12,ai,traditional,verification_failed,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,2,12,compare,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,2,12,hybrid,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,2,16,traditional,traditional,baseline,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,2,16,schedule,scheduler,accept,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,2,16,verified_only,traditional,verification_failed,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,2,16,ai,traditional,verification_failed,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,2,16,compare,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,2,16,hybrid,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,3,4,traditional,traditional,baseline,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,3,4,schedule,traditional,slots,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,3,4,verified_only,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,3,4,ai,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,3,4,compare,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,3,4,hybrid,traditional,verification_failed,False,unsupported TAC,12,9,16,27,151,29040 979 37037 38016,1369
+moments,3,8,traditional,traditional,baseline,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,3,8,schedule,scheduler,accept,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,3,8,verified_only,traditional,verification_failed,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,3,8,ai,traditional,verification_failed,False,unsupported TAC,12,5,10,13,117,29040 979 37037 38016,875
+moments,3,8,compare,scheduler,verification_failed,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,3,8,hybrid,scheduler,verification_failed,False,unsupported TAC,10,3,6,9,105,29040 979 37037 38016,755
+moments,3,12,traditional,traditional,baseline,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,3,12,schedule,scheduler,accept,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,3,12,verified_only,traditional,verification_failed,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,3,12,ai,traditional,verification_failed,False,unsupported TAC,12,1,2,5,93,29040 979 37037 38016,635
+moments,3,12,compare,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,3,12,hybrid,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,81,29040 979 37037 38016,443
+moments,3,16,traditional,traditional,baseline,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,3,16,schedule,scheduler,accept,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,3,16,verified_only,traditional,verification_failed,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,3,16,ai,traditional,verification_failed,False,unsupported TAC,12,0,0,0,81,29040 979 37037 38016,443
+moments,3,16,compare,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+moments,3,16,hybrid,scheduler,verification_failed,False,unsupported TAC,10,0,0,0,78,29040 979 37037 38016,410
+polynomial,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,6,7,27,108,0 -410 -35430 -740172,552
+polynomial,1,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,4,5,23,98,0 -410 -35430 -740172,488
+polynomial,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,6,7,22,87,0 -410 -35430 -740172,448
+polynomial,1,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,6,7,22,87,0 -410 -35430 -740172,448
+polynomial,1,4,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,4,5,23,98,0 -410 -35430 -740172,488
+polynomial,1,4,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,3,4,15,72,0 -410 -35430 -740172,348
+polynomial,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,2,3,12,74,0 -410 -35430 -740172,340
+polynomial,1,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,2,3,11,62,0 -410 -35430 -740172,288
+polynomial,1,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,3,11,62,0 -410 -35430 -740172,288
+polynomial,1,8,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,8,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,1,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,1,12,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,12,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,1,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,1,16,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,1,16,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,6,7,27,108,0 -410 -35430 -740172,552
+polynomial,2,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,4,5,23,98,0 -410 -35430 -740172,488
+polynomial,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,6,7,22,87,0 -410 -35430 -740172,448
+polynomial,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,6,7,22,87,0 -410 -35430 -740172,448
+polynomial,2,4,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,4,5,23,98,0 -410 -35430 -740172,488
+polynomial,2,4,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,3,4,15,72,0 -410 -35430 -740172,348
+polynomial,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,2,3,12,74,0 -410 -35430 -740172,340
+polynomial,2,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,2,3,11,62,0 -410 -35430 -740172,288
+polynomial,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,3,11,62,0 -410 -35430 -740172,288
+polynomial,2,8,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,8,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,2,12,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,12,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,2,16,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,2,16,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,37,0 -410 -35430 -740172,135
+polynomial,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,6,7,27,108,0 -410 -35430 -740172,552
+polynomial,3,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,4,5,23,98,0 -410 -35430 -740172,488
+polynomial,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,6,7,22,89,0 -410 -35430 -740172,456
+polynomial,3,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,6,7,22,89,0 -410 -35430 -740172,456
+polynomial,3,4,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,4,5,23,98,0 -410 -35430 -740172,488
+polynomial,3,4,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,3,4,15,72,0 -410 -35430 -740172,348
+polynomial,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,2,3,12,74,0 -410 -35430 -740172,340
+polynomial,3,8,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,2,3,11,63,0 -410 -35430 -740172,292
+polynomial,3,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,3,11,63,0 -410 -35430 -740172,292
+polynomial,3,8,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,8,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,38,0 -410 -35430 -740172,139
+polynomial,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,12,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,38,0 -410 -35430 -740172,139
+polynomial,3,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,38,0 -410 -35430 -740172,139
+polynomial,3,12,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,12,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,38,0 -410 -35430 -740172,139
+polynomial,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,16,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,38,0 -410 -35430 -740172,139
+polynomial,3,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,38,0 -410 -35430 -740172,139
+polynomial,3,16,compare,scheduler,peak,True,CFG and bounded execution (1 input cases),7,0,0,0,47,0 -410 -35430 -740172,175
+polynomial,3,16,hybrid,combined,accept,True,CFG and bounded execution (1 input cases),7,0,0,0,38,0 -410 -35430 -740172,139
+stencil,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,11,17,25,151,3 4 3,810
+stencil,1,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),10,11,17,24,149,3 4 3,807
+stencil,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,1,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,1,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,1,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,5,7,99,3 4 3,456
+stencil,1,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,3,5,7,99,3 4 3,456
+stencil,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,1,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,1,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,1,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,80,3 4 3,326
+stencil,1,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,80,3 4 3,326
+stencil,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,1,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,1,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,1,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,87,3 4 3,361
+stencil,1,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,87,3 4 3,361
+stencil,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,1,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,1,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,1,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,11,17,25,151,3 4 3,810
+stencil,2,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),10,11,17,24,149,3 4 3,807
+stencil,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,2,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,2,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,5,7,99,3 4 3,456
+stencil,2,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,3,5,7,99,3 4 3,456
+stencil,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,80,3 4 3,326
+stencil,2,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,80,3 4 3,326
+stencil,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,87,3 4 3,361
+stencil,2,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,87,3 4 3,361
+stencil,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,2,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,11,17,25,151,3 4 3,810
+stencil,3,4,schedule,scheduler,accept,True,CFG and bounded execution (1 input cases),10,11,17,24,149,3 4 3,807
+stencil,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,3,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,3,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,3,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,10,16,18,122,3 4 3,637
+stencil,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,3,5,7,99,3 4 3,456
+stencil,3,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,3,5,7,99,3 4 3,456
+stencil,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,3,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,3,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,3,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,2,4,5,84,3 4 3,366
+stencil,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,80,3 4 3,326
+stencil,3,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,80,3 4 3,326
+stencil,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),10,0,0,0,87,3 4 3,361
+stencil,3,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,87,3 4 3,361
+stencil,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+stencil,3,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),10,0,0,0,70,3 4 3,276
+thermostat,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,1,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,2,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,55,20 0,303
+thermostat,3,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+thermostat,3,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,52,20 0,275
+triangle,1,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,1,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,1,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,4,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,4,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,4,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,4,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,4,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,4,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,8,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,8,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,8,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,8,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,8,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,8,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,12,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,12,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,12,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,12,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,12,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,12,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,16,traditional,traditional,baseline,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,16,schedule,traditional,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,34,0 2 11 35 85 175,327
+triangle,2,16,verified_only,gemini,verified,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,16,ai,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,16,compare,gemini,accept,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,2,16,hybrid,gemini,tie,True,CFG and bounded execution (1 input cases),4,0,0,0,31,0 2 11 35 85 175,279
+triangle,3,4,traditional,traditional,baseline,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,4,schedule,traditional,tie,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,4,verified_only,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,4,ai,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,4,compare,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,4,hybrid,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,8,traditional,traditional,baseline,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,8,schedule,traditional,tie,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,8,verified_only,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,8,ai,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,8,compare,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,8,hybrid,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,12,traditional,traditional,baseline,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,12,schedule,traditional,tie,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,12,verified_only,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,12,ai,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,12,compare,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,12,hybrid,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,16,traditional,traditional,baseline,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,16,schedule,traditional,tie,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,16,verified_only,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,16,ai,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,16,compare,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327
+triangle,3,16,hybrid,traditional,verification_failed,False,PRINT sequence differs for {},4,0,0,0,34,0 2 11 35 85 175,327

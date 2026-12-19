@@ -1,0 +1,4 @@
+program,mode,peak,slots,stores,reloads,static_mips,executed_mips,output,correctness
+test,traditional,1,0,0,0,22,17,15,pass
+test,gemini-flash-latest,,,,,,,,rejected
+pressure_test,traditional,0,0,0,0,31,31,205,pass

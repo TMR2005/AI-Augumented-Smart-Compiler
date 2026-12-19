@@ -1,0 +1,4 @@
+{
+  "baseline": "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\ng = 7\nh = 8\ni = 9\nn = 0\nL0:\nt0 = n < 4\nIFZ t0 GOTO L1\nt1 = a + n\na = t1\nt2 = b + n\nb = t2\nt3 = c + n\nc = t3\nt4 = d + n\nd = t4\nt5 = e + n\ne = t5\nt6 = f + n\nf = t6\nt7 = g + n\ng = t7\nt8 = h + n\nh = t8\nt9 = i + n\ni = t9\nt10 = n + 1\nn = t10\nGOTO L0\nL1:\nt11 = a + b\nt12 = t11 + c\nt13 = t12 + d\nt14 = t13 + e\nt15 = t14 + f\nt16 = t15 + g\nt17 = t16 + h\nt18 = t17 + i\nPRINT t18\n",
+  "candidate": "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\ng = 7\nh = 8\ni = 9\nn = 0\nL0:\nt0 = n < 4\nIFZ t0 GOTO L1\na = a + n\nb = b + n\nc = c + n\nd = d + n\ne = e + n\nf = f + n\ng = g + n\nh = h + n\ni = i + n\nn = n + 1\nGOTO L0\nL1:\nt11 = a + b\nt12 = t11 + c\nt13 = t12 + d\nt14 = t13 + e\nt15 = t14 + f\nt16 = t15 + g\nt17 = t16 + h\nt18 = t17 + i\nPRINT t18"
+}

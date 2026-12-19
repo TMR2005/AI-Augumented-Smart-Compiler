@@ -1,0 +1,43 @@
+// Adapted PolyBench/C kernel. See ../upstream/LICENSE.txt
+int valpha = 2;
+int vbeta = 3;
+int vA_0_0 = 3;
+int vA_0_1 = 7;
+int vA_1_0 = 6;
+int vA_1_1 = 7;
+int vu1_0 = 6;
+int vu1_1 = 3;
+int vv1_0 = 7;
+int vv1_1 = 4;
+int vu2_0 = 7;
+int vu2_1 = 4;
+int vv2_0 = 1;
+int vv2_1 = 5;
+int vw_0 = 1;
+int vw_1 = 5;
+int vx_0 = 2;
+int vx_1 = 6;
+int vy_0 = 3;
+int vy_1 = 7;
+int vz_0 = 4;
+int vz_1 = 1;
+int pass = 0;
+while (pass < 2) {
+    vA_0_0 = ((vA_0_0 + (vu1_0 * vv1_0)) + (vu2_0 * vv2_0));
+    vA_0_1 = ((vA_0_1 + (vu1_0 * vv1_1)) + (vu2_0 * vv2_1));
+    vA_1_0 = ((vA_1_0 + (vu1_1 * vv1_0)) + (vu2_1 * vv2_0));
+    vA_1_1 = ((vA_1_1 + (vu1_1 * vv1_1)) + (vu2_1 * vv2_1));
+    vx_0 = (vx_0 + ((vbeta * vA_0_0) * vy_0));
+    vx_0 = (vx_0 + ((vbeta * vA_1_0) * vy_1));
+    vx_1 = (vx_1 + ((vbeta * vA_0_1) * vy_0));
+    vx_1 = (vx_1 + ((vbeta * vA_1_1) * vy_1));
+    vx_0 = (vx_0 + vz_0);
+    vx_1 = (vx_1 + vz_1);
+    vw_0 = (vw_0 + ((valpha * vA_0_0) * vx_0));
+    vw_0 = (vw_0 + ((valpha * vA_0_1) * vx_1));
+    vw_1 = (vw_1 + ((valpha * vA_1_0) * vx_0));
+    vw_1 = (vw_1 + ((valpha * vA_1_1) * vx_1));
+    pass = pass + 1;
+}
+print(vw_0);
+print(vw_1);

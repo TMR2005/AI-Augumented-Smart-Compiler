@@ -1,0 +1,145 @@
+program,repeat,variant,decision,correctness,output,peak,slots,stores,reloads,static_mips,executed_mips
+digits,1,traditional,baseline,pass,93807 27,5,0,0,0,40,129
+digits,1,candidate,verification,rejected,,,,,,,
+digits,1,normal,skipped,pass,93807 27,5,0,0,0,40,129
+digits,1,benchmark,fallback_verification,pass,93807 27,5,0,0,0,40,129
+interpolation,1,traditional,baseline,pass,9532,10,3,5,11,96,925
+interpolation,1,candidate,accept,pass,9532,10,2,4,9,77,727
+interpolation,1,normal,accepted,pass,9532,10,2,4,9,77,727
+interpolation,1,benchmark,accepted,pass,9532,10,2,4,9,77,727
+triangle,1,traditional,baseline,pass,0 2 11 35 85 175,4,0,0,0,34,327
+triangle,1,candidate,accept,pass,0 2 11 35 85 175,4,0,0,0,31,279
+triangle,1,normal,skipped,pass,0 2 11 35 85 175,4,0,0,0,34,327
+triangle,1,benchmark,accepted,pass,0 2 11 35 85 175,4,0,0,0,31,279
+moments,1,traditional,baseline,pass,29040 979 37037 38016,12,5,10,13,117,875
+moments,1,candidate,verification,rejected,,,,,,,
+moments,1,normal,fallback_verification,pass,29040 979 37037 38016,12,5,10,13,117,875
+moments,1,benchmark,fallback_verification,pass,29040 979 37037 38016,12,5,10,13,117,875
+distances,1,traditional,baseline,pass,1,10,3,8,12,120,717
+distances,1,candidate,unchanged,pass,1,10,3,8,12,120,717
+distances,1,normal,fallback_unchanged,pass,1,10,3,8,12,120,717
+distances,1,benchmark,fallback_unchanged,pass,1,10,3,8,12,120,717
+polynomial,1,traditional,baseline,pass,0 -410 -35430 -740172,10,2,3,12,74,340
+polynomial,1,candidate,accept,pass,0 -410 -35430 -740172,10,2,3,11,62,288
+polynomial,1,normal,accepted,pass,0 -410 -35430 -740172,10,2,3,11,62,288
+polynomial,1,benchmark,accepted,pass,0 -410 -35430 -740172,10,2,3,11,62,288
+stencil,1,traditional,baseline,pass,3 4 3,10,3,5,7,99,456
+stencil,1,candidate,accept,pass,3 4 3,10,2,4,5,84,366
+stencil,1,normal,accepted,pass,3 4 3,10,2,4,5,84,366
+stencil,1,benchmark,accepted,pass,3 4 3,10,2,4,5,84,366
+matrix,1,traditional,baseline,pass,668 644 489 477,10,3,3,8,100,131
+matrix,1,candidate,accept,pass,668 644 489 477,4,0,0,0,89,111
+matrix,1,normal,accepted,pass,668 644 489 477,4,0,0,0,89,111
+matrix,1,benchmark,accepted,pass,668 644 489 477,4,0,0,0,89,111
+thermostat,1,traditional,baseline,pass,20 0,4,0,0,0,55,303
+thermostat,1,candidate,accept,pass,20 0,4,0,0,0,52,275
+thermostat,1,normal,skipped,pass,20 0,4,0,0,0,55,303
+thermostat,1,benchmark,accepted,pass,20 0,4,0,0,0,52,275
+inventory,1,traditional,baseline,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,1,candidate,unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,1,normal,fallback_unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,1,benchmark,fallback_unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+euclid,1,traditional,baseline,pass,21,3,0,0,0,34,85
+euclid,1,candidate,accept,pass,21,3,0,0,0,32,80
+euclid,1,normal,skipped,pass,21,3,0,0,0,34,85
+euclid,1,benchmark,accepted,pass,21,3,0,0,0,32,80
+delay_line,1,traditional,baseline,pass,160 728,11,3,6,6,78,554
+delay_line,1,candidate,verification,rejected,,,,,,,
+delay_line,1,normal,fallback_verification,pass,160 728,11,3,6,6,78,554
+delay_line,1,benchmark,fallback_verification,pass,160 728,11,3,6,6,78,554
+distances,2,traditional,baseline,pass,1,10,3,8,12,120,717
+distances,2,candidate,unchanged,pass,1,10,3,8,12,120,717
+distances,2,normal,fallback_unchanged,pass,1,10,3,8,12,120,717
+distances,2,benchmark,fallback_unchanged,pass,1,10,3,8,12,120,717
+matrix,2,traditional,baseline,pass,668 644 489 477,10,3,3,8,100,131
+matrix,2,candidate,accept,pass,668 644 489 477,4,0,0,0,89,111
+matrix,2,normal,accepted,pass,668 644 489 477,4,0,0,0,89,111
+matrix,2,benchmark,accepted,pass,668 644 489 477,4,0,0,0,89,111
+stencil,2,traditional,baseline,pass,3 4 3,10,3,5,7,99,456
+stencil,2,candidate,accept,pass,3 4 3,10,2,4,5,84,366
+stencil,2,normal,accepted,pass,3 4 3,10,2,4,5,84,366
+stencil,2,benchmark,accepted,pass,3 4 3,10,2,4,5,84,366
+thermostat,2,traditional,baseline,pass,20 0,4,0,0,0,55,303
+thermostat,2,candidate,accept,pass,20 0,4,0,0,0,52,275
+thermostat,2,normal,skipped,pass,20 0,4,0,0,0,55,303
+thermostat,2,benchmark,accepted,pass,20 0,4,0,0,0,52,275
+digits,2,traditional,baseline,pass,93807 27,5,0,0,0,40,129
+digits,2,candidate,accept,pass,93807 27,5,0,0,0,36,109
+digits,2,normal,skipped,pass,93807 27,5,0,0,0,40,129
+digits,2,benchmark,accepted,pass,93807 27,5,0,0,0,36,109
+euclid,2,traditional,baseline,pass,21,3,0,0,0,34,85
+euclid,2,candidate,accept,pass,21,3,0,0,0,32,80
+euclid,2,normal,skipped,pass,21,3,0,0,0,34,85
+euclid,2,benchmark,accepted,pass,21,3,0,0,0,32,80
+polynomial,2,traditional,baseline,pass,0 -410 -35430 -740172,10,2,3,12,74,340
+polynomial,2,candidate,accept,pass,0 -410 -35430 -740172,10,2,3,11,62,288
+polynomial,2,normal,accepted,pass,0 -410 -35430 -740172,10,2,3,11,62,288
+polynomial,2,benchmark,accepted,pass,0 -410 -35430 -740172,10,2,3,11,62,288
+delay_line,2,traditional,baseline,pass,160 728,11,3,6,6,78,554
+delay_line,2,candidate,accept,pass,160 728,11,3,6,6,76,524
+delay_line,2,normal,accepted,pass,160 728,11,3,6,6,76,524
+delay_line,2,benchmark,accepted,pass,160 728,11,3,6,6,76,524
+moments,2,traditional,baseline,pass,29040 979 37037 38016,12,5,10,13,117,875
+moments,2,candidate,verification,rejected,,,,,,,
+moments,2,normal,fallback_verification,pass,29040 979 37037 38016,12,5,10,13,117,875
+moments,2,benchmark,fallback_verification,pass,29040 979 37037 38016,12,5,10,13,117,875
+interpolation,2,traditional,baseline,pass,9532,10,3,5,11,96,925
+interpolation,2,candidate,accept,pass,9532,7,0,0,0,56,474
+interpolation,2,normal,accepted,pass,9532,7,0,0,0,56,474
+interpolation,2,benchmark,accepted,pass,9532,7,0,0,0,56,474
+inventory,2,traditional,baseline,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,2,candidate,unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,2,normal,fallback_unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,2,benchmark,fallback_unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+triangle,2,traditional,baseline,pass,0 2 11 35 85 175,4,0,0,0,34,327
+triangle,2,candidate,accept,pass,0 2 11 35 85 175,4,0,0,0,31,279
+triangle,2,normal,skipped,pass,0 2 11 35 85 175,4,0,0,0,34,327
+triangle,2,benchmark,accepted,pass,0 2 11 35 85 175,4,0,0,0,31,279
+thermostat,3,traditional,baseline,pass,20 0,4,0,0,0,55,303
+thermostat,3,candidate,accept,pass,20 0,4,0,0,0,52,275
+thermostat,3,normal,skipped,pass,20 0,4,0,0,0,55,303
+thermostat,3,benchmark,accepted,pass,20 0,4,0,0,0,52,275
+moments,3,traditional,baseline,pass,29040 979 37037 38016,12,5,10,13,117,875
+moments,3,candidate,verification,rejected,,,,,,,
+moments,3,normal,fallback_verification,pass,29040 979 37037 38016,12,5,10,13,117,875
+moments,3,benchmark,fallback_verification,pass,29040 979 37037 38016,12,5,10,13,117,875
+digits,3,traditional,baseline,pass,93807 27,5,0,0,0,40,129
+digits,3,candidate,accept,pass,93807 27,5,0,0,0,36,109
+digits,3,normal,skipped,pass,93807 27,5,0,0,0,40,129
+digits,3,benchmark,accepted,pass,93807 27,5,0,0,0,36,109
+stencil,3,traditional,baseline,pass,3 4 3,10,3,5,7,99,456
+stencil,3,candidate,accept,pass,3 4 3,10,2,4,5,84,366
+stencil,3,normal,accepted,pass,3 4 3,10,2,4,5,84,366
+stencil,3,benchmark,accepted,pass,3 4 3,10,2,4,5,84,366
+matrix,3,traditional,baseline,pass,668 644 489 477,10,3,3,8,100,131
+matrix,3,candidate,accept,pass,668 644 489 477,4,0,0,0,89,111
+matrix,3,normal,accepted,pass,668 644 489 477,4,0,0,0,89,111
+matrix,3,benchmark,accepted,pass,668 644 489 477,4,0,0,0,89,111
+distances,3,traditional,baseline,pass,1,10,3,8,12,120,717
+distances,3,candidate,unchanged,pass,1,10,3,8,12,120,717
+distances,3,normal,fallback_unchanged,pass,1,10,3,8,12,120,717
+distances,3,benchmark,fallback_unchanged,pass,1,10,3,8,12,120,717
+inventory,3,traditional,baseline,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,3,candidate,unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,3,normal,fallback_unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+inventory,3,benchmark,fallback_unchanged,pass,1807 14 35 6,12,4,9,13,131,892
+triangle,3,traditional,baseline,pass,0 2 11 35 85 175,4,0,0,0,34,327
+triangle,3,candidate,verification,rejected,,,,,,,
+triangle,3,normal,skipped,pass,0 2 11 35 85 175,4,0,0,0,34,327
+triangle,3,benchmark,fallback_verification,pass,0 2 11 35 85 175,4,0,0,0,34,327
+polynomial,3,traditional,baseline,pass,0 -410 -35430 -740172,10,2,3,12,74,340
+polynomial,3,candidate,accept,pass,0 -410 -35430 -740172,10,2,3,11,63,292
+polynomial,3,normal,accepted,pass,0 -410 -35430 -740172,10,2,3,11,63,292
+polynomial,3,benchmark,accepted,pass,0 -410 -35430 -740172,10,2,3,11,63,292
+interpolation,3,traditional,baseline,pass,9532,10,3,5,11,96,925
+interpolation,3,candidate,accept,pass,9532,7,0,0,0,55,465
+interpolation,3,normal,accepted,pass,9532,7,0,0,0,55,465
+interpolation,3,benchmark,accepted,pass,9532,7,0,0,0,55,465
+delay_line,3,traditional,baseline,pass,160 728,11,3,6,6,78,554
+delay_line,3,candidate,unchanged,pass,160 728,11,3,6,6,78,554
+delay_line,3,normal,fallback_unchanged,pass,160 728,11,3,6,6,78,554
+delay_line,3,benchmark,fallback_unchanged,pass,160 728,11,3,6,6,78,554
+euclid,3,traditional,baseline,pass,21,3,0,0,0,34,85
+euclid,3,candidate,accept,pass,21,3,0,0,0,32,80
+euclid,3,normal,skipped,pass,21,3,0,0,0,34,85
+euclid,3,benchmark,accepted,pass,21,3,0,0,0,32,80

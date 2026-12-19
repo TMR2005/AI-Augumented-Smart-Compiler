@@ -1,0 +1,22 @@
+int s = 2;
+while (s < 9) { s = s * 2; }
+int a = s - 5;
+int b = s + 4;
+int c = s / 2;
+int d = s - 1;
+int e = s * 3;
+int f = s + 8;
+int g = s - 9;
+int h = s + 3;
+int p = a * e;
+int q = b * g;
+int r = a * f;
+int u = b * h;
+int v = c * e;
+int w = d * g;
+int x = c * f;
+int y = d * h;
+print(p + q);
+print(r + u);
+print(v + w);
+print(x + y);

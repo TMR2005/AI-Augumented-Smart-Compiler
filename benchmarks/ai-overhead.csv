@@ -1,0 +1,10 @@
+program,mode,selected,ai_gate,scheduler_gate,peak,slots,stores,reloads,static_mips,executed_mips,wall_ms,compile_ms,frontend_ms,scheduler_ms,worker_ms,request_ms,verification_ms,verified,reason,model,input_tokens,cached_tokens,output_tokens,thinking_tokens,estimated_usd
+test,traditional,traditional,skipped,,1,0,0,0,22,17,8.013,0.455,0.064,0.000,0.000,,,,,,,,,,
+test,schedule,traditional,skipped,tie,1,0,0,0,22,17,10.367,1.132,0.079,0.378,0.000,,,,,,,,,,
+test,ai,ai,accept,,1,0,0,0,21,16,1154.564,1144.595,0.074,0.000,1143.306,1064.341,2.091,True,CFG and bounded execution (1 input cases),gemini-3.5-flash-lite,702,0,49,0,0.0003331
+hot_loop,traditional,traditional,skipped,,11,4,6,17,98,1035,8.736,0.748,0.126,0.000,0.000,,,,,,,,,,
+hot_loop,schedule,scheduler,skipped,accept,3,0,0,0,58,465,10.067,2.059,0.114,0.835,0.000,,,,,,,,,,
+hot_loop,ai,ai,accept,,3,0,0,0,47,355,1072.729,1063.866,0.129,0.000,1062.199,984.246,1.839,True,CFG and bounded execution (1 input cases),gemini-3.5-flash-lite,940,0,167,0,0.0006995
+wide_sum,traditional,traditional,skipped,,12,5,5,10,91,132,9.94,0.853,0.144,0.000,0.000,,,,,,,,,,
+wide_sum,schedule,scheduler,skipped,accept,3,0,0,0,66,92,8.415,1.523,0.116,0.651,0.000,,,,,,,,,,
+wide_sum,ai,traditional,unverified,,12,5,5,10,91,132,1287.515,1278.823,0.130,0.000,1277.897,1201.018,2.747,False,PRINT sequence differs for {},gemini-3.5-flash-lite,1009,0,247,0,0.0009202

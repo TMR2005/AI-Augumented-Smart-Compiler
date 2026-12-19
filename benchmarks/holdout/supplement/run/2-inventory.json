@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "bhUma46QCv7M4t4Pt_H38A0",
+  "finish": "STOP",
+  "candidate": "stock = 35\nday = 0\nlost = 0\nsold = 0\nshipped = 0\ncost = 0\nrevenue = 0\norders = 0\nL0:\nt0 = day < 12\nIFZ t0 GOTO L1\nt1 = 2 * day\nt2 = t1 + 1\ndemand = t2\nt3 = 30 - day\nprice = t3\nt4 = stock < t2\nIFZ t4 GOTO L2\nt5 = lost + t2\nt6 = t5 - stock\nlost = t6\ndemand = stock\nGOTO L3\nL2:\nL3:\nt7 = sold + demand\nsold = t7\nt8 = demand * price\nt9 = revenue + t8\nrevenue = t9\nt10 = stock - demand\nstock = t10\nt11 = t10 < 8\nIFZ t11 GOTO L4\nt12 = t10 + 19\nstock = t12\nt13 = shipped + 19\nshipped = t13\nt14 = cost + 190\ncost = t14\nt15 = orders + 1\norders = t15\nGOTO L5\nL4:\nL5:\nt16 = day + 1\nday = t16\nGOTO L0\nL1:\nt17 = revenue - cost\nPRINT t17\nPRINT lost\nt18 = stock + sold\nt19 = t18 - shipped\nPRINT t19\nPRINT orders"
+}

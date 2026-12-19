@@ -1,0 +1,4 @@
+{
+  "baseline": "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\ng = 7\nh = 8\ni = 9\nj = 10\nresult = 205\nPRINT 205\n",
+  "candidate": "a = 1\nb = 2\nc = 3\nd = 4\ne = 5\nf = 6\ng = 7\nh = 8\ni = 9\nj = 10\nresult = 205\nPRINT 205"
+}

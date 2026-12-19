@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "_BQma8qQEYO4694P5rHrgA8",
+  "finish": "STOP",
+  "candidate": "row = 1\ncount = 0\nL0:\nt0 = row < 7\nIFZ t0 GOTO L1\ncol = 0\nL2:\nt1 = col < row\nIFZ t1 GOTO L3\nt2 = row * col\ncount = count + t2\ncol = col + 1\nGOTO L2\nL3:\nPRINT count\nrow = row + 1\nGOTO L0\nL1:"
+}

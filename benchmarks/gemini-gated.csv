@@ -1,0 +1,13 @@
+program,mode,peak,slots,stores,reloads,static_mips,executed_mips,output,correctness,gate
+test,traditional,1,0,0,0,22,17,15,pass,baseline
+test,gemini-flash-lite-latest,,,,,,,,rejected,verification
+test,gemini-flash-lite-latest-selected,1,0,0,0,22,17,15,pass,fallback_verification
+pressure_test,traditional,0,0,0,0,31,31,205,pass,baseline
+pressure_test,gemini-flash-lite-latest,0,0,0,0,31,31,205,pass,unchanged
+pressure_test,gemini-flash-lite-latest-selected,0,0,0,0,31,31,205,pass,fallback_unchanged
+loops,traditional,5,0,0,0,72,150,60 30 30,pass,baseline
+loops,gemini-flash-lite-latest,5,0,0,0,67,134,60 30 30,pass,accept
+loops,gemini-flash-lite-latest-selected,5,0,0,0,67,134,60 30 30,pass,accepted
+loop_pressure,traditional,13,6,10,16,125,200,1098,pass,baseline
+loop_pressure,gemini-flash-lite-latest,13,6,21,35,174,363,1098,pass,stores
+loop_pressure,gemini-flash-lite-latest-selected,13,6,10,16,125,200,1098,pass,fallback_stores

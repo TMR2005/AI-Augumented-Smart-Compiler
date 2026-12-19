@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "bBUma-W1Oqqi694PnPm1qQ8",
+  "finish": "STOP",
+  "candidate": "n = 1\nsx = 0\nsy = 0\nxx = 0\nyy = 0\nxy = 0\ntotal = 0\nL0:\nt0 = n < 12\nIFZ t0 GOTO L1\nt1 = n * 2\nt2 = t1 - 5\nx = t2\nt3 = n * n\nt4 = t3 - 3\ny = t4\nt5 = t2 * t2\ndx = t5\nt6 = t4 * t4\ndy = t6\ncross = t2 * t4\nsx = sx + t2\nsy = sy + t4\nxx = xx + t5\nyy = yy + t6\nxy = xy + cross\ntotal = total + t5 + t6\nn = n + 1\nGOTO L0\nL1:\nt16 = 11 * xy\nt17 = sx * sy\nt18 = t16 - t17\nPRINT t18\nPRINT xx\nPRINT yy\nPRINT total"
+}

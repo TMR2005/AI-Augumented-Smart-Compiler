@@ -1,0 +1,12 @@
+{
+  "input_tokens": 1183,
+  "cached_tokens": 0,
+  "output_tokens": 435,
+  "thinking_tokens": 0,
+  "estimated_usd": 0.0014424000000000001,
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "mjAma5TBA7f5694Pi8rKsA0",
+  "finish": "STOP",
+  "candidate": "vx1_0 = 2\nvx1_1 = 6\nvx2_0 = 3\nvx2_1 = 7\nvy_1_0 = 7\nvy_1_1 = 4\nvy_2_0 = 1\nvy_2_1 = 5\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vA_0_0 * vy_1_0\nt2 = vx1_0 + t1\nt3 = vA_0_1 * vy_1_1\nt4 = t2 + t3\nvx1_0 = t4\nt5 = vA_1_0 * vy_1_0\nt6 = vx1_1 + t5\nt7 = vA_1_1 * vy_1_1\nt8 = t6 + t7\nvx1_1 = t8\nt9 = vA_0_0 * vy_2_0\nt10 = vx2_0 + t9\nt11 = vA_1_0 * vy_2_1\nt12 = t10 + t11\nvx2_0 = t12\nt13 = vA_0_1 * vy_2_0\nt14 = vx2_1 + t13\nt15 = vA_1_1 * vy_2_1\nt16 = t14 + t15\nvx2_1 = t16\nt17 = pass + 1\npass = t17\nGOTO L0\nL1:\nPRINT vx1_0\nPRINT vx1_1\nPRINT vx2_0\nPRINT vx2_1",
+  "elapsed_s": 1.434
+}

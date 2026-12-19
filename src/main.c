@@ -1,183 +1,193 @@
-// main.c
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <time.h>
 #include "ast.h"
 #include "semantic.h"
 #include "ir_gen.h"
 #include "optimizer.h"
 #include "pressure_analyzer.h"
-#include "llm_helper.h" // <-- Now includes our new function
+#include "scheduler.h"
+#include "llm_helper.h"
 #include "codegen.h"
-#include "tac_serializer.h"
 
-// External declarations for Flex/Bison
 extern int yyparse(void);
 extern FILE *yyin;
 extern ASTNode *ast_root;
-extern int yylineno; // Get line number from Flex
-extern char* yytext; // Get the problematic token from Flex
-
-// --- NEW: Globals to store error details ---
 int g_parse_error_line = 0;
-char g_parse_error_token[128] = {0};
-char g_parse_error_message[256] = {0};
 
-// --- Custom yyerror function (now lives in minic.y) ---
-// void yyerror(const char *s) { ... }
 
-// Helper function to create an output filename (e.g., test.mc -> test.s)
-char* create_output_filename(const char* input_filename) {
- char* output_filename = strdup(input_filename);
- char* dot = strrchr(output_filename, '.');
- if (dot) {
-  strcpy(dot, ".s");
- } else {
-  strcat(output_filename, ".s");
- }
- return output_filename;
+static double now_ms(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec * 1000.0 + t.tv_nsec / 1e6;
+}
+
+static char *assembly_path(const char *source) {
+    const char *base = strrchr(source, '/');
+    base = base ? base + 1 : source;
+    const char *ext = strrchr(base, '.');
+    size_t len = ext && ext != base && strcmp(ext, ".s") ? (size_t)(ext-source) : strlen(source);
+    char *path = malloc(len + 3);
+    if (path) {
+        memcpy(path, source, len);
+        strcpy(path + len, ".s");
+    }
+    return path;
+}
+
+static void describe(const char *variant, TACInstruction *ir, const char *decision, int budget) {
+    SpillStats s;
+    int instructions;
+    if (!measure_cost(ir, &s, &instructions, budget)) return;
+    printf("COST %s peak=%d slots=%d stores=%d reloads=%d static_mips=%d gate=%s\n",
+           variant, s.peak, s.slots, s.stores, s.reloads, instructions, decision);
 }
 
 int main(int argc, char **argv) {
- if (argc < 2) {
-  fprintf(stderr, "Usage: %s <input_file>\n", argv[0]);
-  return 1;
- }
+    const double begin = now_ms();
+    int budget = DEFAULT_REGISTERS, budget_seen = 0;
+    const char *mode = NULL;
+    for (int i = 2; i < argc; ++i) {
+        if (!strcmp(argv[i], "--registers")) {
+            if (budget_seen || ++i == argc || !*argv[i] ||
+                strspn(argv[i], "0123456789") != strlen(argv[i])) goto usage;
+            long count = strtol(argv[i], NULL, 10);
+            if (count < 1 || count > MAX_REGISTERS) goto usage;
+            budget = (int)count;
+            budget_seen = 1;
+        } else if (!mode) mode = argv[i];
+        else goto usage;
+    }
+    if (!mode) mode = "--server";
+    int traditional = !strcmp(mode, "--traditional");
+    int hybrid = !strcmp(mode, "--hybrid");
+    int compare = !strcmp(mode, "--compare") || hybrid;
+    int schedule = !strcmp(mode, "--schedule") || compare;
+    int force = !strcmp(mode, "--ai") || compare;
+    int server = !strcmp(mode, "--server");
+    int automatic = !strcmp(mode, "--auto") || server;
+    if (argc < 2 || !(traditional || schedule || force || automatic)) {
+usage:
+        fprintf(stderr, "Usage: minic input.mc [--traditional|--schedule|--ai|--compare|--hybrid|--auto|--server] [--registers 1-%d]\n", MAX_REGISTERS);
+        return 1;
+    }
+    yyin = fopen(argv[1], "r");
+    if (!yyin) { perror(argv[1]); return 1; }
+    int first = fgetc(yyin);
+    if (first == EOF) {
+        fclose(yyin);
+        fprintf(stderr, "Empty input\n");
+        return 1;
+    }
+    ungetc(first, yyin);
+    int parse_failed = yyparse();
+    fclose(yyin);
+    if (parse_failed || g_parse_error_line) return 1;
+    if (analyze_semantics(ast_root) > 0) {
+        free_ast(ast_root);
+        return 1;
+    }
 
- const char* input_filename = argv[1];
- FILE *input_file = fopen(input_filename, "r");
- if (!input_file) {
-  perror(input_filename);
-  return 1;
- }
-  
-  // --- ROBUST FILE CHECK ---
-  // Check if file is empty
-  int first_char = fgetc(input_file);
-  if (first_char == EOF) {
-      fprintf(stderr, "Error: The source file is empty.\n");
-      fclose(input_file);
-      return 1;
-  }
-  // Put the character back so the lexer can read it
-  ungetc(first_char, input_file);
-  // --- END FILE CHECK ---
+    int status = 1;
+    char *output = assembly_path(argv[1]);
+    TACInstruction *base = generate_ir(ast_root), *scheduled = NULL, *ai = NULL, *combined = NULL;
+    // Retain the traditional benchmark export contract. The worker uses private files.
+    int inspect = getenv("MINIC_DASHBOARD") != NULL;
+    int export_tac = inspect || (traditional && getenv("MINIC_EXPORT_TAC"));
+    if (export_tac) {
+        mkdir("results", 0700);
+        if (serialize_tac_to_file(base, "results/unoptimized_TAC.txt")) goto done;
+    }
+    optimize_ir(&base);
+    if (export_tac && serialize_tac_to_file(base, "results/traditional.tac")) goto done;
+    double frontend = now_ms() - begin;
+    TACInstruction *best = base;
+    const char *winner = "traditional", *ai_gate = "skipped";
+    double scheduler_ms = 0, worker_ms = 0;
+    describe("traditional", base, "baseline", budget);
 
- yyin = input_file;
+    if (schedule) {
+        double start = now_ms();
+        scheduled = schedule_tac(base);
+        const char *reason = performance_rejection(base, scheduled, budget);
+        scheduler_ms = now_ms() - start;
+        if (scheduled) describe("scheduler", scheduled, reason ? reason : "accept", budget);
+        if (!reason) {
+            best = scheduled;
+            winner = "scheduler";
+        }
+    }
 
- // --- Phase 1 & 2: Parsing & Semantics ---
- printf("--- Phase 1: Parsing ---\n");
+    if (base && (force || (automatic && analyze_max_register_pressure(base) > budget))) {
+        double start = now_ms();
+        // Both competitors start from the same traditional TAC.
+        ai = llm_optimize_tac(base, server ? "server" : "gemini", budget);
+        worker_ms = now_ms() - start;
+        ai_gate = "unverified";
+        if (ai) {
+            const char *reason = performance_rejection(best, ai, budget);
+            ai_gate = reason ? reason : "accept";
+            describe("ai", ai, ai_gate, budget);
+            if (!reason) {
+                best = ai;
+                winner = "ai";
+            }
+        }
+    }
 
- // --- MODIFIED ERROR HANDLING ---
- if (yyparse() != 0) {
-  fprintf(stderr, "\n----------------------------------------\n");
-  fprintf(stderr, "Parsing failed.\n");
-  
-    // --- START OF FIX ---
-  // 1. Comment out the AI call to disable it
-    /*
-  char* explanation = llm_analyze_error(
-   g_parse_error_line, 
-   g_parse_error_message, // "syntax error"
-   g_parse_error_token  // e.g., "}" or "my_var"
-  );
-    */
-    
-    // 2. Set explanation to NULL to force the fallback message
-    char* explanation = NULL;
-    // --- END OF FIX ---
+    // The verified rewrite may become profitable after local scheduling,
+    // even if it lost the direct comparison. Never bypass the final gate.
+    if (hybrid && ai) {
+        double start = now_ms();
+        combined = schedule_tac(ai);
+        const char *reason = performance_rejection(best, combined, budget);
+        scheduler_ms += now_ms() - start;
+        if (combined) describe("hybrid", combined, reason ? reason : "accept", budget);
+        if (!reason) {
+            best = combined;
+            winner = "hybrid";
+        }
+    }
 
-  if (explanation) {
-   fprintf(stderr, "AI Analysis: %s\n", explanation);
-   free(explanation); // Free the string returned from the helper
-  } else {
-      // This 'else' block will now run every time, skipping the AI call
-   fprintf(stderr, "Error on line %d near token '%s': %s\n", 
-    g_parse_error_line, 
-    g_parse_error_token, 
-     g_parse_error_message);
-  }
-  fprintf(stderr, "----------------------------------------\n");
-  fclose(input_file);
-  return 1; 
- }
- // --- END MODIFICATION ---
-
- printf("Parsing complete. AST created.\n");
-
-  // (The rest of your main.c file is unchanged)
- printf("--- Phase 2: Semantic Analysis ---\n");
- if (analyze_semantics(ast_root) > 0) { 
-  fprintf(stderr, "Compilation failed due to semantic errors.\n"); 
-  free_ast(ast_root); 
-  fclose(input_file);
-  return 1; 
- }
- printf("Semantic analysis passed.\n");
- 
- // --- Phase 3: IR Generation ---
- printf("--- Phase 3: IR Generation ---\n");
- TACInstruction *ir_code = generate_ir(ast_root);
- printf("Initial IR generated.\n");
- serialize_tac_to_file(ir_code, "results/unoptimized_TAC.txt");
- 
- // --- Phase 4: HYBRID OPTIMIZATION ---
- printf("--- Phase 4: Hybrid Optimization ---\n");
- 
- printf("Running C-based optimizations (Folding, Algebra, DCE...)\n");
- optimize_ir(&ir_code);
- 
- int pressure = analyze_max_register_pressure(ir_code);
- printf("Max register pressure after C-optimizations: %d\n", pressure);
-
- TACInstruction *final_tac_list = ir_code;
- TACInstruction *optimized_tac_list = NULL;
-
- if (pressure > 8) {
-  printf("[Notice] Register pressure is high! Calling LLM to rewrite IR...\n");
-  optimized_tac_list = llm_optimize_tac(ir_code);
-  
-  if (optimized_tac_list == NULL) {
-   printf("[Notice] LLM optimization failed/rejected. Using C-optimized IR.\n");
-  } else {
-   printf("Successfully using LLM-optimized TAC.\n");
-   final_tac_list = optimized_tac_list;
-  }
- } else {
-  printf("Register pressure is low. Skipping LLM call.\n");
- }
-
- // --- Phase 5: MIPS Code Generation ---
- printf("--- Phase 5: Code Generation ---\n");
- char* output_filename = create_output_filename(input_filename);
- FILE* output_file = fopen(output_filename, "w");
- if (!output_file) {
-  perror("Could not open output file");
-  free_ast(ast_root);
-  free_ir(ir_code);
-  if (optimized_tac_list) free_ir(optimized_tac_list);
-  free(output_filename);
-  fclose(input_file);
-  return 1;
- }
-
- generate_mips(final_tac_list, output_file);
- fclose(output_file);
- printf("MIPS assembly generated in: %s\n", output_filename);
- 
- // --- Final Cleanup ---
- free_ast(ast_root);
- 
- if (optimized_tac_list != NULL) {
-  free_ir(ir_code); // Free the original
-  free_ir(optimized_tac_list); // Free the new one
- } else {
-  free_ir(ir_code); // Free the only list we have
- }
- 
- free(output_filename);
- fclose(input_file);
-
- printf("\nCompilation successful!\n");
- return 0;
+    if (inspect) {
+        if (serialize_tac_to_file(best, "results/selected.tac")) goto done;
+        puts("BEGIN_AST");
+        print_ast(ast_root, 0);
+        puts("END_AST");
+        Allocation a = allocate_registers(best, budget);
+        for (int v = 0; v < a.variables; ++v) {
+            printf("VAR %s %d", a.names[v], a.location[v]);
+            for (int w = 0; w < a.variables; ++w)
+                if (a.edges[(size_t)v*a.variables+w]) printf(" %d", w);
+            putchar('\n');
+        }
+        for (int i = 0; i < a.length; ++i) {
+            FlowNode f = a.nodes[i];
+            printf("FLOW %d %d", f.target, f.instruction->op != OP_GOTO);
+            for (int v = 0; v < a.variables; ++v)
+                if (a.live_in[(size_t)i*a.variables+v]) printf(" %d", v);
+            putchar('\n');
+        }
+        free_allocation(a);
+    }
+    if (!output) goto done;
+    FILE *out = fopen(output, "w");
+    if (!out) { perror(output); goto done; }
+    generate_mips(best, out, budget);
+    int failed = ferror(out);
+    if (fclose(out) || failed) { perror(output); goto done; }
+    printf("RESULT selected=%s ai_gate=%s registers=%d frontend_ms=%.3f scheduler_ms=%.3f worker_ms=%.3f compile_ms=%.3f\n",
+           winner, ai_gate, budget, frontend, scheduler_ms, worker_ms, now_ms() - begin);
+    printf("MIPS assembly generated in: %s\n", output);
+    status = 0;
+done:
+    free_ast(ast_root);
+    free_ir(base);
+    free_ir(scheduled);
+    free_ir(ai);
+    free_ir(combined);
+    free(output);
+    return status;
 }

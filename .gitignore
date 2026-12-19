@@ -1,1 +1,10 @@
 venv
+
+.env.local
+
+.minic-deps/
+__pycache__/
+build/native/
+
+dashboard/node_modules/
+dashboard/dist/

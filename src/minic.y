@@ -134,5 +134,7 @@ factor:
 // --- C Code Section ---
 
 void yyerror(const char *s) {
+    extern int g_parse_error_line;
+    g_parse_error_line = yylineno;
     fprintf(stderr, "Error at line %d: %s\n", yylineno, s);
 }

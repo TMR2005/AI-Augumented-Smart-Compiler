@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "_RQma_LMAv3TmNMPr4--iA4",
+  "finish": "STOP",
+  "candidate": "row = 1\nbest = 9999\nL0:\nt0 = row < 8\nIFZ t0 GOTO L1\nt1 = row * 3\nx = t1\nt2 = 20 - row\ny = t2\nt3 = t1 - 5\nax = t3\nt4 = t2 - 8\nay = t4\nt5 = t1 - 10\nbx = t5\nt6 = t2 - 17\nby = t6\nt7 = t1 - 15\ncx = t7\nt8 = t2 - 13\ncy = t8\nt9 = t1 - 20\ndx = t9\nt10 = t2 - 9\ndy = t10\nt11 = t3 * t3\nt12 = t4 * t4\nt13 = t11 + t12\na = t13\nt14 = t5 * t5\nt15 = t6 * t6\nt16 = t14 + t15\nb = t16\nt17 = t7 * t7\nt18 = t8 * t8\nt19 = t17 + t18\nc = t19\nt20 = t9 * t9\nt21 = t10 * t10\nt22 = t20 + t21\nd = t22\nt23 = t13 < best\nIFZ t23 GOTO L2\nbest = t13\nGOTO L3\nL2:\nL3:\nt24 = b < best\nIFZ t24 GOTO L4\nbest = b\nGOTO L5\nL4:\nL5:\nt25 = c < best\nIFZ t25 GOTO L6\nbest = c\nGOTO L7\nL6:\nL7:\nt26 = d < best\nIFZ t26 GOTO L8\nbest = d\nGOTO L9\nL8:\nL9:\nt27 = row + 1\nrow = t27\nGOTO L0\nL1:\nPRINT best"
+}

@@ -1,0 +1,12 @@
+{
+  "input_tokens": 1475,
+  "cached_tokens": 0,
+  "output_tokens": 739,
+  "thinking_tokens": 0,
+  "estimated_usd": 0.00229,
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "WjAma-jHNviiqfkPwc2usQY",
+  "finish": "STOP",
+  "candidate": "valpha = 2\nvbeta = 3\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\nvtemp2 = 0\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvtemp2 = 0\nt1 = vbeta * vC_0_0\nt2 = valpha * vB_0_0\nt3 = t2 * vA_0_0\nt4 = t1 + t3\nt5 = valpha * 0\nt6 = t4 + t5\nvC_0_0 = t6\nvtemp2 = 0\nt7 = vbeta * vC_0_1\nt8 = valpha * vB_0_1\nt9 = t8 * vA_0_0\nt10 = t7 + t9\nt11 = valpha * 0\nt12 = t10 + t11\nvC_0_1 = t12\nvtemp2 = 0\nt13 = valpha * vB_1_0\nt14 = t13 * vA_1_0\nt15 = t6 + t14\nvC_0_0 = t15\nt16 = vB_0_0 * vA_1_0\nvtemp2 = t16\nt18 = vbeta * vC_1_0\nt19 = valpha * vB_1_0\nt20 = t19 * vA_1_1\nt21 = t18 + t20\nt22 = valpha * t16\nt23 = t21 + t22\nvC_1_0 = t23\nvtemp2 = 0\nt24 = valpha * vB_1_1\nt25 = t24 * vA_1_0\nt26 = t12 + t25\nvC_0_1 = t26\nt27 = vB_0_1 * vA_1_0\nvtemp2 = t27\nt29 = vbeta * vC_1_1\nt30 = valpha * vB_1_1\nt31 = t30 * vA_1_1\nt32 = t29 + t31\nt33 = valpha * t27\nt34 = t32 + t33\nvC_1_1 = t34\nt35 = pass + 1\npass = t35\nGOTO L0\nL1:\nPRINT vC_0_0\nPRINT vC_0_1\nPRINT vC_1_0\nPRINT vC_1_1",
+  "elapsed_s": 1.865
+}

@@ -1,0 +1,15 @@
+program,mode,peak,slots,stores,reloads,static_mips,executed_mips,output,correctness,gate
+test,traditional,1,0,0,0,22,17,15,pass,baseline
+test,codex,0,0,0,0,15,15,15,pass,accept
+test,codex-selected,0,0,0,0,15,15,15,pass,accepted
+pressure_test,traditional,0,0,0,0,31,31,205,pass,baseline
+pressure_test,codex,0,0,0,0,31,31,205,pass,unchanged
+pressure_test,codex-selected,0,0,0,0,31,31,205,pass,fallback_unchanged
+loops,traditional,5,0,0,0,72,150,60 30 30,pass,baseline
+loops,codex,4,0,0,0,59,94,60 30 30,pass,accept
+loops,codex-selected,4,0,0,0,59,94,60 30 30,pass,accepted
+loop_pressure,traditional,13,6,10,16,125,200,1098,pass,baseline
+loop_pressure,codex,11,3,6,12,93,154,1098,pass,accept
+loop_pressure,codex-selected,11,3,6,12,93,154,1098,pass,accepted
+loop_pressure,saved,11,4,8,16,123,208,1098,pass,executed_mips
+loop_pressure,saved-selected,13,6,10,16,125,200,1098,pass,fallback_executed_mips

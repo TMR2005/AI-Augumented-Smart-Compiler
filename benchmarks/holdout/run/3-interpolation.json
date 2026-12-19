@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "QhUma6n5KfrO4t4PvraW4Qk",
+  "finish": "STOP",
+  "candidate": "step = 0\ntotal = 0\nL0:\nt0 = step < 9\nIFZ t0 GOTO L1\nt1 = 8 - step\nleft = t1\na = left * 12\nb = step * 20\nt10 = a + b\nred = t10 / 8\nc = left * 33\nd = step * 10\nt12 = c + d\ngreen = t12 / 8\ne = left * 42\nf = step * 26\nt14 = e + f\nblue = t14 / 8\ng = left * 4\nh = step * 28\nt16 = g + h\nalpha = t16 / 8\nt18 = red + green\nt19 = t18 + blue\nt20 = t19 * alpha\ntotal = total + t20\nstep = step + 1\nGOTO L0\nL1:\nPRINT total"
+}

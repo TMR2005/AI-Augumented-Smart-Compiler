@@ -1,217 +1,111 @@
 #include "codegen.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include "pressure_analyzer.h"
 
-// --- Data Structures for Smarter Code Generation ---
-typedef struct VarList {
- char *name;
- struct VarList *next;
-} VarList;
+// Reserve t8/t9 for operands and v1 for a spilled destination.
+static const char *registers[MAX_REGISTERS] = {
+    "$t0", "$t1", "$t2", "$t3", "$t4", "$t5", "$t6", "$t7",
+    // MiniC emits one main that exits via syscall and never calls a function.
+    "$s0", "$s1", "$s2", "$s3", "$s4", "$s5", "$s6", "$s7"
+};
 
-#define MAX_TEMPS 100
-static char* temp_map[MAX_TEMPS];
-
-static VarList* add_user_var(VarList *head, const char* name) {
-  // We ignore temporaries (t0, t1...) and labels (L0, L1...)
-  if (!name || (name[0] == 't' || name[0] == 'L')) return head; 
-  
-  for (VarList *p = head; p != NULL; p = p->next) {
-    if (strcmp(p->name, name) == 0) return head;
-  }
-  VarList *new_node = (VarList*)malloc(sizeof(VarList));
-  new_node->name = strdup(name);
-  new_node->next = head;
-  return new_node;
-}
-
-// --- Register Management ---
-static int current_reg = 0;
-#define NUM_TEMP_REGS 8
-
-static char* next_reg_str() {
-  if (current_reg >= NUM_TEMP_REGS) current_reg = 0;
-  char *reg = malloc(4);
-  sprintf(reg, "$t%d", current_reg++);
-  return reg;
-}
-
-// --- FIXED FUNCTION ---
-static char* get_reg_for_addr(Address addr, FILE *out) {
-  char* reg = next_reg_str();
-  if (addr.type == ADDR_CONST) {
-    fprintf(out, "\tli %s, %d\n", reg, addr.content.value);
-  } else {
-        // Check for NULL before dereferencing
-    if (addr.content.name && addr.content.name[0] == 't') {
-      int temp_num = atoi(addr.content.name + 1);
-
-            // --- FIX ---
-            // First, check if the temporary is cached (and bounds check)
-      if (temp_num >= 0 && temp_num < MAX_TEMPS && temp_map[temp_num]) {
-                // It is cached. We don't need the new register. Free it.
-        free(reg); 
-                // Return a copy of the cached register name
-        return strdup(temp_map[temp_num]);
-      } else {
-                // It's not cached. We MUST use the new register.
-                // Fallback: load it from its "spill" slot (its name)
-        if (temp_num >= 0 && temp_num < MAX_TEMPS) {
-            // We assume temporaries that are not in the map must be loaded
-            // This is a fallback for non-SSA code
-            fprintf(out, "\tlw %s, %s\n", reg, addr.content.name);
-                } else {
-                    // This is an error, but we'll treat it as a user var
-                    fprintf(out, "\tlw %s, %s\n", reg, addr.content.name);
-                }
-                 return reg; // Return the NEW register
- }
-      // --- END FIX ---
-
-    } else if (addr.content.name) { // Is a user variable
-      fprintf(out, "\tlw %s, %s\n", reg, addr.content.name);
+static const char *read_operand(FILE *out, Allocation *plan, SpillStats *stats,
+                                Address a, int id, const char *scratch) {
+    if (a.type == ADDR_CONST) {
+        fprintf(out, "\tli %s, %d\n", scratch, a.content.value);
     } else {
-            // Handle NULL name gracefully, just in case
-            // This might happen if an ADDR_VAR has a NULL name
-            fprintf(out, "\tli %s, 0\n", reg); // Load 0 as a safety
-        }
-  }
-  return reg;
+        int r = plan->location[id];
+        if (r < plan->budget) return registers[r];
+        fprintf(out, "\tlw %s, spill_%d\n\tnop\n", scratch, r - plan->budget);
+        stats->reloads++;
+    }
+    return scratch;
 }
 
+SpillStats generate_mips(TACInstruction *head, FILE *out, int budget) {
+    static const char *ops[] = {
+        [OP_ADD]="addu", [OP_SUB]="subu", [OP_MUL]="mul", [OP_DIV]="div",
+        [OP_MOD]="rem", [OP_LT]="slt", [OP_GT]="sgt", [OP_EQ]="seq"
+    };
+    Allocation plan = allocate_registers(head, budget);
+    SpillStats stats = {.peak = plan.peak, .slots = plan.spills};
+    fprintf(out, ".data\n");
+    for (int i = 0; i < plan.spills; ++i)
+        fprintf(out, "spill_%d: .word 0\n", i);
+    fprintf(out, ".text\n.globl main\nmain:\n");
+    for (int v = 0; v < plan.variables; ++v)
+        if (plan.live_in[v] && plan.location[v] < budget)
+            fprintf(out, "\tmove %s, $zero\n", registers[plan.location[v]]);
 
-// --- Main Code Generation Logic ---
-void generate_mips(TACInstruction *head, FILE *output_file) {
-  fprintf(output_file, "# COMPILER FINAL VERSION - GENERATED MIPS\n\n");
-
-  VarList *vars = NULL;
-  for (TACInstruction *p = head; p != NULL; p = p->next) {
-    if (p->result.type == ADDR_VAR) vars = add_user_var(vars, p->result.content.name);
-    if (p->arg1.type == ADDR_VAR)  vars = add_user_var(vars, p->arg1.content.name);
-    if (p->arg2.type == ADDR_VAR)  vars = add_user_var(vars, p->arg2.content.name);
-  }
-
-  fprintf(output_file, ".data\n");
-  // We must also add temporaries to the .data section
-  // Your 'add_user_var' skips them, which is a problem if they
-  // are never cached and need to be loaded (lw).
-  // A simple fix is to just declare all user vars.
-  for (VarList *p = vars; p != NULL; p = p->next) {
-    fprintf(output_file, "%s: .word 0\n", p->name);
-  }
-    // We should also declare all temporaries that are "spilled"
-    // For now, this is complex. We'll rely on the existing logic,
-    // but a proper compiler would pre-scan and add all 'tN' vars
-    // that are ever used as `lw` fallbacks.
-  while (vars) { VarList *temp = vars; vars = vars->next; free(temp->name); free(temp); }
-
-  fprintf(output_file, "\n.text\n.globl main\nmain:\n");
-
-  for (int i = 0; i < MAX_TEMPS; ++i) temp_map[i] = NULL;
-  current_reg = 0;
-
-  TACInstruction *current = head;
-  while (current) {
-        // Add defensive checks for NULL names
-        if (current->op != OP_LABEL && current->op != OP_GOTO &&
-            current->result.type == ADDR_VAR && !current->result.content.name) {
-            current = current->next; // Skip malformed instruction
+    for (int i = 0; i < plan.length; ++i) {
+        FlowNode f = plan.nodes[i];
+        TACInstruction *p = f.instruction;
+        if (p->op == OP_LABEL) {
+            fprintf(out, "block_%s:\n", p->result.content.name);
             continue;
         }
-
-    switch (current->op) {
-      case OP_ASSIGN: {
-        char* reg1 = get_reg_for_addr(current->arg1, output_file);
-        if (current->result.content.name[0] == 't') {
-          int temp_num = atoi(current->result.content.name + 1);
-          if (temp_num >= 0 && temp_num < MAX_TEMPS) {
-            if (temp_map[temp_num]) free(temp_map[temp_num]);
-            temp_map[temp_num] = strdup(reg1);
-          }
-        } else {
-          fprintf(output_file, "\tsw %s, %s\n", reg1, current->result.content.name);
+        if (p->op == OP_GOTO) {
+            fprintf(out, "\tj block_%s\n\tnop\n", p->result.content.name);
+            continue;
         }
-        free(reg1);
-        break;
-      }
-      case OP_ADD: case OP_SUB: case OP_MUL: case OP_DIV: case OP_MOD: {
-        char* reg1 = get_reg_for_addr(current->arg1, output_file);
-        char* reg2 = get_reg_for_addr(current->arg2, output_file);
-        char* reg3 = next_reg_str();
-        const char* op_str = (current->op == OP_ADD) ? "add" :
-                  (current->op == OP_SUB) ? "sub" :
-                  (current->op == OP_MUL) ? "mul" :
-                  (current->op == OP_DIV) ? "div" : "rem"; // MIPS uses 'rem' for modulo
-        fprintf(output_file, "\t%s %s, %s, %s\n", op_str, reg3, reg1, reg2);
-        if (current->result.content.name[0] == 't') {
-          int temp_num = atoi(current->result.content.name + 1);
-          if (temp_num >= 0 && temp_num < MAX_TEMPS) {
-            if (temp_map[temp_num]) free(temp_map[temp_num]);
-            temp_map[temp_num] = strdup(reg3);
-          }
-        } else {
-          fprintf(output_file, "\tsw %s, %s\n", reg3, current->result.content.name);
+        const char *a = read_operand(out, &plan, &stats, p->arg1, f.left, "$t8");
+        if (p->op == OP_IFZ) {
+            fprintf(out, "\tbeqz %s, block_%s\n\tnop\n", a, p->result.content.name);
+            continue;
         }
-        free(reg1); free(reg2); free(reg3);
-        break;
-      }
-      case OP_LT:
-      case OP_GT:
-      case OP_EQ: {
-        char* reg1 = get_reg_for_addr(current->arg1, output_file);
-        char* reg2 = get_reg_for_addr(current->arg2, output_file);
-        char* reg3 = next_reg_str();
-         const char* op_str = (current->op == OP_LT) ? "slt" :
-                  (current->op == OP_GT) ? "sgt" : "seq";
-        
-        fprintf(output_file, "\t%s %s, %s, %s\n", op_str, reg3, reg1, reg2);
-
-        if (current->result.content.name[0] == 't') {
-          int temp_num = atoi(current->result.content.name + 1);
-          if (temp_num >= 0 && temp_num < MAX_TEMPS) {
-            if (temp_map[temp_num]) free(temp_map[temp_num]);
-            temp_map[temp_num] = strdup(reg3);
-          }
-        } else {
-          fprintf(output_file, "\tsw %s, %s\n", reg3, current->result.content.name);
+        if (p->op == OP_PRINT) {
+            fprintf(out, "\tmove $a0, %s\n\tli $v0, 1\n\tsyscall\n"
+                         "\tli $a0, 10\n\tli $v0, 11\n\tsyscall\n", a);
+            continue;
         }
-        free(reg1); free(reg2); free(reg3);
-        break;
-      }
-
-      case OP_PRINT: {
-        char* reg1 = get_reg_for_addr(current->arg1, output_file);
-        fprintf(output_file, "\tmove $a0, %s\n", reg1);
-        fprintf(output_file, "\tli $v0, 1\n\tsyscall\n");
-        fprintf(output_file, "\tli $a0, 10\n\tli $v0, 11\n\tsyscall\n");
-       free(reg1);
-        break;
-      }
-      case OP_LABEL: {
-                if (current->result.content.name) {
-            fprintf(output_file, "%s:\n", current->result.content.name);
-                }
-        break;
-      }
-      case OP_IFZ: {
-        char* reg1 = get_reg_for_addr(current->arg1, output_file);
-                if (current->result.content.name) {
-            fprintf(output_file, "\tbeqz %s, %s\n", reg1, current->result.content.name);
-                }
-        free(reg1);
-        break;
-      }
-      case OP_GOTO: {
-                if (current->result.content.name) {
-            fprintf(output_file, "\tj %s\n", current->result.content.name);
-                }
-        break;
-      }
-      default: break;
+        int r = plan.location[f.def];
+        const char *dest = r < budget ? registers[r] : "$v1";
+        if (p->op == OP_ASSIGN) {
+            if (dest != a) fprintf(out, "\tmove %s, %s\n", dest, a);
+        } else {
+            const char *b = read_operand(out, &plan, &stats, p->arg2, f.right, "$t9");
+            fprintf(out, "\t%s %s, %s, %s\n", ops[p->op], dest, a, b);
+        }
+        if (r >= budget) {
+            fprintf(out, "\tsw %s, spill_%d\n", dest, r - budget);
+            stats.stores++;
+        }
     }
-    current = current->next;
-  }
+    fprintf(out, "\tli $v0, 10\n\tsyscall\n");
+    free_allocation(plan);
+    return stats;
+}
 
-  for (int i = 0; i < MAX_TEMPS; ++i) if(temp_map[i]) free(temp_map[i]);
-    fprintf(output_file, "\n\t# Exit program\n\tli $v0, 10\n\tsyscall\n");
+// Count emitted instructions before pseudo-instruction expansion. Labels and
+// directives are unindented. A failed measurement always keeps the baseline.
+int measure_cost(TACInstruction *head, SpillStats *stats, int *instructions, int budget) {
+    FILE *stream = tmpfile();
+    if (!stream) return 0;
+    *stats = generate_mips(head, stream, budget);
+    if (ferror(stream) || fseek(stream, 0, SEEK_SET)) {
+        fclose(stream);
+        return 0;
+    }
+    int start = 1, ch;
+    *instructions = 0;
+    while ((ch = fgetc(stream)) != EOF) {
+        if (start && ch == '\t') ++*instructions;
+        start = ch == '\n';
+    }
+    int ok = !ferror(stream);
+    return fclose(stream) == 0 && ok;
+}
+
+const char *performance_rejection(TACInstruction *baseline, TACInstruction *candidate, int budget) {
+    SpillStats a, b;
+    int before, after;
+    if (!baseline || !candidate || !measure_cost(baseline, &a, &before, budget) ||
+        !measure_cost(candidate, &b, &after, budget)) return "measurement_failed";
+    if (b.peak > a.peak) return "peak";
+    if (b.slots > a.slots) return "slots";
+    if (b.stores > a.stores) return "stores";
+    if (b.reloads > a.reloads) return "reloads";
+    if (after > before) return "static_mips";
+    if (b.peak == a.peak && b.slots == a.slots && b.stores == a.stores &&
+        b.reloads == a.reloads && after == before) return "tie";
+    return NULL;
 }
