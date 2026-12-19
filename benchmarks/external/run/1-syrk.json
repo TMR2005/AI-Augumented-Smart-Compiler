@@ -1,0 +1,12 @@
+{
+  "input_tokens": 1242,
+  "cached_tokens": 0,
+  "output_tokens": 476,
+  "thinking_tokens": 0,
+  "estimated_usd": 0.0015626,
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "KTAma-28Jv214t4P0IDiyA0",
+  "finish": "STOP",
+  "candidate": "valpha = 2\nvbeta = 3\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vC_0_0 * vbeta\nt2 = valpha * vA_0_0\nt3 = t2 * vA_0_0\nt4 = t1 + t3\nt5 = valpha * vA_0_1\nt6 = t5 * vA_0_1\nt7 = t4 + t6\nvC_0_0 = t7\nt8 = vC_1_0 * vbeta\nt10 = valpha * vA_1_0\nt11 = t10 * vA_0_0\nt12 = t8 + t11\nt16 = valpha * vA_1_1\nt17 = t16 * vA_0_1\nt18 = t12 + t17\nvC_1_0 = t18\nt9 = vC_1_1 * vbeta\nt13 = valpha * vA_1_0\nt14 = t13 * vA_1_0\nt15 = t9 + t14\nt19 = valpha * vA_1_1\nt20 = t19 * vA_1_1\nt21 = t15 + t20\nvC_1_1 = t21\nt22 = pass + 1\npass = t22\nGOTO L0\nL1:\nPRINT vC_0_0\nPRINT vC_0_1\nPRINT vC_1_0\nPRINT vC_1_1",
+  "elapsed_s": 1.478
+}

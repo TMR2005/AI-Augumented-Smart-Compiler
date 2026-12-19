@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "AhUma_f5D5Wgz7sPk-zR2Qw",
+  "finish": "STOP",
+  "candidate": "a = 0\nb = 0\nc = 0\nd = 0\ne = 0\nf = 0\ng = 0\nh = 0\ni = 0\nn = 0\nL0:\nt0 = n < 15\nIFZ t0 GOTO L1\ni = h\nh = g\ng = f\nf = e\ne = d\nd = c\nc = b\nb = a\na = n * n\nn = n + 1\nGOTO L0\nL1:\nt3 = a - i\nPRINT t3\nt4 = b + c\nt5 = t4 + d\nt6 = t5 + e\nt7 = t6 + f\nt8 = t7 + g\nt9 = t8 + h\nPRINT t9"
+}

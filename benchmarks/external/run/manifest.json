@@ -1,0 +1,281 @@
+{
+  "budgets": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "hashes": {
+    "Makefile": "2a31ed67c15289a71a2de2534ba2789d6e5083f42b162afc2c6371b699bae7d2",
+    "benchmarks/ablation.py": "efaa0e57a1840ce7e32e66484553b354c8916ba4d3e1a559ca5322b0d2751e2e",
+    "benchmarks/external/PLAN.md": "a9dfd4b5f4117d1350d9230aaf6ebea11704565b40e5e702160cb8ae046906af",
+    "benchmarks/external/adapt.py": "8afd0f035f6d346d9039339d97210e9cd83dbe14b7608363f3ff246a9014a2a8",
+    "benchmarks/external/programs/2mm.mc": "33a37c68b6de11e55f6cb16f33491226ea123339262df66ef307cc3836a4fa5f",
+    "benchmarks/external/programs/3mm.mc": "1e797fe1d6c3088b0be7ca76978c89c5807bdd6c2313a0b13b683b1b57d0bae7",
+    "benchmarks/external/programs/atax.mc": "0dc80719452aac1205d8d0cf908ead9ac612851a57dfb327f2d663fb96d60bdf",
+    "benchmarks/external/programs/bicg.mc": "e4ae09cc8f60cdc7371180827eee1cc412f86ea5f2034b4ba13b649dd002e054",
+    "benchmarks/external/programs/doitgen.mc": "3f1755e3f60600a36c58723eda5a74c6f0a0a1b30521bb64f068a851aecbe6da",
+    "benchmarks/external/programs/gemm.mc": "84c7129639b2e1b7b78c2dd1be06c36543907d1a5fef406f80cfb0c5f64ff883",
+    "benchmarks/external/programs/gemver.mc": "7fe939e85219c9878c423832206ee4330ea15e4fc6e1b51c48be1a5716b2b2e9",
+    "benchmarks/external/programs/gesummv.mc": "96a2b3623fea6c98c66f9f033df9bcf46256afdbe2741ba9c606fb2f1fe8ca91",
+    "benchmarks/external/programs/mvt.mc": "99049989a8a27b9d8b8c895ab8af2e4ac00c04508711c340334ee0e42c97bdbd",
+    "benchmarks/external/programs/symm.mc": "92a01711db5e54ce2fa9875ae907b9efd3b3d46ba0cbdb862c71733959e365a3",
+    "benchmarks/external/programs/syr2k.mc": "a4a27ca2c5851751694992b18d653e57cdbf3fb7175de6fce764e20c818430f1",
+    "benchmarks/external/programs/syrk.mc": "ae367189d547cfe00ed1288ed1efa73e43b7e62102d7b7c829c61238b5cdf09a",
+    "benchmarks/external/programs/trmm.mc": "c145d3895a6c5fa96bd41aed2fc56a6b3182dfb3dd9dbdb2e5a8852ed02f9015",
+    "benchmarks/external/study.py": "de38c901259fa8ec2f2a2e1d360b518c321d4a0bc761c6847d1a623c1297bda7",
+    "benchmarks/external/upstream/2mm.c": "9e4d952429dfebe2130ce86de6c894f35f43fac899e8e65e94b413e79462e481",
+    "benchmarks/external/upstream/3mm.c": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+    "benchmarks/external/upstream/LICENSE.txt": "051cd26bce2f040209767780e375fb048efb14eb97001b24259f532f54917a4f",
+    "benchmarks/external/upstream/atax.c": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb",
+    "benchmarks/external/upstream/bicg.c": "540a0f5864bc443857a5fa5ac473c7302980f32294a33c8dc10f49ddf8612115",
+    "benchmarks/external/upstream/doitgen.c": "fb1aed52d0707a37eb557474703b9503b2b103fd9128cce6f125fbbabfe13a5e",
+    "benchmarks/external/upstream/gemm.c": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+    "benchmarks/external/upstream/gemver.c": "fc130ebf4e632bfb24dabe9f61d9184a05ad8618551bef7533d4a903caee4147",
+    "benchmarks/external/upstream/gesummv.c": "0500b876ed3d2058cdea353119d0e8e9d814e8c531c9437e069121d13e80231f",
+    "benchmarks/external/upstream/mvt.c": "201dfe26e1119f3901b11f4c802e970dc48c7f6a0e64dca71854292d0c689465",
+    "benchmarks/external/upstream/symm.c": "cd5355043f9a4b7300886fbfb1d25720456f6f65375838353fd633b5ece27814",
+    "benchmarks/external/upstream/syr2k.c": "4d7a77f3516a1f97f551582fdb6d5c6aedf7a515bc8329bc041d8161440b2663",
+    "benchmarks/external/upstream/syrk.c": "db06033355fec93ffefb4ace46f0f8a551b5c49e83b97ed3839e3602d72270df",
+    "benchmarks/external/upstream/trmm.c": "cb0448897ccc566ff9d1cfd24c872e7ffc103a24c6924b75a63787d639b9a2f1",
+    "benchmarks/run.py": "c82d0974c3e5acf71845622b36a75359762e0227b96a81655df8f5b0eecbca56",
+    "examples/Mars4_5.jar": "ac340b676ba2b62246b9df77e62f81ad4447bcfd329ab539716bcd09950b7096",
+    "llm/gemini.py": "20c5cf473e56c52883b5ecf5a719ee5070d930b9b81107942511da0b9d9b2d46",
+    "llm/gemini_prompt.py": "d57db7cc1057c00921b39f2a06d8c3bc803fc6271b9c9fce3ebbacd142a3dcc7",
+    "llm/verifier.py": "6686079ae11b9e693ffd4bfdb8834161e10f18d33663c64eaa231729a5a61c36",
+    "src/ast.c": "71629a5f0c12232649ac275c41b393e4bb4c87284eb948a26a852e4ec0202a5e",
+    "src/ast.h": "2027eafe84ecae282c9933fbfe095133a3f8661056f0371eb3057632e6fe1102",
+    "src/codegen.c": "40bcc4ccd04aea981e7446013602bb56ff28ce222779d13854a89e1c2d44f710",
+    "src/codegen.h": "0f3161e9d71f2ed6ae7c3672a321d7619379760c2c914d97b7c3d1081764e687",
+    "src/ir_gen.c": "8126a7ed379c1ba19999a7d1c25db2a6757f2161e06906902b95ce0e3ae852bb",
+    "src/ir_gen.h": "cb44cc81618d1da0c2159be879251b3d0e252e5a33553d45fa6acbb717eaa004",
+    "src/llm_helper.c": "4cfc8b5b345a0069bcc353bdf5ac11bcec8a4cdf4eaac65f8437538587f072ef",
+    "src/llm_helper.h": "21f98f57626cfa1e48a7760afea7af0e6645f5877cb59e1bba55a7f1b2f4eef3",
+    "src/main.c": "3415224e55d799725dc480e6519dc91c350322da2dcb8354c0b4986c7a2b4b22",
+    "src/minic.l": "abe5854ea5ea3231f00551a5428998cf77d9bcd537e2d23ba478b7698203028c",
+    "src/minic.y": "336956ee2a2d52ac5cc9c35678ad712f2453b28586827f9e354598bebeb22480",
+    "src/optimizer.c": "edb7bf341b2e7b787339f0bad18e0a7429777c1fa4d1ebbe3d482d38d77e6930",
+    "src/optimizer.h": "9e06118cf9632b113b2313772d9d81ed584d7762d7470a4028d376481b957c2c",
+    "src/pressure_analyzer.c": "67cf84715cc3b56f862338b8d6989140dbf9f10472906fc206d9de00b33b8576",
+    "src/pressure_analyzer.h": "185b28e1e00fee6d926b985e6a0a4810eae2599c84007705d1243eff9660d5a7",
+    "src/scheduler.c": "e43340d26c3e6e0de6ca1eceb807b8dc39417730948af382f12c05f2cf4d7e2c",
+    "src/scheduler.h": "690a94fe7972c9aa66833bf16408f7cb2ffb7dfb2205f1321781ff7ae8144a04",
+    "src/semantic.c": "3a567c7d3ba2a1df2eca2a842eaf1dbe761a03453fc2fe58fa92c5e73ba2a9f7",
+    "src/semantic.h": "e3e2d02f8d2dc986c6820158564115aa2ce5e3f70823f4b68c04af8cad6ea3bd",
+    "src/tac_serializer.c": "f1735cd7d128062d697a091b29eba95424e2b9ae691562d5de5ce01141c72cb8",
+    "src/tac_serializer.h": "4fac5e7a6ebb52d53d0321053c3dd1ad1f1509a7daf952ac8f6d6ed426a4630c",
+    "tests/ablation_driver.c": "455971eba6263e2af1fdd372217874191dcaaed14a238d6f7b229c27e860b6b4",
+    "tests/backend.c": "da26d10e135be2ab94b4abf6de9048604cc43418d87186c85accc976457aad2d"
+  },
+  "references": {
+    "2mm": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 517,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "2574 1163 3042 1403",
+        "peak": 24,
+        "program": "2mm",
+        "reloads": 40,
+        "slots": 16,
+        "static_mips": 251,
+        "stores": 22
+      },
+      "tac": "valpha = 2\nvbeta = 3\nvtmp_0_0 = 2\nvtmp_0_1 = 6\nvtmp_1_0 = 5\nvtmp_1_1 = 6\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvD_0_0 = 6\nvD_0_1 = 3\nvD_1_0 = 2\nvD_1_1 = 3\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvtmp_0_0 = 0\nt1 = valpha * vA_0_0\nt2 = t1 * vB_0_0\nvtmp_0_0 = t2\nt4 = valpha * vA_0_1\nt5 = t4 * vB_1_0\nt6 = t2 + t5\nvtmp_0_0 = t6\nvtmp_0_1 = 0\nt7 = valpha * vA_0_0\nt8 = t7 * vB_0_1\nvtmp_0_1 = t8\nt10 = valpha * vA_0_1\nt11 = t10 * vB_1_1\nt12 = t8 + t11\nvtmp_0_1 = t12\nvtmp_1_0 = 0\nt13 = valpha * vA_1_0\nt14 = t13 * vB_0_0\nvtmp_1_0 = t14\nt16 = valpha * vA_1_1\nt17 = t16 * vB_1_0\nt18 = t14 + t17\nvtmp_1_0 = t18\nvtmp_1_1 = 0\nt19 = valpha * vA_1_0\nt20 = t19 * vB_0_1\nvtmp_1_1 = t20\nt22 = valpha * vA_1_1\nt23 = t22 * vB_1_1\nt24 = t20 + t23\nvtmp_1_1 = t24\nt25 = vD_0_0 * vbeta\nvD_0_0 = t25\nt26 = t6 * vC_0_0\nt27 = t25 + t26\nvD_0_0 = t27\nt28 = t12 * vC_1_0\nt29 = t27 + t28\nvD_0_0 = t29\nt30 = vD_0_1 * vbeta\nvD_0_1 = t30\nt31 = t6 * vC_0_1\nt32 = t30 + t31\nvD_0_1 = t32\nt33 = t12 * vC_1_1\nt34 = t32 + t33\nvD_0_1 = t34\nt35 = vD_1_0 * vbeta\nvD_1_0 = t35\nt36 = t18 * vC_0_0\nt37 = t35 + t36\nvD_1_0 = t37\nt38 = t24 * vC_1_0\nt39 = t37 + t38\nvD_1_0 = t39\nt40 = vD_1_1 * vbeta\nvD_1_1 = t40\nt41 = t18 * vC_0_1\nt42 = t40 + t41\nvD_1_1 = t42\nt43 = t24 * vC_1_1\nt44 = t42 + t43\nvD_1_1 = t44\nt45 = pass + 1\npass = t45\nGOTO L0\nL1:\nPRINT vD_0_0\nPRINT vD_0_1\nPRINT vD_1_0\nPRINT vD_1_1\n"
+    },
+    "3mm": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 558,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "2174 1371 2612 1650",
+        "peak": 27,
+        "program": "3mm",
+        "reloads": 40,
+        "slots": 19,
+        "static_mips": 276,
+        "stores": 20
+      },
+      "tac": "vE_0_0 = 7\nvE_0_1 = 4\nvE_1_0 = 3\nvE_1_1 = 4\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\nvF_0_0 = 1\nvF_0_1 = 5\nvF_1_0 = 4\nvF_1_1 = 5\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvD_0_0 = 6\nvD_0_1 = 3\nvD_1_0 = 2\nvD_1_1 = 3\nvG_0_0 = 2\nvG_0_1 = 6\nvG_1_0 = 5\nvG_1_1 = 6\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvE_0_0 = 0\nt1 = vA_0_0 * vB_0_0\nvE_0_0 = t1\nt3 = vA_0_1 * vB_1_0\nt4 = t1 + t3\nvE_0_0 = t4\nvE_0_1 = 0\nt5 = vA_0_0 * vB_0_1\nvE_0_1 = t5\nt7 = vA_0_1 * vB_1_1\nt8 = t5 + t7\nvE_0_1 = t8\nvE_1_0 = 0\nt9 = vA_1_0 * vB_0_0\nvE_1_0 = t9\nt11 = vA_1_1 * vB_1_0\nt12 = t9 + t11\nvE_1_0 = t12\nvE_1_1 = 0\nt13 = vA_1_0 * vB_0_1\nvE_1_1 = t13\nt15 = vA_1_1 * vB_1_1\nt16 = t13 + t15\nvE_1_1 = t16\nvF_0_0 = 0\nt17 = vC_0_0 * vD_0_0\nvF_0_0 = t17\nt19 = vC_0_1 * vD_1_0\nt20 = t17 + t19\nvF_0_0 = t20\nvF_0_1 = 0\nt21 = vC_0_0 * vD_0_1\nvF_0_1 = t21\nt23 = vC_0_1 * vD_1_1\nt24 = t21 + t23\nvF_0_1 = t24\nvF_1_0 = 0\nt25 = vC_1_0 * vD_0_0\nvF_1_0 = t25\nt27 = vC_1_1 * vD_1_0\nt28 = t25 + t27\nvF_1_0 = t28\nvF_1_1 = 0\nt29 = vC_1_0 * vD_0_1\nvF_1_1 = t29\nt31 = vC_1_1 * vD_1_1\nt32 = t29 + t31\nvF_1_1 = t32\nvG_0_0 = 0\nt33 = t4 * t20\nvG_0_0 = t33\nt35 = t8 * t28\nt36 = t33 + t35\nvG_0_0 = t36\nvG_0_1 = 0\nt37 = t4 * t24\nvG_0_1 = t37\nt39 = t8 * t32\nt40 = t37 + t39\nvG_0_1 = t40\nvG_1_0 = 0\nt41 = t12 * t20\nvG_1_0 = t41\nt43 = t16 * t28\nt44 = t41 + t43\nvG_1_0 = t44\nvG_1_1 = 0\nt45 = t12 * t24\nvG_1_1 = t45\nt47 = t16 * t32\nt48 = t45 + t47\nvG_1_1 = t48\nt49 = pass + 1\npass = t49\nGOTO L0\nL1:\nPRINT vG_0_0\nPRINT vG_0_1\nPRINT vG_1_0\nPRINT vG_1_1\n"
+    },
+    "atax": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 165,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "468 714",
+        "peak": 11,
+        "program": "atax",
+        "reloads": 8,
+        "slots": 4,
+        "static_mips": 92,
+        "stores": 4
+      },
+      "tac": "vA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvx_0 = 2\nvx_1 = 6\nvy_0 = 3\nvy_1 = 7\nvtmp_0 = 2\nvtmp_1 = 6\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvy_0 = 0\nvy_1 = 0\nvtmp_0 = 0\nt1 = vA_0_0 * vx_0\nvtmp_0 = t1\nt3 = vA_0_1 * vx_1\nt4 = t1 + t3\nvtmp_0 = t4\nt5 = vA_0_0 * t4\nvy_0 = t5\nt7 = vA_0_1 * t4\nvy_1 = t7\nvtmp_1 = 0\nt9 = vA_1_0 * vx_0\nvtmp_1 = t9\nt11 = vA_1_1 * vx_1\nt12 = t9 + t11\nvtmp_1 = t12\nt13 = vA_1_0 * t12\nt14 = t5 + t13\nvy_0 = t14\nt15 = vA_1_1 * t12\nt16 = t7 + t15\nvy_1 = t16\nt17 = pass + 1\npass = t17\nGOTO L0\nL1:\nPRINT vy_0\nPRINT vy_1\n"
+    },
+    "bicg": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 231,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "51 70 38 41",
+        "peak": 14,
+        "program": "bicg",
+        "reloads": 12,
+        "slots": 7,
+        "static_mips": 126,
+        "stores": 13
+      },
+      "tac": "vA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvs_0 = 4\nvs_1 = 1\nvq_0 = 2\nvq_1 = 6\nvp_0 = 1\nvp_1 = 5\nvr_0 = 3\nvr_1 = 7\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvs_0 = 0\nvs_1 = 0\nvq_0 = 0\nt1 = vr_0 * vA_0_0\nvs_0 = t1\nt3 = vA_0_0 * vp_0\nvq_0 = t3\nt5 = vr_0 * vA_0_1\nvs_1 = t5\nt7 = vA_0_1 * vp_1\nt8 = t3 + t7\nvq_0 = t8\nvq_1 = 0\nt9 = vr_1 * vA_1_0\nt10 = t1 + t9\nvs_0 = t10\nt11 = vA_1_0 * vp_0\nvq_1 = t11\nt13 = vr_1 * vA_1_1\nt14 = t5 + t13\nvs_1 = t14\nt15 = vA_1_1 * vp_1\nt16 = t11 + t15\nvq_1 = t16\nt17 = pass + 1\npass = t17\nGOTO L0\nL1:\nPRINT vs_0\nPRINT vs_1\nPRINT vq_0\nPRINT vq_1\n"
+    },
+    "doitgen": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 409,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "231 405 294 495 87 135 93 165",
+        "peak": 15,
+        "program": "doitgen",
+        "reloads": 27,
+        "slots": 8,
+        "static_mips": 216,
+        "stores": 12
+      },
+      "tac": "vA_0_0_0 = 3\nvA_0_0_1 = 7\nvA_0_1_0 = 6\nvA_0_1_1 = 7\nvA_1_0_0 = 3\nvA_1_0_1 = 1\nvA_1_1_0 = 1\nvA_1_1_1 = 3\nvC4_0_0 = 1\nvC4_0_1 = 5\nvC4_1_0 = 4\nvC4_1_1 = 5\nvsum_0 = 6\nvsum_1 = 3\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvsum_0 = 0\nt1 = vA_0_0_0 * vC4_0_0\nvsum_0 = t1\nt3 = vA_0_0_1 * vC4_1_0\nt4 = t1 + t3\nvsum_0 = t4\nvsum_1 = 0\nt5 = vA_0_0_0 * vC4_0_1\nvsum_1 = t5\nt7 = vA_0_0_1 * vC4_1_1\nt8 = t5 + t7\nvsum_1 = t8\nvA_0_0_0 = t4\nvA_0_0_1 = t8\nvsum_0 = 0\nt9 = vA_0_1_0 * vC4_0_0\nvsum_0 = t9\nt11 = vA_0_1_1 * vC4_1_0\nt12 = t9 + t11\nvsum_0 = t12\nvsum_1 = 0\nt13 = vA_0_1_0 * vC4_0_1\nvsum_1 = t13\nt15 = vA_0_1_1 * vC4_1_1\nt16 = t13 + t15\nvsum_1 = t16\nvA_0_1_0 = t12\nvA_0_1_1 = t16\nvsum_0 = 0\nt17 = vA_1_0_0 * vC4_0_0\nvsum_0 = t17\nt19 = vA_1_0_1 * vC4_1_0\nt20 = t17 + t19\nvsum_0 = t20\nvsum_1 = 0\nt21 = vA_1_0_0 * vC4_0_1\nvsum_1 = t21\nt23 = vA_1_0_1 * vC4_1_1\nt24 = t21 + t23\nvsum_1 = t24\nvA_1_0_0 = t20\nvA_1_0_1 = t24\nvsum_0 = 0\nt25 = vA_1_1_0 * vC4_0_0\nvsum_0 = t25\nt27 = vA_1_1_1 * vC4_1_0\nt28 = t25 + t27\nvsum_0 = t28\nvsum_1 = 0\nt29 = vA_1_1_0 * vC4_0_1\nvsum_1 = t29\nt31 = vA_1_1_1 * vC4_1_1\nt32 = t29 + t31\nvsum_1 = t32\nvA_1_1_0 = t28\nvA_1_1_1 = t32\nt33 = pass + 1\npass = t33\nGOTO L0\nL1:\nPRINT vA_0_0_0\nPRINT vA_0_0_1\nPRINT vA_0_1_0\nPRINT vA_0_1_1\nPRINT vA_1_0_0\nPRINT vA_1_0_1\nPRINT vA_1_1_0\nPRINT vA_1_1_1\n"
+    },
+    "gemm": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 338,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "533 98 593 122",
+        "peak": 16,
+        "program": "gemm",
+        "reloads": 26,
+        "slots": 9,
+        "static_mips": 169,
+        "stores": 12
+      },
+      "tac": "valpha = 2\nvbeta = 3\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vC_0_0 * vbeta\nvC_0_0 = t1\nt2 = vC_0_1 * vbeta\nvC_0_1 = t2\nt3 = valpha * vA_0_0\nt4 = t3 * vB_0_0\nt5 = t1 + t4\nvC_0_0 = t5\nt6 = valpha * vA_0_0\nt7 = t6 * vB_0_1\nt8 = t2 + t7\nvC_0_1 = t8\nt9 = valpha * vA_0_1\nt10 = t9 * vB_1_0\nt11 = t5 + t10\nvC_0_0 = t11\nt12 = valpha * vA_0_1\nt13 = t12 * vB_1_1\nt14 = t8 + t13\nvC_0_1 = t14\nt15 = vC_1_0 * vbeta\nvC_1_0 = t15\nt16 = vC_1_1 * vbeta\nvC_1_1 = t16\nt17 = valpha * vA_1_0\nt18 = t17 * vB_0_0\nt19 = t15 + t18\nvC_1_0 = t19\nt20 = valpha * vA_1_0\nt21 = t20 * vB_0_1\nt22 = t16 + t21\nvC_1_1 = t22\nt23 = valpha * vA_1_1\nt24 = t23 * vB_1_0\nt25 = t19 + t24\nvC_1_0 = t25\nt26 = valpha * vA_1_1\nt27 = t26 * vB_1_1\nt28 = t22 + t27\nvC_1_1 = t28\nt29 = pass + 1\npass = t29\nGOTO L0\nL1:\nPRINT vC_0_0\nPRINT vC_0_1\nPRINT vC_1_0\nPRINT vC_1_1\n"
+    },
+    "gemver": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 506,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "1962919 1113737",
+        "peak": 29,
+        "program": "gemver",
+        "reloads": 40,
+        "slots": 21,
+        "static_mips": 235,
+        "stores": 30
+      },
+      "tac": "valpha = 2\nvbeta = 3\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvu1_0 = 6\nvu1_1 = 3\nvv1_0 = 7\nvv1_1 = 4\nvu2_0 = 7\nvu2_1 = 4\nvv2_0 = 1\nvv2_1 = 5\nvw_0 = 1\nvw_1 = 5\nvx_0 = 2\nvx_1 = 6\nvy_0 = 3\nvy_1 = 7\nvz_0 = 4\nvz_1 = 1\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vu1_0 * vv1_0\nt2 = vA_0_0 + t1\nt3 = vu2_0 * vv2_0\nt4 = t2 + t3\nvA_0_0 = t4\nt5 = vu1_0 * vv1_1\nt6 = vA_0_1 + t5\nt7 = vu2_0 * vv2_1\nt8 = t6 + t7\nvA_0_1 = t8\nt9 = vu1_1 * vv1_0\nt10 = vA_1_0 + t9\nt11 = vu2_1 * vv2_0\nt12 = t10 + t11\nvA_1_0 = t12\nt13 = vu1_1 * vv1_1\nt14 = vA_1_1 + t13\nt15 = vu2_1 * vv2_1\nt16 = t14 + t15\nvA_1_1 = t16\nt17 = vbeta * t4\nt18 = t17 * vy_0\nt19 = vx_0 + t18\nvx_0 = t19\nt20 = vbeta * t12\nt21 = t20 * vy_1\nt22 = t19 + t21\nvx_0 = t22\nt23 = vbeta * t8\nt24 = t23 * vy_0\nt25 = vx_1 + t24\nvx_1 = t25\nt26 = vbeta * t16\nt27 = t26 * vy_1\nt28 = t25 + t27\nvx_1 = t28\nt29 = t22 + vz_0\nvx_0 = t29\nt30 = t28 + vz_1\nvx_1 = t30\nt31 = valpha * t4\nt32 = t31 * t29\nt33 = vw_0 + t32\nvw_0 = t33\nt34 = valpha * t8\nt35 = t34 * t30\nt36 = t33 + t35\nvw_0 = t36\nt37 = valpha * t12\nt38 = t37 * t29\nt39 = vw_1 + t38\nvw_1 = t39\nt40 = valpha * t16\nt41 = t40 * t30\nt42 = t39 + t41\nvw_1 = t42\nt43 = pass + 1\npass = t43\nGOTO L0\nL1:\nPRINT vw_0\nPRINT vw_1\n"
+    },
+    "gesummv": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 223,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "138 168",
+        "peak": 17,
+        "program": "gesummv",
+        "reloads": 11,
+        "slots": 9,
+        "static_mips": 124,
+        "stores": 9
+      },
+      "tac": "valpha = 2\nvbeta = 3\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\nvtmp_0 = 2\nvtmp_1 = 6\nvx_0 = 2\nvx_1 = 6\nvy_0 = 3\nvy_1 = 7\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvtmp_0 = 0\nvy_0 = 0\nt1 = vA_0_0 * vx_0\nvtmp_0 = t1\nt3 = vB_0_0 * vx_0\nvy_0 = t3\nt5 = vA_0_1 * vx_1\nt6 = t5 + t1\nvtmp_0 = t6\nt7 = vB_0_1 * vx_1\nt8 = t7 + t3\nvy_0 = t8\nt9 = valpha * t6\nt10 = vbeta * t8\nt11 = t9 + t10\nvy_0 = t11\nvtmp_1 = 0\nvy_1 = 0\nt12 = vA_1_0 * vx_0\nvtmp_1 = t12\nt14 = vB_1_0 * vx_0\nvy_1 = t14\nt16 = vA_1_1 * vx_1\nt17 = t16 + t12\nvtmp_1 = t17\nt18 = vB_1_1 * vx_1\nt19 = t18 + t14\nvy_1 = t19\nt20 = valpha * t17\nt21 = vbeta * t19\nt22 = t20 + t21\nvy_1 = t22\nt23 = pass + 1\npass = t23\nGOTO L0\nL1:\nPRINT vy_0\nPRINT vy_1\n"
+    },
+    "mvt": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 201,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "100 146 69 91",
+        "peak": 14,
+        "program": "mvt",
+        "reloads": 12,
+        "slots": 6,
+        "static_mips": 114,
+        "stores": 6
+      },
+      "tac": "vx1_0 = 2\nvx1_1 = 6\nvx2_0 = 3\nvx2_1 = 7\nvy_1_0 = 7\nvy_1_1 = 4\nvy_2_0 = 1\nvy_2_1 = 5\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vA_0_0 * vy_1_0\nt2 = vx1_0 + t1\nvx1_0 = t2\nt3 = vA_0_1 * vy_1_1\nt4 = t2 + t3\nvx1_0 = t4\nt5 = vA_1_0 * vy_1_0\nt6 = vx1_1 + t5\nvx1_1 = t6\nt7 = vA_1_1 * vy_1_1\nt8 = t6 + t7\nvx1_1 = t8\nt9 = vA_0_0 * vy_2_0\nt10 = vx2_0 + t9\nvx2_0 = t10\nt11 = vA_1_0 * vy_2_1\nt12 = t10 + t11\nvx2_0 = t12\nt13 = vA_0_1 * vy_2_0\nt14 = vx2_1 + t13\nvx2_1 = t14\nt15 = vA_1_1 * vy_2_1\nt16 = t14 + t15\nvx2_1 = t16\nt17 = pass + 1\npass = t17\nGOTO L0\nL1:\nPRINT vx1_0\nPRINT vx1_1\nPRINT vx2_0\nPRINT vx2_1\n"
+    },
+    "symm": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 385,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "477 90 593 122",
+        "peak": 16,
+        "program": "symm",
+        "reloads": 30,
+        "slots": 9,
+        "static_mips": 190,
+        "stores": 13
+      },
+      "tac": "valpha = 2\nvbeta = 3\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\nvtemp2 = 0\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvtemp2 = 0\nt1 = vbeta * vC_0_0\nt2 = valpha * vB_0_0\nt3 = t2 * vA_0_0\nt4 = t1 + t3\nt5 = valpha * 0\nt6 = t4 + t5\nvC_0_0 = t6\nvtemp2 = 0\nt7 = vbeta * vC_0_1\nt8 = valpha * vB_0_1\nt9 = t8 * vA_0_0\nt10 = t7 + t9\nt11 = valpha * 0\nt12 = t10 + t11\nvC_0_1 = t12\nvtemp2 = 0\nt13 = valpha * vB_1_0\nt14 = t13 * vA_1_0\nt15 = t6 + t14\nvC_0_0 = t15\nt16 = vB_0_0 * vA_1_0\nvtemp2 = t16\nt18 = vbeta * vC_1_0\nt19 = valpha * vB_1_0\nt20 = t19 * vA_1_1\nt21 = t18 + t20\nt22 = valpha * t16\nt23 = t21 + t22\nvC_1_0 = t23\nvtemp2 = 0\nt24 = valpha * vB_1_1\nt25 = t24 * vA_1_0\nt26 = t12 + t25\nvC_0_1 = t26\nt27 = vB_0_1 * vA_1_0\nvtemp2 = t27\nt29 = vbeta * vC_1_1\nt30 = valpha * vB_1_1\nt31 = t30 * vA_1_1\nt32 = t29 + t31\nt33 = valpha * t27\nt34 = t32 + t33\nvC_1_1 = t34\nt35 = pass + 1\npass = t35\nGOTO L0\nL1:\nPRINT vC_0_0\nPRINT vC_0_1\nPRINT vC_1_0\nPRINT vC_1_1\n"
+    },
+    "syr2k": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 388,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "349 2 481 802",
+        "peak": 17,
+        "program": "syr2k",
+        "reloads": 34,
+        "slots": 9,
+        "static_mips": 189,
+        "stores": 9
+      },
+      "tac": "valpha = 2\nvbeta = 3\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vC_0_0 * vbeta\nvC_0_0 = t1\nt2 = vA_0_0 * valpha\nt3 = t2 * vB_0_0\nt4 = vB_0_0 * valpha\nt5 = t4 * vA_0_0\nt6 = t3 + t5\nt7 = t1 + t6\nvC_0_0 = t7\nt8 = vA_0_1 * valpha\nt9 = t8 * vB_0_1\nt10 = vB_0_1 * valpha\nt11 = t10 * vA_0_1\nt12 = t9 + t11\nt13 = t7 + t12\nvC_0_0 = t13\nt14 = vC_1_0 * vbeta\nvC_1_0 = t14\nt15 = vC_1_1 * vbeta\nvC_1_1 = t15\nt16 = vA_0_0 * valpha\nt17 = t16 * vB_1_0\nt18 = vB_0_0 * valpha\nt19 = t18 * vA_1_0\nt20 = t17 + t19\nt21 = t14 + t20\nvC_1_0 = t21\nt22 = vA_1_0 * valpha\nt23 = t22 * vB_1_0\nt24 = vB_1_0 * valpha\nt25 = t24 * vA_1_0\nt26 = t23 + t25\nt27 = t15 + t26\nvC_1_1 = t27\nt28 = vA_0_1 * valpha\nt29 = t28 * vB_1_1\nt30 = vB_0_1 * valpha\nt31 = t30 * vA_1_1\nt32 = t29 + t31\nt33 = t21 + t32\nvC_1_0 = t33\nt34 = vA_1_1 * valpha\nt35 = t34 * vB_1_1\nt36 = vB_1_1 * valpha\nt37 = t36 * vA_1_1\nt38 = t35 + t37\nt39 = t27 + t38\nvC_1_1 = t39\nt40 = pass + 1\npass = t40\nGOTO L0\nL1:\nPRINT vC_0_0\nPRINT vC_0_1\nPRINT vC_1_0\nPRINT vC_1_1\n"
+    },
+    "syrk": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 233,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "509 2 545 698",
+        "peak": 12,
+        "program": "syrk",
+        "reloads": 15,
+        "slots": 5,
+        "static_mips": 125,
+        "stores": 8
+      },
+      "tac": "valpha = 2\nvbeta = 3\nvC_0_0 = 5\nvC_0_1 = 2\nvC_1_0 = 1\nvC_1_1 = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vC_0_0 * vbeta\nvC_0_0 = t1\nt2 = valpha * vA_0_0\nt3 = t2 * vA_0_0\nt4 = t1 + t3\nvC_0_0 = t4\nt5 = valpha * vA_0_1\nt6 = t5 * vA_0_1\nt7 = t4 + t6\nvC_0_0 = t7\nt8 = vC_1_0 * vbeta\nvC_1_0 = t8\nt9 = vC_1_1 * vbeta\nvC_1_1 = t9\nt10 = valpha * vA_1_0\nt11 = t10 * vA_0_0\nt12 = t8 + t11\nvC_1_0 = t12\nt13 = valpha * vA_1_0\nt14 = t13 * vA_1_0\nt15 = t9 + t14\nvC_1_1 = t15\nt16 = valpha * vA_1_1\nt17 = t16 * vA_0_1\nt18 = t12 + t17\nvC_1_0 = t18\nt19 = valpha * vA_1_1\nt20 = t19 * vA_1_1\nt21 = t15 + t20\nvC_1_1 = t21\nt22 = pass + 1\npass = t22\nGOTO L0\nL1:\nPRINT vC_0_0\nPRINT vC_0_1\nPRINT vC_1_0\nPRINT vC_1_1\n"
+    },
+    "trmm": {
+      "base": {
+        "correctness": "pass",
+        "executed_mips": 93,
+        "gate": "baseline",
+        "mode": "traditional",
+        "output": "352 52 28 4",
+        "peak": 8,
+        "program": "trmm",
+        "reloads": 0,
+        "slots": 0,
+        "static_mips": 69,
+        "stores": 0
+      },
+      "tac": "valpha = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vA_1_0 * vB_1_0\nt2 = vB_0_0 + t1\nvB_0_0 = t2\nt3 = valpha * t2\nvB_0_0 = t3\nt4 = vA_1_0 * vB_1_1\nt5 = vB_0_1 + t4\nvB_0_1 = t5\nt6 = valpha * t5\nvB_0_1 = t6\nt7 = valpha * vB_1_0\nvB_1_0 = t7\nt8 = valpha * vB_1_1\nvB_1_1 = t8\nt9 = pass + 1\npass = t9\nGOTO L0\nL1:\nPRINT vB_0_0\nPRINT vB_0_1\nPRINT vB_1_0\nPRINT vB_1_1\n"
+    }
+  },
+  "repeats": 3
+}

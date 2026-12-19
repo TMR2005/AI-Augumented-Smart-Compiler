@@ -1,0 +1,4 @@
+{
+  "baseline": "n = 1\nL0:\nt0 = n < 7\nIFZ t0 GOTO L1\nt1 = n * 2\nn = t1\nGOTO L0\nL1:\nt2 = n * 2\na = t2\nt3 = n * 3\nb = t3\nt4 = n * 4\nc = t4\nt5 = n * 5\nd = t5\nt6 = n * 6\ne = t6\nt7 = n * 7\nf = t7\nt8 = n * 8\ng = t8\nt9 = n * 9\nh = t9\nt10 = n * 10\ni = t10\nt11 = n * 11\nj = t11\nPRINT t2\nPRINT t3\nPRINT t4\nPRINT t5\nPRINT t6\nPRINT t7\nPRINT t8\nPRINT t9\nPRINT t10\nPRINT t11\n",
+  "candidate": "n = 1\nL0:\nt0 = n < 7\nIFZ t0 GOTO L1\nt1 = n * 2\nn = t1\nGOTO L0\nL1:\nt2 = n * 2\nPRINT t2\nt3 = n * 3\nPRINT t3\nt4 = n * 4\nPRINT t4\nt5 = n * 5\nPRINT t5\nt6 = n * 6\nPRINT t6\nt7 = n * 7\nPRINT t7\nt8 = n * 8\nPRINT t8\nt9 = n * 9\nPRINT t9\nt10 = n * 10\nPRINT t10\nt11 = n * 11\nPRINT t11"
+}

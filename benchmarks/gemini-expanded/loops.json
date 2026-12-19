@@ -1,0 +1,4 @@
+{
+  "baseline": "x = 20\ny = 0\nsum = 0\nL0:\nt1 = y < 3\nIFZ t1 GOTO L1\nt2 = sum + x\nsum = t2\nt3 = y + 1\ny = t3\nGOTO L0\nL1:\nPRINT sum\nj = 0\nfor_sum = 0\ni = 0\nL2:\nt4 = i < 4\nIFZ t4 GOTO L4\nL5:\nt5 = j < 3\nIFZ t5 GOTO L6\nt6 = j + 1\nj = t6\nt7 = for_sum + 10\nfor_sum = t7\nGOTO L5\nL6:\nL3:\nt8 = i + 1\ni = t8\nGOTO L2\nL4:\nPRINT for_sum\nt9 = sum > for_sum\nIFZ t9 GOTO L7\nt10 = sum - for_sum\nfinal_val = t10\nGOTO L8\nL7:\nfinal_val = 0\nL8:\nPRINT final_val\n",
+  "candidate": "x = 20\ny = 0\nsum = 0\nL0:\nt1 = y < 3\nIFZ t1 GOTO L1\nsum = sum + x\ny = y + 1\nGOTO L0\nL1:\nPRINT sum\nj = 0\nfor_sum = 0\ni = 0\nL2:\nt4 = i < 4\nIFZ t4 GOTO L4\nL5:\nt5 = j < 3\nIFZ t5 GOTO L6\nj = j + 1\nfor_sum = for_sum + 10\nGOTO L5\nL6:\nL3:\ni = i + 1\nGOTO L2\nL4:\nPRINT for_sum\nt9 = sum > for_sum\nIFZ t9 GOTO L7\nfinal_val = sum - for_sum\nGOTO L8\nL7:\nfinal_val = 0\nL8:\nPRINT final_val"
+}

@@ -1,0 +1,12 @@
+{
+  "input_tokens": 1605,
+  "cached_tokens": 0,
+  "output_tokens": 857,
+  "thinking_tokens": 0,
+  "estimated_usd": 0.002624,
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "KTAma-eFHYzC4t4Pq5PR4Qs",
+  "finish": "STOP",
+  "candidate": "valpha = 2\nvbeta = 3\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvu1_0 = 6\nvu1_1 = 3\nvv1_0 = 7\nvv1_1 = 4\nvu2_0 = 7\nvu2_1 = 4\nvv2_0 = 1\nvv2_1 = 5\nvw_0 = 1\nvw_1 = 5\nvx_0 = 2\nvx_1 = 6\nvy_0 = 3\nvy_1 = 7\nvz_0 = 4\nvz_1 = 1\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vu1_0 * vv1_0\nt2 = vA_0_0 + t1\nt3 = vu2_0 * vv2_0\nt4 = t2 + t3\nvA_0_0 = t4\nt5 = vu1_0 * vv1_1\nt6 = vA_0_1 + t5\nt7 = vu2_0 * vv2_1\nt8 = t6 + t7\nvA_0_1 = t8\nt9 = vu1_1 * vv1_0\nt10 = vA_1_0 + t9\nt11 = vu2_1 * vv2_0\nt12 = t10 + t11\nvA_1_0 = t12\nt13 = vu1_1 * vv1_1\nt14 = vA_1_1 + t13\nt15 = vu2_1 * vv2_1\nt16 = t14 + t15\nvA_1_1 = t16\nt17 = vbeta * t4\nt18 = t17 * vy_0\nt19 = vx_0 + t18\nvx_0 = t19\nt20 = vbeta * t12\nt21 = t20 * vy_1\nt22 = t19 + t21\nvx_0 = t22\nt23 = vbeta * t8\nt24 = t23 * vy_0\nt25 = vx_1 + t24\nvx_1 = t25\nt26 = vbeta * t16\nt27 = t26 * vy_1\nt28 = t25 + t27\nvx_1 = t28\nt29 = t22 + vz_0\nvx_0 = t29\nt30 = t28 + vz_1\nvx_1 = t30\nt31 = valpha * t4\nt32 = t31 * t29\nt33 = vw_0 + t32\nvw_0 = t33\nt34 = valpha * t8\nt35 = t34 * t30\nt36 = t33 + t35\nvw_0 = t36\nt37 = valpha * t12\nt38 = t37 * t29\nt39 = vw_1 + t38\nvw_1 = t39\nt40 = valpha * t16\nt41 = t40 * t30\nt42 = t39 + t41\nvw_1 = t42\nt43 = pass + 1\npass = t43\nGOTO L0\nL1:\nPRINT vw_0\nPRINT vw_1",
+  "elapsed_s": 1.872
+}

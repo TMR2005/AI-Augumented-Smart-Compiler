@@ -1,0 +1,31 @@
+int a = 3;
+int b = 7;
+int c = 5;
+int d = 1;
+int e = 4;
+int f = 8;
+int g = 2;
+int h = 6;
+int n = 0;
+while (n < 5) {
+    int ab = a + b;
+    int bc = b + c;
+    int cd = c + d;
+    int de = d + e;
+    int ef = e + f;
+    int fg = f + g;
+    int gh = g + h;
+    int ha = h + a;
+    a = ab / 2;
+    b = bc / 2;
+    c = cd / 2;
+    d = de / 2;
+    e = ef / 2;
+    f = fg / 2;
+    g = gh / 2;
+    h = ha / 2;
+    n = n + 1;
+}
+print(a);
+print(d);
+print(h);

@@ -1,0 +1,4 @@
+{
+  "baseline": "n = 0\nsum = 0\nL0:\nt0 = n < 10\nIFZ t0 GOTO L1\nt1 = n + 1\na = t1\nt2 = n + 2\nb = t2\nt3 = n + 3\nc = t3\nt4 = n + 4\nd = t4\nt5 = n + 5\ne = t5\nt6 = n + 6\nf = t6\nt7 = n + 7\ng = t7\nt8 = n + 8\nh = t8\nt9 = n + 9\ni = t9\nt10 = sum + t1\nt11 = t10 + t2\nt12 = t11 + t3\nt13 = t12 + t4\nt14 = t13 + t5\nt15 = t14 + t6\nt16 = t15 + t7\nt17 = t16 + t8\nt18 = t17 + t9\nsum = t18\nt19 = n + 1\nn = t19\nGOTO L0\nL1:\nPRINT sum\n",
+  "candidate": "n = 0\nsum = 0\nL0:\nt0 = n < 10\nIFZ t0 GOTO L1\na = n + 1\nt10 = sum + a\nb = n + 2\nt11 = t10 + b\nc = n + 3\nt12 = t11 + c\nd = n + 4\nt13 = t12 + d\ne = n + 5\nt14 = t13 + e\nf = n + 6\nt15 = t14 + f\ng = n + 7\nt16 = t15 + g\nh = n + 8\nt17 = t16 + h\ni = n + 9\nt18 = t17 + i\nsum = t18\nt19 = n + 1\nn = t19\nGOTO L0\nL1:\nPRINT sum"
+}

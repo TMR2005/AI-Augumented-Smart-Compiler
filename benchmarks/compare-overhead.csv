@@ -1,0 +1,4 @@
+program,mode,selected,ai_gate,scheduler_gate,peak,slots,stores,reloads,static_mips,executed_mips,wall_ms,compile_ms,frontend_ms,scheduler_ms,worker_ms,request_ms,verification_ms,verified,reason,model,input_tokens,cached_tokens,output_tokens,thinking_tokens,estimated_usd
+hot_loop,traditional,traditional,skipped,,11,4,6,17,98,1035,6.234,0.603,0.097,0.000,0.000,,,,,,,,,,
+hot_loop,schedule,scheduler,skipped,accept,3,0,0,0,58,465,7.878,1.685,0.099,0.763,0.000,,,,,,,,,,
+hot_loop,compare,ai,accept,accept,3,0,0,0,47,355,959.215,951.846,0.103,0.620,949.452,882.936,1.348,True,CFG and bounded execution (1 input cases),gemini-3.5-flash-lite,940,0,167,0,0.0006995

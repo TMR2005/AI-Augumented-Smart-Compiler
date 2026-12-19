@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "ARUma56fHpfDg8UPrI3cuAc",
+  "finish": "STOP",
+  "candidate": "value = 70839\nreverse = 0\nchecksum = 0\nL0:\nt0 = value > 0\nIFZ t0 GOTO L1\nrest = value / 10\nt2 = rest * 10\ndigit = value - t2\nt4 = reverse * 10\nreverse = t4 + digit\nchecksum = checksum + digit\nvalue = rest\nGOTO L0\nL1:\nPRINT reverse\nPRINT checksum"
+}

@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "QBUma4_aIraKqfkPo9_mCQ",
+  "finish": "STOP",
+  "candidate": "s = 2\nL0:\nt0 = s < 9\nIFZ t0 GOTO L1\nt1 = s * 2\ns = t1\nGOTO L0\nL1:\na = s - 5\ne = s * 3\nt10 = a * e\np = t10\nb = s + 4\ng = s - 9\nt11 = b * g\nq = t11\nt18 = t10 + t11\nPRINT t18\na = s - 5\nf = s + 8\nt12 = a * f\nr = t12\nb = s + 4\nh = s + 3\nt13 = b * h\nu = t13\nt19 = t12 + t13\nPRINT t19\nc = s / 2\ne = s * 3\nt14 = c * e\nv = t14\nd = s - 1\ng = s - 9\nt15 = d * g\nw = t15\nt20 = t14 + t15\nPRINT t20\nc = s / 2\nf = s + 8\nt16 = c * f\nx = t16\nd = s - 1\nh = s + 3\nt17 = d * h\ny = t17\nt21 = t16 + t17\nPRINT t21"
+}

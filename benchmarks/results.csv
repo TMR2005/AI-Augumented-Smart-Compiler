@@ -1,0 +1,10 @@
+program,mode,peak,slots,stores,reloads,static_mips,executed_mips,output,correctness
+test,traditional,1,0,0,0,22,17,15,pass
+test,codex,0,0,0,0,15,15,15,pass
+pressure_test,traditional,0,0,0,0,31,31,205,pass
+pressure_test,codex-unchanged,0,0,0,0,31,31,205,pass
+loops,traditional,5,0,0,0,72,150,60 30 30,pass
+loops,codex,4,0,0,0,59,94,60 30 30,pass
+loop_pressure,traditional,13,6,10,16,125,200,1098,pass
+loop_pressure,codex,11,3,6,12,93,154,1098,pass
+loop_pressure,saved,11,4,8,16,123,208,1098,pass

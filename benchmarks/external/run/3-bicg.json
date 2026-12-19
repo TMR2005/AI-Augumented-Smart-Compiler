@@ -1,0 +1,12 @@
+{
+  "input_tokens": 1116,
+  "cached_tokens": 0,
+  "output_tokens": 412,
+  "thinking_tokens": 0,
+  "estimated_usd": 0.0013648,
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "pzAma_mqN8qw0r4PxpmD0AY",
+  "finish": "STOP",
+  "candidate": "vA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvs_0 = 4\nvs_1 = 1\nvq_0 = 2\nvq_1 = 6\nvp_0 = 1\nvp_1 = 5\nvr_0 = 3\nvr_1 = 7\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvs_0 = 0\nvs_1 = 0\nvq_0 = 0\nt1 = vr_0 * vA_0_0\nvs_0 = t1\nt3 = vA_0_0 * vp_0\nvq_0 = t3\nt5 = vr_0 * vA_0_1\nvs_1 = t5\nt7 = vA_0_1 * vp_1\nt8 = t3 + t7\nvq_0 = t8\nvq_1 = 0\nt9 = vr_1 * vA_1_0\nt10 = t1 + t9\nvs_0 = t10\nt11 = vA_1_0 * vp_0\nvq_1 = t11\nt13 = vr_1 * vA_1_1\nt14 = t5 + t13\nvs_1 = t14\nt15 = vA_1_1 * vp_1\nt16 = t11 + t15\nvq_1 = t16\nt17 = pass + 1\npass = t17\nGOTO L0\nL1:\nPRINT vs_0\nPRINT vs_1\nPRINT vq_0\nPRINT vq_1",
+  "elapsed_s": 1.207
+}

@@ -1,0 +1,4 @@
+{
+  "baseline": "a = 5\nb = 5\nIFZ 0 GOTO L0\nb = 100\nGOTO L1\nL0:\nL1:\nt0 = b + 10\nresult = t0\nPRINT t0\n",
+  "candidate": "a = 5\nb = 5\nIFZ 0 GOTO L0\nb = 100\nGOTO L1\nL0:\nL1:\nresult = b + 10\nPRINT result"
+}

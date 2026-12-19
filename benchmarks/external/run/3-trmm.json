@@ -1,0 +1,12 @@
+{
+  "input_tokens": 1030,
+  "cached_tokens": 0,
+  "output_tokens": 279,
+  "thinking_tokens": 0,
+  "estimated_usd": 0.0010065,
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "mTAma8D8OP-Rz7sP78aCgQ4",
+  "finish": "STOP",
+  "candidate": "valpha = 2\nvA_0_0 = 3\nvA_0_1 = 7\nvA_1_0 = 6\nvA_1_1 = 7\nvB_0_0 = 4\nvB_0_1 = 1\nvB_1_0 = 7\nvB_1_1 = 1\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nt1 = vA_1_0 * vB_1_0\nt2 = vB_0_0 + t1\nvB_0_0 = valpha * t2\nt4 = vA_1_0 * vB_1_1\nt5 = vB_0_1 + t4\nvB_0_1 = valpha * t5\nvB_1_0 = valpha * vB_1_0\nvB_1_1 = valpha * vB_1_1\npass = pass + 1\nGOTO L0\nL1:\nPRINT vB_0_0\nPRINT vB_0_1\nPRINT vB_1_0\nPRINT vB_1_1",
+  "elapsed_s": 1.01
+}

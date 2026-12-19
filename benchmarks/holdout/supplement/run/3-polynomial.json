@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "QhUma-qTIODLv_gPooC0yAQ",
+  "finish": "STOP",
+  "candidate": "x = 1\nL0:\nt0 = x < 5\nIFZ t0 GOTO L1\nsquare = x * x\ncube = square * x\nfourth = square * square\nfifth = cube * square\nsixth = cube * cube\nseventh = fourth * cube\neighth = fourth * fourth\nninth = fifth * fourth\nt9 = fifth * fifth\nt10 = x - cube\nt11 = t10 + fifth\nt12 = t11 - seventh\nt13 = t12 + ninth\nodd = t13\nt14 = square - fourth\nt15 = t14 + sixth\nt16 = t15 - eighth\nt17 = t16 + t9\neven = t17\nt18 = t13 - t17\nPRINT t18\nx = x + 1\nGOTO L0\nL1:"
+}

@@ -1,0 +1,11 @@
+program,mode,peak,slots,stores,reloads,static_mips,executed_mips,output,correctness,gate
+test,traditional,1,0,0,0,22,17,15,pass,baseline
+pressure_test,traditional,0,0,0,0,31,31,205,pass,baseline
+loops,traditional,5,0,0,0,72,150,60 30 30,pass,baseline
+loop_pressure,traditional,13,6,10,16,125,200,1098,pass,baseline
+wide_sum,traditional,12,5,5,10,91,132,138,pass,baseline
+ordered_prints,traditional,10,3,3,6,118,145,16 24 32 40 48 56 64 72 80 88,pass,baseline
+branch_join,traditional,10,3,3,6,88,103,190,pass,baseline
+hot_loop,traditional,11,4,6,17,98,1035,855,pass,baseline
+eight_live,traditional,8,1,1,2,55,68,362,pass,baseline
+carried_state,traditional,11,3,6,6,81,218,99,pass,baseline

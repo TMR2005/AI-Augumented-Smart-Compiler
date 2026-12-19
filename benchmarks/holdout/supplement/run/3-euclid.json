@@ -1,0 +1,6 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "QxUma5rzJ8al694Pn-3skQs",
+  "finish": "STOP",
+  "candidate": "a = 252\nb = 105\nL0:\nt0 = a > 0\nIFZ t0 GOTO L1\nt1 = a > b\nIFZ t1 GOTO L2\na = a - b\nGOTO L3\nL2:\nt3 = b > a\nIFZ t3 GOTO L4\nb = b - a\nGOTO L5\nL4:\na = 0\nL5:\nL3:\nGOTO L0\nL1:\nPRINT b"
+}

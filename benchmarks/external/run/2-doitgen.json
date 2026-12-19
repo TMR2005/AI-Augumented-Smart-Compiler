@@ -1,0 +1,12 @@
+{
+  "input_tokens": 1766,
+  "cached_tokens": 0,
+  "output_tokens": 1010,
+  "thinking_tokens": 0,
+  "estimated_usd": 0.0030548000000000003,
+  "model": "gemini-3.5-flash-lite",
+  "response_id": "cDAma9rXGfD1694Pw67ogQk",
+  "finish": "STOP",
+  "candidate": "vA_0_0_0 = 3\nvA_0_0_1 = 7\nvA_0_1_0 = 6\nvA_0_1_1 = 7\nvA_1_0_0 = 3\nvA_1_0_1 = 1\nvA_1_1_0 = 1\nvA_1_1_1 = 3\nvC4_0_0 = 1\nvC4_0_1 = 5\nvC4_1_0 = 4\nvC4_1_1 = 5\nvsum_0 = 6\nvsum_1 = 3\npass = 0\nL0:\nt0 = pass < 2\nIFZ t0 GOTO L1\nvsum_0 = 0\nt1 = vA_0_0_0 * vC4_0_0\nvsum_0 = t1\nt3 = vA_0_0_1 * vC4_1_0\nt4 = t1 + t3\nvsum_0 = t4\nvsum_1 = 0\nt5 = vA_0_0_0 * vC4_0_1\nvsum_1 = t5\nt7 = vA_0_0_1 * vC4_1_1\nt8 = t5 + t7\nvsum_1 = t8\nvA_0_0_0 = t4\nvA_0_0_1 = t8\nvsum_0 = 0\nt9 = vA_0_1_0 * vC4_0_0\nvsum_0 = t9\nt11 = vA_0_1_1 * vC4_1_0\nt12 = t9 + t11\nvsum_0 = t12\nvsum_1 = 0\nt13 = vA_0_1_0 * vC4_0_1\nvsum_1 = t13\nt15 = vA_0_1_1 * vC4_1_1\nt16 = t13 + t15\nvsum_1 = t16\nvA_0_1_0 = t12\nvA_0_1_1 = t16\nvsum_0 = 0\nt17 = vA_1_0_0 * vC4_0_0\nvsum_0 = t17\nt19 = vA_1_0_1 * vC4_1_0\nt20 = t17 + t19\nvsum_0 = t20\nvsum_1 = 0\nt21 = vA_1_0_0 * vC4_0_1\nvsum_1 = t21\nt23 = vA_1_0_1 * vC4_1_1\nt24 = t21 + t23\nvsum_1 = t24\nvA_1_0_0 = t20\nvA_1_0_1 = t24\nvsum_0 = 0\nt25 = vA_1_1_0 * vC4_0_0\nvsum_0 = t25\nt27 = vA_1_1_1 * vC4_1_0\nt28 = t25 + t27\nvsum_0 = t28\nvsum_1 = 0\nt29 = vA_1_1_0 * vC4_0_1\nvsum_1 = t29\nt31 = vA_1_1_1 * vC4_1_1\nt32 = t29 + t31\nvsum_1 = t32\nvA_1_1_0 = t28\nvA_1_1_1 = t32\nt33 = pass + 1\npass = t33\nGOTO L0\nL1:\nPRINT vA_0_0_0\nPRINT vA_0_0_1\nPRINT vA_0_1_0\nPRINT vA_0_1_1\nPRINT vA_1_0_0\nPRINT vA_1_0_1\nPRINT vA_1_1_0\nPRINT vA_1_1_1",
+  "elapsed_s": 2.528
+}

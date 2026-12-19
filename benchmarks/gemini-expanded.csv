@@ -1,0 +1,31 @@
+program,mode,peak,slots,stores,reloads,static_mips,executed_mips,output,correctness,gate
+test,traditional,1,0,0,0,22,17,15,pass,baseline
+test,gemini-flash-lite-latest,1,0,0,0,21,16,15,pass,accept
+test,gemini-flash-lite-latest-selected,1,0,0,0,21,16,15,pass,accepted
+pressure_test,traditional,0,0,0,0,31,31,205,pass,baseline
+pressure_test,gemini-flash-lite-latest,0,0,0,0,31,31,205,pass,unchanged
+pressure_test,gemini-flash-lite-latest-selected,0,0,0,0,31,31,205,pass,fallback_unchanged
+loops,traditional,5,0,0,0,72,150,60 30 30,pass,baseline
+loops,gemini-flash-lite-latest,5,0,0,0,67,134,60 30 30,pass,accept
+loops,gemini-flash-lite-latest-selected,5,0,0,0,67,134,60 30 30,pass,accepted
+loop_pressure,traditional,13,6,10,16,125,200,1098,pass,baseline
+loop_pressure,gemini-flash-lite-latest,13,6,10,16,125,200,1098,pass,unchanged
+loop_pressure,gemini-flash-lite-latest-selected,13,6,10,16,125,200,1098,pass,fallback_unchanged
+wide_sum,traditional,12,5,5,10,91,132,138,pass,baseline
+wide_sum,gemini-flash-lite-latest,,,,,,,,rejected,verification
+wide_sum,gemini-flash-lite-latest-selected,12,5,5,10,91,132,138,pass,fallback_verification
+ordered_prints,traditional,10,3,3,6,118,145,16 24 32 40 48 56 64 72 80 88,pass,baseline
+ordered_prints,gemini-flash-lite-latest,2,0,0,0,93,111,16 24 32 40 48 56 64 72 80 88,pass,accept
+ordered_prints,gemini-flash-lite-latest-selected,2,0,0,0,93,111,16 24 32 40 48 56 64 72 80 88,pass,accepted
+branch_join,traditional,10,3,3,6,88,103,190,pass,baseline
+branch_join,gemini-flash-lite-latest,4,0,0,0,60,66,190,pass,accept
+branch_join,gemini-flash-lite-latest-selected,4,0,0,0,60,66,190,pass,accepted
+hot_loop,traditional,11,4,6,17,98,1035,855,pass,baseline
+hot_loop,gemini-flash-lite-latest,3,0,0,0,49,375,855,pass,accept
+hot_loop,gemini-flash-lite-latest-selected,3,0,0,0,49,375,855,pass,accepted
+eight_live,traditional,8,1,1,2,55,68,362,pass,baseline
+eight_live,gemini-flash-lite-latest,4,0,0,0,42,52,362,pass,accept
+eight_live,gemini-flash-lite-latest-selected,4,0,0,0,42,52,362,pass,accepted
+carried_state,traditional,11,3,6,6,81,218,99,pass,baseline
+carried_state,gemini-flash-lite-latest,11,3,6,6,71,178,99,pass,accept
+carried_state,gemini-flash-lite-latest-selected,11,3,6,6,71,178,99,pass,accepted
