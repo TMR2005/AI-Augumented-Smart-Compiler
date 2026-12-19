@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 // --- Helper Data Structure for Dead Code Elimination ---
 typedef struct UsedVar {
@@ -259,13 +260,19 @@ static bool constant_folding_pass(TACInstruction *head) {
                 int val2 = current->arg2.content.value;
                 int result_val = 0;
                 
+                // Keep trapping expressions in the IR. MIPS add/sub/mul wrap.
+                if ((current->op == OP_DIV || current->op == OP_MOD) &&
+                    (!val2 || (val1 == INT32_MIN && val2 == -1))) {
+                    current = current->next;
+                    continue;
+                }
                 switch (current->op) {
-                    case OP_ADD: result_val = val1 + val2; break;
-                    case OP_SUB: result_val = val1 - val2; break;
-                    case OP_MUL: result_val = val1 * val2; break;
-                    case OP_DIV: if (val2 != 0) result_val = val1 / val2; else continue; break;
-                    case OP_MOD: if (val2 != 0) result_val = val1 % val2; else continue; break;
-                    default: continue;
+                    case OP_ADD: result_val = (int32_t)((uint32_t)val1 + val2); break;
+                    case OP_SUB: result_val = (int32_t)((uint32_t)val1 - val2); break;
+                    case OP_MUL: result_val = (int32_t)((uint32_t)val1 * val2); break;
+                    case OP_DIV: result_val = val1 / val2; break;
+                    case OP_MOD: result_val = val1 % val2; break;
+                    default: break;
                 }
                 current->op = OP_ASSIGN;
                 current->arg1.type = ADDR_CONST;

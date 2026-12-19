@@ -6,14 +6,14 @@
 #include "tac_serializer.h"
 
 /**
- * @brief Calls the Python server to optimize TAC for register pressure.
+ * @brief Calls the verified Python worker to optimize TAC for register pressure.
  * @param head The head of the unoptimized TAC list.
  * @return A new TACInstruction list if successful and verified, otherwise NULL.
  */
-TACInstruction* llm_optimize_tac(TACInstruction *head);
+TACInstruction* llm_optimize_tac(TACInstruction *head, const char *provider, int budget);
 
 /**
- * @brief Calls the Python server to get a human-readable analysis of a syntax error.
+ * @brief Calls the verified Python worker to get a human-readable analysis of a syntax error.
  * @param line The line number of the error.
  * @param error The generic error message (e.g., "syntax error").
  * @param token The token the parser failed on.
