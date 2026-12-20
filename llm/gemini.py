@@ -30,17 +30,18 @@ def request_candidate(tac, registers=8):
     return data.get("optimized_tac") if data.get("verified") is True else None
 
 
-def gemini_candidate(tac, retries=1, *, metadata=None, registers=8):
+def gemini_candidate(tac, retries=1, *, metadata=None, registers=8, strategy="budget-aware", feedback=None):
     from .gemini_config import get_api_key
-    from .gemini_prompt import system_prompt, optimization_request
+    from .gemini_prompt import build_prompt
     from urllib.error import HTTPError
 
     key = get_api_key()
     if not key:
         raise RuntimeError("missing GEMINI_API_KEY")
+    system, message = build_prompt(tac, registers, strategy, feedback)
     payload = {
-        "systemInstruction": {"parts": [{"text": system_prompt(registers)}]},
-        "contents": [{"parts": [{"text": optimization_request(tac)}]}],
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"parts": [{"text": message}]}],
         "generationConfig": {"temperature": 0, "topP": 1, "topK": 1, "maxOutputTokens": 8192},
     }
     req = Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
@@ -53,7 +54,8 @@ def gemini_candidate(tac, retries=1, *, metadata=None, registers=8):
             metadata.setdefault("http_errors", []).append(error.code)
         if error.code in (429, 500, 502, 503, 504) and retries:
             time.sleep(10 * (3 - retries))
-            return gemini_candidate(tac, retries - 1, metadata=metadata, registers=registers)
+            return gemini_candidate(tac, retries - 1, metadata=metadata, registers=registers,
+                                    strategy=strategy, feedback=feedback)
         if error.code == 429 or error.code >= 500:
             raise ConnectionError from None
         raise RuntimeError(f"Gemini HTTP {error.code}") from None

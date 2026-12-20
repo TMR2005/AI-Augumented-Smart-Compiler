@@ -1,5 +1,6 @@
 """One-shot compiler worker. The C caller owns the private exchange directory."""
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -13,14 +14,17 @@ from llm.verifier import verify
 
 def propose(source, destination, provider, registers=8):
     tac = source.read_text()
-    metrics = dict(provider=provider, verified=False, registers=registers)
+    strategy = os.getenv("MINIC_PROMPT", "budget-aware")
+    feedback = json.loads(os.getenv("MINIC_FEEDBACK", "null"))
+    metrics = dict(strategy=strategy, provider=provider, verified=False, registers=registers)
     start = time.perf_counter()
     try:
         try:
             if provider == "server":
                 candidate = request_candidate(tac, registers)
             else:
-                candidate = gemini_candidate(tac, retries=0, metadata=metrics, registers=registers)
+                candidate = gemini_candidate(tac, retries=0, metadata=metrics, registers=registers,
+                                             strategy=strategy, feedback=feedback)
         finally:
             metrics["request_ms"] = round(1000 * (time.perf_counter() - start), 3)
         if not candidate:
