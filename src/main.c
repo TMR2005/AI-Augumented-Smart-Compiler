@@ -41,6 +41,13 @@ static void describe(const char *variant, TACInstruction *ir, const char *decisi
     SpillStats s;
     int instructions;
     if (!measure_cost(ir, &s, &instructions, budget)) return;
+    if (!strcmp(variant, "traditional")) {
+        char feedback[192];
+        snprintf(feedback, sizeof feedback,
+                 "{\"peak\":%d,\"slots\":%d,\"stores\":%d,\"reloads\":%d,\"static_mips\":%d}",
+                 s.peak, s.slots, s.stores, s.reloads, instructions);
+        setenv("MINIC_FEEDBACK", feedback, 1);
+    }
     printf("COST %s peak=%d slots=%d stores=%d reloads=%d static_mips=%d gate=%s\n",
            variant, s.peak, s.slots, s.stores, s.reloads, instructions, decision);
 }
@@ -48,7 +55,7 @@ static void describe(const char *variant, TACInstruction *ir, const char *decisi
 int main(int argc, char **argv) {
     const double begin = now_ms();
     int budget = DEFAULT_REGISTERS, budget_seen = 0;
-    const char *mode = NULL;
+    const char *mode = NULL, *prompt = NULL;
     for (int i = 2; i < argc; ++i) {
         if (!strcmp(argv[i], "--registers")) {
             if (budget_seen || ++i == argc || !*argv[i] ||
@@ -57,6 +64,11 @@ int main(int argc, char **argv) {
             if (count < 1 || count > MAX_REGISTERS) goto usage;
             budget = (int)count;
             budget_seen = 1;
+        } else if (!strcmp(argv[i], "--prompt")) {
+            if (prompt || ++i == argc) goto usage;
+            prompt = argv[i];
+            if (strcmp(prompt, "fixed") && strcmp(prompt, "budget-aware") &&
+                strcmp(prompt, "adaptive")) goto usage;
         } else if (!mode) mode = argv[i];
         else goto usage;
     }
@@ -68,11 +80,13 @@ int main(int argc, char **argv) {
     int force = !strcmp(mode, "--ai") || compare;
     int server = !strcmp(mode, "--server");
     int automatic = !strcmp(mode, "--auto") || server;
-    if (argc < 2 || !(traditional || schedule || force || automatic)) {
+    if (argc < 2 || (prompt && !(force || !strcmp(mode, "--auto"))) || !(traditional || schedule || force || automatic)) {
 usage:
-        fprintf(stderr, "Usage: minic input.mc [--traditional|--schedule|--ai|--compare|--hybrid|--auto|--server] [--registers 1-%d]\n", MAX_REGISTERS);
+        fprintf(stderr, "Usage: minic input.mc [--traditional|--schedule|--ai|--compare|--hybrid|--auto|--server] [--registers 1-%d] [--prompt fixed|budget-aware|adaptive]\n", MAX_REGISTERS);
         return 1;
     }
+    setenv("MINIC_PROMPT", prompt ? prompt : "budget-aware", 1);
+    unsetenv("MINIC_FEEDBACK");
     yyin = fopen(argv[1], "r");
     if (!yyin) { perror(argv[1]); return 1; }
     int first = fgetc(yyin);

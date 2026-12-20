@@ -27,7 +27,7 @@ def fields(line):
     return dict(item.split("=", 1) for item in line.split() if "=" in item)
 
 
-def measure_cli(work, name, mode, registers=8):
+def measure_cli(work, name, mode, registers=8, strategy=None):
     source, expected = CASES[name]
     text = source.read_text().replace("\u00a0", " ")
     if name == "loops":
@@ -36,7 +36,8 @@ def measure_cli(work, name, mode, registers=8):
     env = os.environ.copy()
     env.pop("MINIC_EXPORT_TAC", None)
     start = time.perf_counter()
-    result = subprocess.run([work / "minic", "case.mc", "--" + mode, "--registers", str(registers)],
+    result = subprocess.run([work / "minic", "case.mc", "--" + mode, "--registers", str(registers)] +
+                            (["--prompt", strategy] if strategy else []),
                             cwd=work, env=env,
                             capture_output=True, text=True, timeout=100, check=True)
     row = dict(program=name, mode=mode, wall_ms=round(1000*(time.perf_counter()-start), 3))

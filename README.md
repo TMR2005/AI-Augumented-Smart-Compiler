@@ -86,6 +86,30 @@ Open [MiniC](http://127.0.0.1:5177). Rebuild after frontend changes. Keep the de
 - Compiler accepts 1–16 registers. Gemini, Compare and Hybrid require explicit consent to send TAC to Gemini. The key stays on the server. MARS stops after 100,000 instructions or eight seconds. History keeps the last 20 runs in page memory until refresh.
 - Analysis uses the compiler's syntax tree and allocation data. Each flow node corresponds to a selected TAC instruction. Large graphs are capped for browser responsiveness. The allocation and liveness tables remain available.
 
+## Phase 8 · Compiler-guided Gemini prompts
+
+In **Compiler**, choose Gemini, Compare or Hybrid, then choose a prompt strategy. **Preview offline** builds the actual system instruction and TAC message locally. Check the consent box only when you want to send them to Gemini. Open **Prompts** to compare saved runs, filter by budget, inspect verification and gate decisions, or export CSV. Refresh reads the latest saved measurements without making API calls.
+
+| `--prompt` | What Gemini receives |
+|---|---|
+| `fixed` | The original eight-register instruction at every budget |
+| `budget-aware` (default) | The actual register count with the original scheduling advice |
+| `adaptive` | Actual register count, peak live values, spill slots, stores, reloads, static instruction count and a budget-specific goal |
+
+Adaptive prioritizes spill reduction for 1–4 registers, balances pressure and instruction count for 5–8, focuses on redundant instructions for 9–12 and encourages safe expression reuse for 13–16. All strategies keep the real backend budget, verifier and performance gate. The flag works with `--ai`, `--compare`, `--hybrid` and `--auto`.
+
+The first command below runs one live optimization. The second summarizes the [saved comparison](benchmarks/prompts.md) offline. The third starts or resumes a separate live round of 144 Gemini requests, plus any retries. Use a new output filename after changing the model, prompts, compiler or inputs.
+
+```sh
+./build/minic benchmarks/cases/hot_loop.mc --hybrid --registers 4 --prompt adaptive
+python3 -B -m benchmarks.prompts
+python3 -B -m benchmarks.prompts --live --out /tmp/minic-prompts.csv
+```
+
+In the first live round, budget-aware used 18,424 executed instructions across 48 matched cases, fixed used 18,534 and adaptive used 19,104. Adaptive won on the 16-register total but used 3.69% more instructions overall than budget-aware. All 144 selected outputs matched. Budget-aware remains the default. See the [per-budget breakdown](benchmarks/prompts.md).
+
+The dashboard reads `benchmarks/prompts.csv`. To extend that file with a second round use `python3 -B -m benchmarks.prompts --live --rounds 2`, then regenerate the report with `python3 -B -m benchmarks.prompt_report`. The original frozen-candidate ablation stays separate.
+
 ## Scheduling and correctness
 
 The scheduler builds a dependency graph per straight-line region. Edges preserve true, anti- and output dependencies, plus PRINT order. Division, remainder, labels and jumps separate regions. A reverse ready list begins at the region's live-out set from CFG analysis. The heuristic minimizes the change in live values at each step. The allocator measures the proposed sequence before selection.

@@ -71,3 +71,34 @@ def system_prompt(registers=8):
         return SYSTEM_PROMPT
     return SYSTEM_PROMPT.replace("an eight-register MIPS backend",
                                  f"a MIPS backend with {registers} allocatable registers")
+
+
+STRATEGIES = ("fixed", "budget-aware", "adaptive")
+COST_KEYS = ("peak", "slots", "stores", "reloads", "static_mips")
+
+
+def build_prompt(tac, registers=8, strategy="budget-aware", feedback=None):
+    """Shared by the HTTP client and offline dashboard preview."""
+    system = system_prompt(registers)
+    if strategy not in STRATEGIES:
+        raise ValueError("Unknown prompt strategy")
+    if strategy == "fixed":
+        system = SYSTEM_PROMPT
+    if strategy == "adaptive":
+        if not feedback or any(type(feedback.get(k)) is not int or feedback[k] < 0 for k in COST_KEYS):
+            raise ValueError("Adaptive prompting requires measured baseline costs")
+        if registers <= 4:
+            goal = "Prioritize reducing spill stores and reloads. Consume one producer group at a time."
+        elif registers <= 8:
+            goal = "Balance shorter live ranges with eliminating redundant moves and arithmetic."
+        elif registers <= 12:
+            goal = "Prioritize fewer emitted instructions. Eliminate redundant computations within budget."
+        else:
+            goal = "Reuse available expressions when safe. Avoid recomputation and unnecessary copies."
+        excess = max(0, feedback["peak"] - registers)
+        pressure = ("Shorten overlapping lifetimes, especially in loops." if feedback["slots"] or excess
+                    else "No baseline spills. Preserve this while reducing instruction count.")
+        system += "\nTraditional compiler measurements: " + ", ".join(f"{k}={feedback[k]}" for k in COST_KEYS)
+        system += (f". Peak excess over budget: {excess}. {goal} {pressure} "
+                   "Improve at least one measured metric without increasing any other.")
+    return system, optimization_request(tac)

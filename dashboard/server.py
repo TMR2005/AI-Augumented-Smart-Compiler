@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 from flask import Flask, request, abort
+from llm.gemini_prompt import STRATEGIES, COST_KEYS, build_prompt
+from benchmarks.prompts import OUT, complete_groups
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCH = ROOT / "benchmarks"
@@ -38,6 +40,16 @@ def data():
     return dict(studies=studies, sources=sources)
 
 
+@app.get("/api/prompts")
+def prompt_results():
+    rows = []
+    if OUT.exists():
+        with OUT.open() as stream:
+            rows = list(csv.DictReader(stream))
+    groups = complete_groups(rows)
+    return dict(rows=[g[s] for g in groups for s in STRATEGIES], recorded=len(rows))
+
+
 def trace(stdout, folder):
     result = dict(costs=[], flow=[], variables=[])
     result["ast"] = stdout.split("BEGIN_AST\n")[1].split("END_AST")[0].splitlines()
@@ -55,7 +67,9 @@ def trace(stdout, folder):
             result["flow"].append(list(map(int, parts[1:])))
         elif parts[0] == "AI_METRICS":
             metrics = json.loads(line.partition(" ")[2])
-            result["verification"] = metrics.get("reason") if metrics.get("verified") else "No verified rewrite returned"
+            result["strategy"] = metrics.get("strategy")
+            result["verified"] = metrics.get("verified", False)
+            result["verification"] = metrics.get("reason", "No verified rewrite returned")
     for key, file in dict(raw="results/unoptimized_TAC.txt", baseline="results/traditional.tac",
                           tac="results/selected.tac", assembly="input.s").items():
         result[key] = (folder / file).read_text()
@@ -75,6 +89,7 @@ def execute(folder):
     return dict(output=output.strip(), executed=int(count))
 
 
+@app.post("/api/preview")
 @app.post("/api/compile")
 def compile_program():
     body = request.get_json()
@@ -83,7 +98,14 @@ def compile_program():
     mode, budget, source = (body.get(k) for k in ("mode", "budget", "source"))
     if mode not in ("traditional", "schedule", "ai", "compare", "hybrid") or type(budget) != int or not 1 <= budget <= 16:
         return {"error": "Invalid optimization or budget"}, 400
-    if mode not in ("traditional", "schedule") and body.get("allowGemini") is not True:
+    preview = request.path == "/api/preview"
+    strategy = body.get("strategy", "budget-aware")
+    if strategy not in STRATEGIES:
+        return {"error": "Invalid prompt strategy"}, 400
+    if preview:
+        mode = "traditional"
+    online = mode not in ("traditional", "schedule")
+    if online and body.get("allowGemini") is not True:
         return {"error": "Gemini requires explicit consent"}, 400
     if not isinstance(source, str) or not source.strip() or len(source) > 16000 or "\0" in source or re.search(r"\w{64}", source):
         return {"error": "Enter MiniC source up to 16,000 characters with identifiers under 64 characters."}, 400
@@ -91,7 +113,10 @@ def compile_program():
         folder = Path(tmp)
         (folder / "input.mc").write_text(source)
         try:
-            proc = subprocess.run([ROOT / "build/minic", "input.mc", "--" + mode, "--registers", str(budget)],
+            command = [ROOT / "build/minic", "input.mc", "--" + mode, "--registers", str(budget)]
+            if online:
+                command.extend(["--prompt", strategy])
+            proc = subprocess.run(command,
                                   cwd=folder, capture_output=True, text=True, timeout=90,
                                   env=dict(os.environ, MINIC_DASHBOARD="1"))
         except subprocess.TimeoutExpired:
@@ -100,7 +125,12 @@ def compile_program():
             return {"error": "Run make to build MiniC first"}, 503
         if proc.returncode:
             return {"error": (proc.stderr or proc.stdout or "Compilation failed")[:1200]}, 422
-        return {**trace(proc.stdout, folder), **execute(folder)}
+        result = trace(proc.stdout, folder)
+        if preview:
+            feedback = {k: int(result["costs"][0][k]) for k in COST_KEYS}
+            system, message = build_prompt(result["baseline"], budget, strategy, feedback)
+            return dict(system=system, message=message, feedback=feedback)
+        return {**result, **execute(folder)}
 
 
 if __name__ == "__main__":
