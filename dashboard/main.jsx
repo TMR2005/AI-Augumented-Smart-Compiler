@@ -29,6 +29,7 @@ import {
 import "@fontsource-variable/inter";
 import "./style.css";
 import { Charts, Strip, names, traffic, total, num } from "./Charts";
+import { PromptResults } from "./Prompts";
 import { Workbench, Analysis } from "./Workbench";
 
 const icons = [
@@ -435,6 +436,7 @@ function App({ studies, sources }) {
     [history, record] = useState([]),
     [live, setLive] = useState(8),
     [mode, setMode] = useState("schedule"),
+    [strategy, setStrategy] = useState("budget-aware"),
     [busy, wait] = useState(false);
   const data = React.useMemo(
     () =>
@@ -467,17 +469,22 @@ function App({ studies, sources }) {
           MiniC
         </button>
         <nav>
-          {["Dashboard", "Compiler", "Analysis", "Benchmarks", "History"].map(
-            (p) => (
-              <button
-                key={p}
-                className={page === p ? "current" : ""}
-                onClick={() => go(p)}
-              >
-                {p}
-              </button>
-            ),
-          )}
+          {[
+            "Dashboard",
+            "Compiler",
+            "Analysis",
+            "Benchmarks",
+            "Prompts",
+            "History",
+          ].map((p) => (
+            <button
+              key={p}
+              className={page === p ? "current" : ""}
+              onClick={() => go(p)}
+            >
+              {p}
+            </button>
+          ))}
         </nav>
         <div className="flex items-center gap-4">
           <button
@@ -540,7 +547,11 @@ function App({ studies, sources }) {
         ) : (
           <>
             <Cpu />
-            {page === "History" ? "Current session" : name + ".mc"}
+            {page === "Prompts"
+              ? "Gemini · MiniC holdout"
+              : page === "History"
+                ? "Current session"
+                : name + ".mc"}
             <span className="ml-auto">
               {busy ? "Compiling…" : "Local workspace"}
             </span>
@@ -563,6 +574,7 @@ function App({ studies, sources }) {
           <Runs {...{ rows, data, show, open }} key={suite + budget} />
         </section>
       )}
+      {page === "Prompts" && <PromptResults exportCSV={exportCSV} />}
       {page === "Compiler" && (
         <Workbench
           {...{
@@ -577,6 +589,8 @@ function App({ studies, sources }) {
             setLive,
             mode,
             setMode,
+            strategy,
+            setStrategy,
             busy,
             wait,
             sources,
@@ -618,10 +632,12 @@ function App({ studies, sources }) {
                 rename(h.name);
                 setLive(h.live);
                 setMode(h.mode);
+                setStrategy(h.strategy);
                 go("Compiler");
               }}
             >
-              {h.name}.mc · {arms[h.mode]} · {h.live} registers{" "}
+              {h.name}.mc · {arms[h.mode]} {h.result.strategy} · {h.live}{" "}
+              registers{" "}
               <span>
                 {h.result.error ? "Failed" : h.result.selected} · {h.time}
               </span>

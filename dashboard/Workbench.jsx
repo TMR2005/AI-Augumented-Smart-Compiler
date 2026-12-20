@@ -30,6 +30,8 @@ export function Workbench({
   setLive,
   mode,
   setMode,
+  strategy,
+  setStrategy,
   busy,
   wait,
   sources,
@@ -38,8 +40,28 @@ export function Workbench({
   arms,
 }) {
   const [tab, set] = useState("Results"),
+    [preview, setPreview] = useState(null),
     [consent, allow] = useState(false);
   const online = !["schedule", "traditional"].includes(mode);
+  useEffect(() => {
+    setPreview(null);
+    allow(false);
+  }, [source, live, mode, strategy]);
+  async function previewPrompt() {
+    wait(true);
+    try {
+      const response = await fetch("/api/preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source, budget: live, mode, strategy }),
+      });
+      setPreview(await response.json());
+    } catch {
+      setPreview({ error: "Unable to generate preview" });
+    } finally {
+      wait(false);
+    }
+  }
   async function compile() {
     wait(true);
     set("Results");
@@ -51,6 +73,7 @@ export function Workbench({
           source,
           budget: live,
           mode,
+          strategy,
           allowGemini: consent,
         }),
       });
@@ -63,6 +86,7 @@ export function Workbench({
             name,
             live,
             mode,
+            strategy,
             result,
             time: new Date().toLocaleTimeString(),
           },
@@ -158,15 +182,57 @@ export function Workbench({
           </button>
         </div>
         {online && (
-          <label className="flex gap-2 items-center mt-4">
-            <input
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => allow(e.target.checked)}
-            />
-            Send intermediate code to Gemini for this run. API charges may
-            apply.
-          </label>
+          <div className="mt-4 border-t pt-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <label>
+                Prompt{" "}
+                <select
+                  className="field ml-1"
+                  aria-label="Prompt strategy"
+                  value={strategy}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setStrategy(e.target.value);
+                    setResult(null);
+                  }}
+                >
+                  <option value="fixed">Fixed · 8 registers</option>
+                  <option value="budget-aware">Budget-aware</option>
+                  <option value="adaptive">Adaptive + feedback</option>
+                </select>
+              </label>
+              <button
+                className="outlineBtn"
+                disabled={busy || !source.trim()}
+                onClick={previewPrompt}
+              >
+                Preview offline
+              </button>
+            </div>
+            {preview &&
+              (preview.error ? (
+                <pre>{preview.error}</pre>
+              ) : (
+                <details open className="mt-3">
+                  <summary className="cursor-pointer">
+                    Generated prompt · local preview
+                  </summary>
+                  <pre className="mt-2">
+                    {preview.system + "\n\n" + preview.message}
+                  </pre>
+                </details>
+              ))}
+            <label className="flex gap-2 items-center mt-4">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => allow(e.target.checked)}
+              />
+              Send intermediate code
+              {strategy === "adaptive" ? " and measured costs" : ""} to Gemini
+              for this run. API charges may apply.
+            </label>
+          </div>
         )}
       </section>
       <section className="min-w-0">
@@ -205,7 +271,12 @@ export function Workbench({
                   Selected <b>{r.selected}</b> · {r.compile_ms} ms · Gemini gate{" "}
                   {r.ai_gate}
                 </p>
-                {r.verification && <p>{r.verification}</p>}
+                {r.verification && (
+                  <p>
+                    {r.strategy} · Verification{" "}
+                    {r.verified ? "passed" : "failed"} · {r.verification}
+                  </p>
+                )}
                 <div className="overflow-auto">
                   <table>
                     <thead>
